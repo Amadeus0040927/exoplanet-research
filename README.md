@@ -39,4 +39,11 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 - `src/exoplanet_research/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
 - `src/exoplanet_research/plotting.py` — 5-panel automated vetting diagnostic figures
 - `src/exoplanet_research/cli.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
-- `docs/hunt_report.md` — First calibration & Sector 109 research report
+- `docs/hunt_report.md` — Full Sector 109 (100% complete) & Sector 108 survey log and calibration report
+- `docs/candidates/` — Peer-reviewed individual discovery & forensic vetting dossiers
+
+## Key Findings
+
+- **[HD 18646 (`HIP 13945` / `TIC 425178414` / `TIC 651969836`)](docs/candidates/HD18646_TIC425178414.md)** — Uncatalogued long-period eclipsing subsystem on `HD 18646 B` (S4 + S109 eclipses, Gaia DR3 RV scatter, astrometric centroid vector confirmation; `2+1+1` hierarchical quadruple).
+- **[TYC 6440-73-1 (`TIC 88338227`)](docs/candidates/TYC6440-73-1_TIC88338227.md)** — Independent 5-sector confirmation & 373-day ephemeris refinement (`P = 12.4374839 ± 0.0000181 d`, grazing EB characterization; extending Kandipati 2026).
+- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — Complete Sector 109 (11,062/11,062 SPOC stars) and Sector 108 Batch 1 results, including honest pre-submission retractions of starspot/asteroid false positives.
