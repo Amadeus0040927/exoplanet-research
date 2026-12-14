@@ -148,8 +148,22 @@ Scanning the final **2,785 remaining unknown Sector 109 SPOC targets** (613 s, 0
 
 ### Sector 109 Grand Summary (100% Complete: 11,062 / 11,062 SPOC Targets)
 
-| Discovery | Type | Key Evidence | Dossier |
+| Target | Final Disposition | Key Evidence | Dossier |
 | :--- | :--- | :--- | :--- |
-| **`HD 61028`** (`TIC 174146868`) | **Isolated Single-Transit Exoplanet Candidate #1** (CTOI-grade) | 8.61-mag F7V (`RUWE=0.923`, `RV=19.65±0.20`), 21.5 hr U-shaped transit (~6.3–7.5 $R_\oplus$, $P_{\text{est}} \approx 147\text{ d}$), glass-flat across 2019–2026 | [HD61028_TIC174146868.md](candidates/HD61028_TIC174146868.md) |
-| **`TYC 4707-1219-1`** (`TIC 439905920`) | **Isolated Single-Transit Exoplanet Candidate #2** (CTOI-grade, temperate!) | 9.91-mag F-star (`contratio=0.11%`, 1 Gaia star in 21.6″, `RUWE=1.166`), 20.4 hr U-shaped transit (~4.3–6.6 $R_\oplus$, $P_{\text{est}} \approx 601\text{ d}$, $T_{\text{eq}} \approx 285\text{ K}$) | [TYC4707-1219-1_TIC439905920.md](candidates/TYC4707-1219-1_TIC439905920.md) |
-| **`HD 18646`** (`HIP 13945` / `TIC 425178414`) | **Uncatalogued Long-Period Eclipsing Multiple System** (Hierarchical Quadruple) | S4 (`1,055 ppm`, 10.09 hr) + S109 (`1,963 ppm`, 10.78 hr) primary/secondary eclipses on 3.5″ companion `HD 18646 B` (`RV amp = 59.5 km/s`); 13 circular periods (`71.8–141.8 d`) | Sections 2–3 above |
+| **`HD 18646`** (`HIP 13945` / `TIC 425178414`) | **CONFIRMED UNCATALOGUED DISCOVERY — Long-Period Eclipsing Hierarchical Quadruple** | S4 (`1,055 ppm`, 10.09 hr) + S109 (`1,963 ppm`, 10.78 hr) pre-whitened primary/secondary eclipses on 3.5″ bound companion `HD 18646 B` (`Gaia DR3 RV amp = 59.5 km/s`); 13 allowed circular periods (`71.8–141.8 d`) | Sections 2–3 above |
+| **`HD 61028`** (`TIC 174146868`) | **RETRACTED (FP) — Fast-Rotating Starspot Subgiant** ($P_{\text{rot}} \approx 6.7\text{–}7.0\text{ d}$) | Passed strap/5-PC sky checks, but 2-hr binned multi-sector photometry (S7/S8/S61/S88/S109, `FAP = 2×10⁻⁴⁵`) + Gaia DR3 `Vbroad = 20.57 ± 1.56 km/s` + OOT pre-whitening (`-2.3σ`) proved `±500 ppm` starspot rotation | [HD61028_TIC174146868.md](candidates/HD61028_TIC174146868.md) |
+| **`TYC 4707-1219-1`** (`TIC 439905920`) | **DOWNGRADED — Inconclusive / Likely Starspot or $\gamma$ Doradus F-Star** ($P \approx 3.26\text{ d}$) | Passed strap/5-PC sky checks, but 2-hr binned S109 raw PDCSAP exposed `P = 3.26 d` (`FAP = 3.5×10⁻¹⁵`, OOT swing `+1,200` to `-830 ppm`, `RawDepth/OOT90Swing = 0.98`) + `Vbroad = 11.8 km/s`; S4/S31 fell in camera gaps | [TYC4707-1219-1_TIC439905920.md](candidates/TYC4707-1219-1_TIC439905920.md) |
+
+---
+
+## 8. Pre-Submission Deep Forensic Audit & Detector v2 Upgrade (2026-12-14)
+
+Before submitting any Sector 109 candidates to ExoFOP-TESS, we performed a rigorous pre-submission audit on `HD 61028`, `TYC 4707-1219-1`, and all 271 non-gap `≤2`-dip Sector 109 candidates:
+
+* **Why our initial `STARSPOT_ROTATOR` guard missed `HD 61028` and `TYC 4707-1219-1`**:
+  * Both F-stars (`Teff ≈ 6500 K`, age `~2.3 Gyr`) exhibit coherent `±400–1,000 ppm`, `P ≈ 3.3–3.5 d` starspot / $\gamma$ Doradus waves whose amplitudes sit below the 2-minute per-cadence photon noise (`520–980 ppm`), keeping unbinned raw scatter `< 1,800 ppm` and unbinned Lomb-Scargle power `< 0.06`.
+  * **Binning raw `PDCSAP_FLUX` to 2 hours** (masking out `±0.75·T14` around $t_0$) drops white noise by `7.7×` and cleanly separates real single-transit planets (benchmark **`TOI-2180 b`**: `RawDepth / OOT90Swing = 3.00`) from low-amplitude starspot rotators (`HD 61028`: `0.92`, `LS_2hr = 0.218`; `TYC 4707-1219-1`: `0.98`, `LS_2hr = 0.255`; `HD 30689`: `0.95`, `LS_2hr = 0.673`; `CD-22 2940`: `0.95`, `LS_2hr = 0.248`).
+* **Exhaustive Quiet-Host Re-Check Across All 1,783 Clean Sector 109 Stars**:
+  * Re-screening all 271 non-gap `≤2`-dip detections for `RawDepth / OOT90Swing ≥ 1.3` left **zero** missed quiet-host single-transit exoplanets. The highest-ratio system (`TIC 157000246` / `TYC 7632-2311-1`, `R/Sw = 6.93`, two flat-bottomed `7,400 ppm` dips separated by `17.63 d`) was deep-vetted and identified as a known SIMBAD `SB*` (`RUWE = 2.534`, `NSS = 3`) eclipsing binary with `6.5%` primary eclipses in Sectors 33, 34, 87, and 88 (which fell in Sector 109's data gaps).
+* **Scientific Takeaway & Pipeline Upgrade**:
+  * **Zero false CTOI submissions were made.** Across all 11,062 SPOC targets in TESS Sector 109, **`HD 18646` (`HIP 13945`)** stands as our rock-solid, independently corroborated astrophysical discovery (an uncatalogued long-period eclipsing hierarchical quadruple), while our upgraded **2-hour binned OOT variability + `RawDepth / OOT90Swing` guard** in `detector.py` now eliminates low-amplitude F-star rotators automatically in future sector sweeps.

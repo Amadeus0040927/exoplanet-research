@@ -706,21 +706,58 @@ def _fit_and_vet_candidate(
         flags.append("LONG_ROTATION_WAVE")
         hard_reject = True
 
-    # Reject strong periodic starspot rotators masquerading as >14-hr transits
-    if dur_best * 24.0 > 14.0 and len(time) >= 400:
+    # Reject periodic starspot rotators / gamma Dor pulsators masquerading as >12-hr transits.
+    # Binning raw_flux to 2-hr medians (with the transit window masked out) cuts 2-min white noise
+    # by ~7.7x so low-amplitude (±400-1000 ppm) 2-7 day F-star waves cannot hide beneath photon noise,
+    # while deep or sharp genuine transits (e.g. TOI-2180 b with depth/swing ~ 3.0, or HD 18646 with
+    # dur < 12 hr and dur/P_LS ~ 0.05) pass cleanly.
+    if dur_best * 24.0 > 12.0 and len(time) >= 400:
         try:
             from astropy.timeseries import LombScargle
 
             raw_norm = raw_flux / np.nanmedian(raw_flux)
-            raw_std_ppm = float(np.nanstd(raw_norm) * 1e6)
-            if raw_std_ppm > 1800.0:
-                # Subsample for speed (~1500 points max)
-                step_s = max(1, len(time) // 1500)
-                ls = LombScargle(time[::step_s], raw_norm[::step_s] - 1.0)
-                _, ls_pow = ls.autopower(minimum_frequency=1.0 / 12.0, maximum_frequency=1.0 / 1.2)
-                if float(np.max(ls_pow)) > 0.40:
-                    flags.append("STARSPOT_ROTATOR")
-                    hard_reject = True
+            oot_var_mask = np.isfinite(time) & np.isfinite(raw_norm) & (
+                np.abs(time - t0_best) > max(0.75 * dur_best, 0.5)
+            )
+            t_oot_v = time[oot_var_mask]
+            f_oot_v = raw_norm[oot_var_mask]
+            if len(t_oot_v) >= 200 and (t_oot_v[-1] - t_oot_v[0]) > 4.0:
+                bin_d = 2.0 / 24.0
+                edges_v = np.arange(float(t_oot_v[0]), float(t_oot_v[-1]) + bin_d, bin_d)
+                bt_v: list[float] = []
+                bf_v: list[float] = []
+                for a_e, b_e in zip(edges_v[:-1], edges_v[1:]):
+                    bm = (t_oot_v >= a_e) & (t_oot_v < b_e)
+                    if int(np.sum(bm)) >= 5:
+                        bt_v.append(0.5 * (float(a_e) + float(b_e)))
+                        bf_v.append(float(np.median(f_oot_v[bm])))
+                if len(bt_v) >= 35:
+                    bt_arr = np.asarray(bt_v, dtype=np.float64)
+                    bf_arr = np.asarray(bf_v, dtype=np.float64)
+                    oot_swing_90 = float(np.percentile(bf_arr, 95) - np.percentile(bf_arr, 5))
+                    raw_in_m = np.isfinite(raw_norm) & (np.abs(time - t0_best) <= max(0.35 * dur_best, 0.08))
+                    raw_dip = (
+                        float(np.median(f_oot_v) - np.median(raw_norm[raw_in_m]))
+                        if int(np.sum(raw_in_m)) >= 5
+                        else 0.0
+                    )
+                    eff_depth = max(depth_best, raw_dip)
+                    depth_to_swing = eff_depth / max(oot_swing_90, 1e-6)
+
+                    ls = LombScargle(bt_arr, bf_arr - 1.0)
+                    ls_freq, ls_pow = ls.autopower(minimum_frequency=1.0 / 12.0, maximum_frequency=1.0 / 0.8)
+                    top_i = int(np.argmax(ls_pow))
+                    ls_2hr_max = float(ls_pow[top_i])
+                    p_ls_2hr = float(1.0 / ls_freq[top_i])
+                    dur_to_period = float(dur_best / max(p_ls_2hr, 1e-6))
+
+                    raw_std_ppm = float(np.nanstd(f_oot_v) * 1e6)
+                    if (
+                        (ls_2hr_max >= 0.18 and depth_to_swing < 1.35 and dur_to_period >= 0.12)
+                        or (dur_best * 24.0 > 14.0 and raw_std_ppm > 1800.0 and ls_2hr_max > 0.40 and depth_to_swing < 1.50)
+                    ):
+                        flags.append("STARSPOT_ROTATOR")
+                        hard_reject = True
         except Exception:
             pass
     if bkg_sigma is not None and bkg_sigma > 6.0:
