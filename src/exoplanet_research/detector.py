@@ -173,14 +173,22 @@ def detrend_segment_transit_preserving(
         sig1 = 1e-4
 
     # Mask negative excursions (candidate transits) and strong upward flares
-    bad = (resid1 < -2.8 * sig1) | (resid1 > 4.0 * sig1)
-    # Dilate negative mask by ~3.5 hours on each side to protect ingress/egress
     neg_mask = resid1 < -2.8 * sig1
+    pos_mask = resid1 > 4.0 * sig1
+    bad = neg_mask | pos_mask
+    # Dilate negative mask by ~3.5 hours on each side to protect ingress/egress
     pad_bins = max(1, int(round((3.5 / 24.0) / dt_bin)))
     if np.any(neg_mask):
         kernel = np.ones(2 * pad_bins + 1, dtype=int)
         dilated = np.convolve(neg_mask.astype(int), kernel, mode="same") > 0
         bad = bad | dilated
+    # Dilate positive flare mask by ~2.5 hours on each side so decaying flare tails
+    # do not pull the Savitzky-Golay baseline upward and create false adjacent dips.
+    pad_pos = max(1, int(round((2.5 / 24.0) / dt_bin)))
+    if np.any(pos_mask):
+        kernel_pos = np.ones(2 * pad_pos + 1, dtype=int)
+        dilated_pos = np.convolve(pos_mask.astype(int), kernel_pos, mode="same") > 0
+        bad = bad | dilated_pos
 
     oot = valid & (~bad)
     if np.sum(oot) < 6:
@@ -731,7 +739,7 @@ def _fit_and_vet_candidate(
     # by ~7.7x so low-amplitude (±400-1000 ppm) 2-7 day F-star waves cannot hide beneath photon noise,
     # while deep or sharp genuine transits (e.g. TOI-2180 b with depth/swing ~ 3.0, or HD 18646 with
     # dur < 12 hr and dur/P_LS ~ 0.05) pass cleanly.
-    if dur_best * 24.0 > 12.0 and len(time) >= 400:
+    if len(time) >= 400:
         try:
             from astropy.timeseries import LombScargle
 
@@ -755,6 +763,7 @@ def _fit_and_vet_candidate(
                     bt_arr = np.asarray(bt_v, dtype=np.float64)
                     bf_arr = np.asarray(bf_v, dtype=np.float64)
                     oot_swing_90 = float(np.percentile(bf_arr, 95) - np.percentile(bf_arr, 5))
+                    pos_peak_95 = float(np.percentile(bf_arr, 95) - np.median(bf_arr))
                     raw_in_m = np.isfinite(raw_norm) & (np.abs(time - t0_best) <= max(0.35 * dur_best, 0.08))
                     raw_dip = (
                         float(np.median(f_oot_v) - np.median(raw_norm[raw_in_m]))
@@ -763,19 +772,43 @@ def _fit_and_vet_candidate(
                     )
                     eff_depth = max(depth_best, raw_dip)
                     depth_to_swing = eff_depth / max(oot_swing_90, 1e-6)
+                    raw_depth_to_swing = raw_dip / max(oot_swing_90, 1e-6)
 
                     ls = LombScargle(bt_arr, bf_arr - 1.0)
-                    ls_freq, ls_pow = ls.autopower(minimum_frequency=1.0 / 12.0, maximum_frequency=1.0 / 0.8)
+                    ls_freq, ls_pow = ls.autopower(minimum_frequency=1.0 / 12.0, maximum_frequency=1.0 / 0.5)
                     top_i = int(np.argmax(ls_pow))
                     ls_2hr_max = float(ls_pow[top_i])
                     p_ls_2hr = float(1.0 / ls_freq[top_i])
                     dur_to_period = float(dur_best / max(p_ls_2hr, 1e-6))
 
                     raw_std_ppm = float(np.nanstd(f_oot_v) * 1e6)
-                    if (
-                        (ls_2hr_max >= 0.18 and depth_to_swing < 1.35 and dur_to_period >= 0.12)
-                        or (dur_best * 24.0 > 14.0 and raw_std_ppm > 1800.0 and ls_2hr_max > 0.40 and depth_to_swing < 1.50)
-                    ):
+                    is_periodic_rotator = (
+                        dur_best * 24.0 > 12.0
+                        and (
+                            (ls_2hr_max >= 0.18 and depth_to_swing < 1.35 and dur_to_period >= 0.12)
+                            or (dur_best * 24.0 > 14.0 and raw_std_ppm > 1800.0 and ls_2hr_max > 0.40 and depth_to_swing < 1.50)
+                        )
+                    )
+                    # Multi-mode SPB / gamma Dor pulsators split power across 3-5 modes (so single-mode
+                    # LS power can sit at 0.10-0.18), but exhibit large symmetric upward peaks and raw dips
+                    # smaller than their own OOT 5-95% swing (e.g., HD 31726, HD 51925: raw/swing ~ 0.50).
+                    is_multimode_pulsator = (
+                        dur_best * 24.0 > 12.0
+                        and oot_swing_90 > 1200e-6
+                        and raw_depth_to_swing < 0.85
+                        and pos_peak_95 >= 0.55 * max(raw_dip, 1e-6)
+                        and ls_2hr_max >= 0.10
+                    )
+                    # Fast, large-amplitude spotted M-dwarf rotators (P ~ 0.5-2 d, >0.8% peak-to-peak):
+                    # Savitzky-Golay detrending leaves short 2-6 hr rotation troughs whose raw dip depth
+                    # is strictly smaller than the star's own periodic rotation wave.
+                    is_fast_spotted_mdwarf = (
+                        oot_swing_90 > 8000e-6
+                        and raw_depth_to_swing < 0.75
+                        and ls_2hr_max >= 0.25
+                        and dur_to_period >= 0.08
+                    )
+                    if is_periodic_rotator or is_multimode_pulsator or is_fast_spotted_mdwarf:
                         flags.append("STARSPOT_ROTATOR")
                         hard_reject = True
         except Exception:

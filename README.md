@@ -39,11 +39,13 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 - `src/exoplanet_research/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
 - `src/exoplanet_research/plotting.py` — 5-panel automated vetting diagnostic figures
 - `src/exoplanet_research/cli.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
-- `docs/hunt_report.md` — Full Sector 109 (100% complete) & Sector 108 survey log and calibration report
+- `docs/hunt_report.md` — Complete Sector 109 (100%) & Sector 108 (100%) survey log (21,860 SPOC targets) and calibration report
 - `docs/candidates/` — Peer-reviewed individual discovery & forensic vetting dossiers
 
 ## Key Findings
 
-- **[HD 18646 (`HIP 13945` / `TIC 425178414` / `TIC 651969836`)](docs/candidates/HD18646_TIC425178414.md)** — Uncatalogued long-period eclipsing subsystem on `HD 18646 B` (S4 + S109 eclipses, Gaia DR3 RV scatter, astrometric centroid vector confirmation; `2+1+1` hierarchical quadruple).
+- **[HD 18646 (`HIP 13945` / `TIC 425178414` / `TIC 651969836`)](docs/candidates/HD18646_TIC425178414.md)** — Uncatalogued long-period eclipsing subsystem on `HD 18646 B` (S4 + S109 eclipses, Gaia DR3 RV scatter, astrometric centroid vector confirmation; `2+1+1` hierarchical quadruple; [published on Planet Hunters TESS](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2107/4202789)).
+- **[CD-26 1162 B (`TIC 88481083`)](docs/candidates/CD-26_1162B_TIC88481083.md)** — Uncatalogued wide eclipsing hierarchical triple (`P = 3.46071 d`, 46 eclipses S105–S108, tidally locked RS CVn K-dwarf EB on 20.7″ / ~4,930 AU El-Badry 2021 companion; `-16.2σ` astrometric proof; corrects ExoMAST `S105–S107 TCE_1` host & half-period alias).
+- **[TIC 146320922 (behind `TYC 5907-806-1` / `TIC 146320921`)](docs/candidates/TIC146320922_NEB_unmasking.md)** — Uncatalogued `P = 15.78428 d` `G + M` total-eclipse binary (`~4.0%` intrinsic depth, `RV = 43.39 ± 3.83 km/s`) unmasked via 3-sector quadratic astrometry (`-8.6σ`), resolving `ExoMAST S0107 TCE_1` (`7.8945 d` alias).
 - **[TYC 6440-73-1 (`TIC 88338227`)](docs/candidates/TYC6440-73-1_TIC88338227.md)** — Independent 5-sector confirmation & 373-day ephemeris refinement (`P = 12.4374839 ± 0.0000181 d`, grazing EB characterization; extending Kandipati 2026).
-- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — Complete Sector 109 (11,062/11,062 SPOC stars) and Sector 108 Batch 1 results, including honest pre-submission retractions of starspot/asteroid false positives.
+- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — 100% completion of both Sector 109 (11,062/11,062) and Sector 108 (10,798/10,798) SPOC targets (**21,860 stars total**), including honest pre-submission retractions of starspot/asteroid false positives.

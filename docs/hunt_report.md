@@ -187,8 +187,30 @@ Launching into a brand-new TESS sector (**Sector 108**, 10,798 total SPOC target
    * **Peer-reviewed grazing EB characterization**: Depth `14,257 ppm` (`1.43%`), $T_{14} = 2.38\text{ hr}$, odd/even diff `-71 ppm`, zero secondary eclipse (`-67 ppm`), zero ellipsoidal variation (`33 ppm`), multi-sector centroids `0.11–1.34 mpx` (`0.4–2.7σ`), `contratio = 0.0020` (**1 Gaia star within 21.6″**). Grazing profile likelihood rules out planetary radii $R_p \le 2.0\,R_J$ ($k \le 0.13$) at **`>4.8σ`**, matching Gaia DR3's **`+0.75 mag` photometric binary excess (`M_G = 3.45`)**, `RUWE = 5.075`, and `rv_amplitude_robust = 8.44 km/s` — confirming a **grazing VLM/EB or hierarchical triple**.
    * **Full Peer-Reviewed Dossier**: [TYC6440-73-1_TIC88338227.md](candidates/TYC6440-73-1_TIC88338227.md) (next eclipse: **2026-12-16 13:09 UTC**).
 2. **NEW UNCATALOGUED WIDE HIERARCHICAL TRIPLE — `CD-26 1162` (`TIC 88481081`) + `TIC 88481083`**:
-   * Clockwork **`P = 3.461 d`** primary (`~5,800 ppm` blended) and secondary (`~3,500 ppm` blended) eclipses across **Sectors 105–108**.
-   * TPF pixel-level difference imaging pinpoints the eclipses directly on the **20.7″ co-moving bound companion `TIC 88481083`** (`Gaia DR3 5073603089619768704`, $G = 13.44$, $\varpi = 4.165\text{ mas}$ matching `CD-26 1162`'s $\varpi = 4.197\text{ mas}$ at $d \approx 239\text{ pc}$ / ~4,930 AU, `RV = -20.33 ± 5.82 km/s`). Unlisted on ExoFOP-TESS (0 TOIs/CTOIs/notes) and AAVSO VSX (0 matches).
+   * Clockwork **`P = 3.460709 ± 0.000022 d`** (`±1.91 s`, 46 eclipses across **Sectors 105–108**, `O-C RMS = 1.50 min`, exact circular secondary phase `0.50015 ± 0.00006`) twin K-dwarf primary (`5,398 ± 58 ppm` PDCSAP / `5,041 ppm` SAP) and secondary (`4,750 ± 62 ppm` PDCSAP / `4,371 ppm` SAP; **`+7.6σ` odd/even diff** + synchronous **`P_rot = 3.440 d`** RS CVn starspot wave) eclipses (`~6.2%` / `5.4%` CROWDSAP-corrected intrinsic depths).
+   * TPF pixel-level difference imaging + **`-16.2σ` (`174.4°`) stacked astrometric centroid vector** pinpoint the eclipses directly on the **20.7″ co-moving bound companion `TIC 88481083`** (El-Badry et al. 2021 wide binary, `Gaia DR3 5073603089619768704`, $G = 13.44$, $d \approx 239\text{ pc}$ / ~4,930 AU, `RV = -20.33 ± 5.82 km/s`). Unlisted as an EB on ExoFOP-TESS, Gaia DR3 EBs, ASAS-SN, and Villanova TESS EBs (listed in VSX / Gaia `vclassre` solely as a periodless `RS` variable; ExoMAST `S105/S106/S107 TCE_1` mis-assigned it to `TIC 88481081` at half-period `1.7302–1.7304 d`).
+   * **Full Peer-Reviewed Dossier**: [CD-26_1162B_TIC88481083.md](candidates/CD-26_1162B_TIC88481083.md).
 
 ![TYC 6440-73-1 Phase-Folded Vetting](images/tic88338227_phasefold_vet.png)
 ![TYC 6440-73-1 10-Transit 13-Month O-C](images/tic88338227_10transit_oc.png)
+
+---
+
+## 10. Sector 108 Batches 2 & 3 — 100% Completion of TESS Sector 108 (10,798 / 10,798 Targets; 21,860 Total Across Sectors 108 & 109)
+
+Completing **Batch 2** (`3,700` brand-new targets, `748` clean dwarfs scanned, `0` errors) and **Batch 3 Final** (`3,620` remaining targets, `720` clean dwarfs scanned, `0` errors) achieved **100.0% coverage of all 10,798 SPOC 2-minute targets in TESS Sector 108** (`478` known exclusions + `10,320` unknown FITS fetched, **`2,056` clean dwarfs/subgiants scanned**, **`0` errors**). Combined with **Sector 109 (100% complete)**, our pipeline has now exhaustively surveyed **21,860 SPOC targets across two full TESS sectors** (`3,930` clean light curves analyzed including faint M-dwarfs, `0` errors).
+
+### Key Discoveries & Forensic Resolutions in Batches 2 & 3
+1. **NEW UNCATALOGUED `P = 15.784 d` `G + M` EBLM & `S0107 TCE_1` RESOLUTION — `TIC 146320922` (behind `TYC 5907-806-1` / `TIC 146320921`)**:
+   * Batch 3 uncovered 5 consecutive flat-bottomed boxcar transits across Sectors 106–108 (`P = 15.78428 ± 0.00068 d`, `2,845 ppm` PDCSAP / `2,440 ppm` SAP, `4.34 hr`, `flat_ratio = 0.45–0.51`, `PASS_A`, zero flags) that mimic a `0.87 R_J` Warm Jupiter on `TYC 5907-806-1` (`TIC 146320921`) and had triggered `ExoMAST S0107 TCE_1` at half-period `7.89454 d` (unresolved `TRICERATOPS FPP = 0.74`).
+   * **Three-sector camera-roll quadratic astrometric vector tracking (`-0.94 ± 0.11 mpx`, `-8.6σ`; rejects a planet on `TIC 146320921` at `9.2σ`)**, **TPF difference imaging** (`0.8″–4.8″` from `TIC 146320922` vs `6.0″–11.9″` from `TIC 146320921`), and **Gaia DR3 spectroscopy** (`RV = 43.39 ± 3.83 km/s`, `n = 27`) prove the eclipses originate on the **8.69″ background G-subgiant `TIC 146320922`** ($d = 988\text{ pc}$, CROWDSAP-corrected intrinsic total-eclipse depth **`~4.0%`** → $R_2 \approx 0.30\,R_\odot$ late M-dwarf companion). Completely unlisted on ExoFOP-TESS, VSX, Gaia DR3 EBs, ASAS-SN, and Villanova TESS EBs (and never directly targeted by TESS).
+   * **Full Peer-Reviewed Dossier**: [TIC146320922_NEB_unmasking.md](candidates/TIC146320922_NEB_unmasking.md).
+2. **Forensic Resolution of Active Planet Hunters TESS Target `TIC 78893174` (`BD-21 1638`)**:
+   * Batch 2 independently triggered on a clean single dip (`1,060 ppm`) in Sector 108; pixel-level LOPO vetting proved `97.5%` of the dip originated in a single edge pixel (`lopo_retention = 0.142`) and vanished completely in Sector 109 — resolving an active citizen-science false-positive candidate.
+3. **Independent Recoveries & Exhaustive Quiet-Host Audit (`R/Sw ≥ 1.3`)**:
+   * Recovered known TESS/CHEOPS eclipsing binaries `EBLM J0546-18` (`TIC 93334206`), `HD 47227` (`TIC 48235733`), `V0415 CMa` (`TIC 48232997`), `V* IL CMa` (`TIC 97356407`), `HD 25631` (`TIC 178288581`), and `TIC 53457068`.
+   * Eliminated hot B2V SPB multi-mode pulsators (`HD 31726` / `TIC 316916479`, `HD 51925` / `TIC 63110482`), known pulsator `HD 33526` (`TIC 77742216`), sky-gradient artifact on `TYC 5889-1248-1` (`TIC 178349986`, `SNR = 0` on target center pixel), and a passing Solar System asteroid on `G 159-11` (`TIC 427543167`).
+   * Exhaustively re-audited all non-gap `≤2`-dip detections (including `REJECT`) across Batches 1–3 with `RawDip / OOT90Swing ≥ 1.3`: **zero** missed quiet-host single-transit exoplanets across all 10,798 Sector 108 SPOC targets.
+
+![TIC 146320922 3-Sector Astrometric Proof](images/tic146320922_neb_proof.png)
+![CD-26 1162 B Phase-Folded Eclipses](images/cd26_1162b_phasefold.png)
