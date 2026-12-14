@@ -37,3 +37,45 @@ Scanning 250 unknown Sector 109 SPOC 2-minute light curves (50 passing dwarf/sub
 
 ### TPF Pixel-Level Difference Image (Sector 109)
 ![HD 18646 TPF Difference Image](images/hd18646_tpf_diff.png)
+
+
+---
+
+## 3. HD 18646 Deep Follow-Up: Pulsation Pre-Whitening & Period Constraints
+
+All available TESS products across SPOC, QLP, TESS-SPOC, and TESScut FFI confirm exactly **4 TESS observing sectors** exist for HD 18646: **Sectors 4, 31, 108, and 109** (no eclipses in Sectors 31 or 108).
+
+Removing the host F3V star's $\gamma$ Doradus pulsations (Lomb-Scargle pre-whitening of the dominant $P = 0.651\text{ d}$ and $0.422\text{ d}$ modes) sharpens the comparison between the two eclipses:
+
+| Sector | Pre-whitened $t_0$ (BTJD) | True Depth | Duration $T_{14}$ | Flat Ratio | Interpretation |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Sector 4** (2018) | `1416.77968` | **1,055 ppm** | **10.09 hr** | `0.43` | Secondary eclipse of `HD 18646 Ba/Bb` |
+| **Sector 109** (2026) | `4324.07735` | **1,963 ppm** | **10.78 hr** | `0.33` | Primary eclipse of `HD 18646 Ba/Bb` |
+
+* **Key diagnostic**: When normalized to unit depth, both events share an **identical ~10.4-hour trapezoidal geometry** ($T_{109}/T_4 = 1.068$), while the true depth ratio is **1.86 : 1** — the textbook signature of primary vs. secondary eclipses in a low-eccentricity detached binary rather than a single transiting planet.
+* **Surviving Orbital Periods**: Combining the exact baseline ($\Delta t = 2907.2977\text{ d}$), the 4-sector non-detection windows (especially the 54.3-day continuous Sector 108+109 span), the ~10.4 hr eclipse duration for K-dwarf components ($M_G \approx +7.0$), and Gaia DR3's `rv_amplitude_robust = 59.5 km/s` **rules out all circular periods below 71.8 days** and leaves **only 13 discrete circular-orbit period aliases** between 71.8 and 142 days:
+  * `P = 71.79, 75.51, 79.65, 84.27, 89.46, 95.32, 102.01, 105.72, 109.71, 114.01, 118.67, 129.21, 141.82 days` (most physically favored: ~72–110 days).
+
+### Pre-Whitened Overlay (Sector 4 vs. Sector 109)
+![HD 18646 S4 vs S109 Overlay](images/hd18646_s4_vs_s109_overlay.png)
+
+### All 4 TESS Sectors
+![HD 18646 All 4 Sectors](images/hd18646_all4_sectors.png)
+
+---
+
+## 4. Batch 2 Live Sweep (1,500 Unknown Sector 109 Stars)
+
+With the momentum-dump centroid-jump guard (`MOMENTUM_DUMP_JUMP`) active, we scanned an additional **1,500 unknown Sector 109 targets** (`offset=250..1750`, 12 workers, 373 s, 0 errors; **247** clean dwarf/subgiant light curves analyzed after FITS header filtering; **127** candidates auto-rejected).
+
+### Notable Detections & Forensic Vetting Outcomes
+* **`TIC 78382063` (`HD 49866`, `HIP 32742`, $T_{\text{mag}} = 7.44$, `contratio = 0.0099`) — Unmasked Background Eclipsing Binary (`TIC 78382061`)**:
+  * Exhibited two clean ~700 ppm, ~10 hr flat-bottomed dips separated by 17.79 days in Sector 109 (`4323.1036` and `4340.8972 BTJD`) with only 0.2 mpx centroid shift and zero signal in Sectors 6, 7, and 108.
+  * **Per-pixel TPF aperture-exclusion test** proved the signal is localized almost entirely to **single pixel `(6, 6)`** (`+2,670 ppm` / `+73.9 e-/s` in Dip #2; removing pixel `(6, 6)` drops the target aperture dip from `+463 ppm` to `+31 ppm`).
+  * Gaia DR3 identifies the 13.94-mag distant background star **`TIC 78382061` (`Gaia DR3 2933302825968817536`, $G = 14.78$, 15.9″ offset)** directly on pixel `(6, 6)` — a ~17.79-day eccentric background eclipsing binary (with eccentric primary/secondary pairs separated by 2.26 days: `4320.8`/`4323.1` and `4338.6`/`4340.9`).
+* **`TIC 106830354` ($T_{\text{mag}} = 6.16$)**: Independently recovered the known bright B3V eclipsing binary **`V* HQ CMa`** (`depth = 1.98%`, `dur = 6.25 hr`).
+* **`TIC 9433212` ($T_{\text{mag}} = 11.69$)**: Detected a clear detached eclipsing binary (`P ≈ 5.02 d`, 3.5% primary and 0.9% secondary eclipses).
+* Remaining automated triggers (`TIC 52114921`, `TIC 121711742`, `TIC 246904264`, `TIC 174662768`, `TIC 190122499`, `TIC 46641304`, `TIC 124918771`, `TIC 151611362`, `TIC 22974109`, `TIC 250158075`) were cleanly rejected upon visual inspection (stellar pulsators, spotted rotators, flare stars, PDCSAP CBV artifacts, or saturated-star background contamination).
+
+### HD 49866 / TIC 78382063 Per-Pixel Forensic Check (Unmasking BEB on Pixel `(6, 6)`)
+![HD 49866 4-Pixel Check](images/hd49866_4pixel_check.png)

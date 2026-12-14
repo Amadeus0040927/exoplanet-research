@@ -185,7 +185,8 @@ def cmd_hunt(args: argparse.Namespace) -> None:
     warnings.filterwarnings("ignore")
     t_start = time.time()
     sector = args.sector
-    out_dir = RESULTS_DIR / f"hunt_s{sector}"
+    folder_name = f"hunt_s{sector}_{args.tag}" if args.tag else f"hunt_s{sector}"
+    out_dir = RESULTS_DIR / folder_name
     plot_dir = out_dir / "plots"
     plot_dir.mkdir(parents=True, exist_ok=True)
 
@@ -398,6 +399,7 @@ def main() -> None:
     p_hunt.add_argument("--max-rstar", type=float, default=1.6, help="Maximum stellar radius in R_sun (default: 1.6)")
     p_hunt.add_argument("--max-contratio", type=float, default=0.15, help="Maximum TIC contamination ratio (default: 0.15)")
     p_hunt.add_argument("--workers", type=int, default=6, help="Concurrent download/scan workers (default: 6)")
+    p_hunt.add_argument("--tag", type=str, default="", help="Optional output folder tag (e.g. b2)")
     p_hunt.add_argument("--refresh-catalogs", action="store_true", help="Force re-download of NASA/ExoFOP catalogs")
     p_hunt.set_defaults(func=cmd_hunt)
 
