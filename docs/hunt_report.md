@@ -214,3 +214,21 @@ Completing **Batch 2** (`3,700` brand-new targets, `748` clean dwarfs scanned, `
 
 ![TIC 146320922 3-Sector Astrometric Proof](images/tic146320922_neb_proof.png)
 ![CD-26 1162 B Phase-Folded Eclipses](images/cd26_1162b_phasefold.png)
+
+---
+
+## 11. Sector 107 Full Survey (100% Complete: 12,998 / 12,998 Targets; 34,858 Total Across Sectors 107–109)
+
+Deploying **Detector v2.1** (added flare-tail dilation and multi-mode SPB / fast M-dwarf rotator guards; verified 16/17 on our regression suite), we exhaustively swept all **12,998 SPOC 2-minute targets in TESS Sector 107** (`391` known exclusions + `12,607` unknown FITS downloaded & screened across Batches 1–3 plus 338 restart-gap files; **`2,783` clean dwarfs/subgiants scanned**, **`0` errors**). Combined with Sectors 108 and 109, the project has now completed **34,858 SPOC targets across three full TESS sectors** with zero errors.
+
+### Closest Planet-Candidate Lookalikes Resolved
+* **`TIC 594723` (`Gaia DR3 4893936842328126848`, $T_{\text{mag}} = 13.14$, $T_{\text{eff}} = 6227\text{ K}$, $R_* = 1.19\,R_\odot$)**: Flat-bottomed `1.63%`, `2.82 hr` dips (`P = 2.0518029 ± 0.0000034 d`, `Rp ≈ 1.47 R_J`, dead-center TPF `0.29 px`, 0 ExoFOP/VSX/SIMBAD entries) mimicked an undiscovered Hot Jupiter in S107 alone. Stacking **58 transits across 5 SPOC sectors (`S98, S106–S109`, 349 d)** exposed a **`+5.7σ` secondary eclipse at phase 0.50 (`+797 ± 140 ppm`)** and a **`-4.9σ` ellipsoidal tidal bulge (`-268 ± 55 ppm`)**, matching Gaia DR3 `RV = 9.90 ± 4.66 km/s` (`n = 25`) — confirming an **unlisted `F8V + M5V` EBLM** ($R_2 \approx 0.151\,R_\odot$) near the hydrogen-burning limit.
+* **`TIC 184278898` (`BD-15 58` / `HIP 1822`, $T_{\text{mag}} = 9.17$, `PASS_A`, `Score 67.5`)**: Single `14.35 hr`, `1,134 ppm` U-shaped dip (`R/Sw = 2.00`, `Rp ≈ 5.1 R_⊕`, `Pest ≈ 214 d`) on a `P = 680 d` Gaia SB1. Multi-aperture TPF box testing proved the `2×2` stellar core showed **zero dimming (`-1.6 e-/s`, `-88 ppm`)**, while the apparent dip grew linearly with sky area (`3×3`: `-13.3`, `5×5`: `-33.7`, `7×7`: `-61.1 e-/s`, `d(SAP+BKG) = +19.4 e-/s`) — cleanly unmasking an **Earth-shine sky-background over-subtraction artifact**.
+* **`TIC 88347063`**: Sector-end baseline drift (`R/Sw = 0.44`) on a `2.7″` equal-brightness blend (`contratio = 0.76`).
+* **Exhaustive Quiet-Host Audit (`R/Sw ≥ 1.3`)**: Zero missed quiet-host single-transit exoplanets across all 12,607 unknown Sector 107 stars.
+
+### Notable Unlisted Eclipsing Systems & Independent Recoveries
+* **`HD 221647` (`TIC 254289060`, $G = 7.35$, `F8V`, $d = 66.8\text{ pc}$)**: Unlisted on ExoFOP-TESS, VSX, Gaia DR3 EBs, and Villanova TESS EBs; exhibits three identical `3.70%` (`5.7 hr`) eclipses across 5 SPOC sectors (**S69** `3197.7031`, **S96** `3915.1648`, **S107** `4273.8992 BTJD`, exact `2.0000 : 1` spacing → $P = 358.732 / n\text{ d}$ for $n \in \{1..9\}$) on a Gaia DR3 `SB2` (`RUWE = 4.356`).
+* **`CD-30 6` (`TIC 70788104` / `Cl* Blanco 1 ZS 216`, $G = 10.46$, $d = 233\text{ pc}$)**: Unlisted long-period (`P > 39 d`) eclipsing binary member of the young **~100 Myr Blanco 1 open cluster**, showing a single `7.89%`, `11.36 hr` flat-bottomed eclipse in S107 (`4274.8043 BTJD`, zero eclipses in S29/S69/S96/S106; Gaia DR3 `RVamp = 25.00 km/s`).
+* **`TIC 144537883`**: Unlisted eclipsing hierarchical triple (`1.07″` co-moving Gaia pair, `+17σ` secondary eclipses).
+* **Independent Recoveries**: Sextuply-eclipsing six-star system **`TIC 168789840`** (`TYC 7037-89-1`, Powell et al. 2021), `2+2` quadruple candidate `TIC 146435300`, `EBLM J0021-16`, `EBLM J0104-38`, `EBLM J0546-18`, `KELT KS32C05369`, plus independent re-detections of our Sector 108 systems `TYC 6440-73-1`, `CD-26 1162 B`, and `TIC 146320922`.
