@@ -1,0 +1,41 @@
+# Exoplanet Hunter — NASA TESS Single-Transit Pipeline
+
+Automated Python pipeline for hunting **undiscovered long-period (single-transit) exoplanet candidates** in NASA TESS public SPOC 2-minute light curves.
+
+## Strategy
+
+NASA's automated transit-search pipelines generally require ≥ 2 periodic transits within a single ~27-day observing sector, leaving long-period (potentially habitable-zone) **single-transit** planets largely unexplored. This toolkit:
+
+1. **Cross-matches & excludes known targets** using live NASA Exoplanet Archive (Confirmed Planets + TOIs) and ExoFOP-TESS (Community TOIs).
+2. **Two-stage transit-preserving detrending** (wide 3.5-day masked rolling median + finer out-of-transit Savitzky-Golay smoothing) that removes stellar variability while preserving single transits up to ~24 hours long.
+3. **Multi-duration matched-filter search** (1.5–24 hr) scored by empirical **red-noise SNR** ($\text{SNR}_{\text{red}}$) and full 2-minute trapezoid fitting.
+4. **Automated false-positive vetting**:
+   - Raw `SAP_FLUX` vs `PDCSAP_FLUX` consistency check
+   - `SAP_BKG` background spike check (linearly detrended)
+   - `MOM_CENTR1/2` centroid shift & spacecraft momentum-dump step-jump rejection (`MOMENTUM_DUMP_JUMP`)
+   - Orbit gap & symmetry/baseline-step checks
+5. **Deep Vetting (`deep-vet`)**:
+   - All-sector TESS SPOC repeat-transit scan
+   - Pixel-level **TPF in-transit minus out-of-transit difference imaging**
+   - Live **ExoFOP-TESS**, **SIMBAD (CfA TAP)**, and **ESA Gaia DR3** (parallax, RUWE, and spectroscopic-binary RV amplitude) cross-checks.
+
+## Quickstart
+
+```bash
+# 1. Calibrate on known single-transit TESS discovery TOI-2180 b
+uv run exoplanet-hunter calibrate
+
+# 2. Scan unknown bright dwarf stars in TESS Sector 109 (or any sector)
+uv run exoplanet-hunter hunt --sector 109 --limit 500 --offset 250 --max-tmag 13.5 --max-rstar 2.5 --workers 10
+
+# 3. Deep-vet a surviving candidate (TPF difference image + Gaia DR3 + SIMBAD + all sectors)
+uv run exoplanet-hunter deep-vet 425178414 --sector 109 --t0 4324.0770 --duration 10.56
+```
+
+## Project Structure
+
+- `src/exoplanet_hunter/detector.py` — Detrending, matched-filter search, trapezoid fit, automated vetting
+- `src/exoplanet_hunter/catalogs.py` — NASA Exoplanet Archive, ExoFOP CTOI, STScI MAST sector FITS fetcher
+- `src/exoplanet_hunter/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
+- `src/exoplanet_hunter/plotting.py` — 5-panel automated vetting diagnostic figures
+- `src/exoplanet_hunter/hunter.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
