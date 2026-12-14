@@ -139,6 +139,8 @@ def _scan_one_star(
     max_rstar: float,
     max_contratio: float,
     out_plot_dir: Path,
+    max_scatter_ppm: float = 8000.0,
+    max_teff: float = 7500.0,
 ) -> dict[str, Any]:
     try:
         with warnings.catch_warnings():
@@ -158,10 +160,16 @@ def _scan_one_star(
                 return {"tic_id": tic_id, "status": "SKIPPED_GIANT", "candidates": [], "plots": [], "error": None}
             if cont is not None and cont > max_contratio:
                 return {"tic_id": tic_id, "status": "SKIPPED_CROWDED", "candidates": [], "plots": [], "error": None}
-            if teff is not None and teff > 7500:
+            if teff is not None and teff > max_teff:
                 return {"tic_id": tic_id, "status": "SKIPPED_HOT", "candidates": [], "plots": [], "error": None}
 
-            cands, diag = detect_single_transits(lc, tic_id=tic_id, sector=sector, stellar_params=stellar_params)
+            cands, diag = detect_single_transits(
+                lc,
+                tic_id=tic_id,
+                sector=sector,
+                stellar_params=stellar_params,
+                max_lc_scatter_ppm=max_scatter_ppm,
+            )
 
         saved_plots = []
         for rank, c in enumerate(cands, start=1):
@@ -246,6 +254,8 @@ def cmd_hunt(args: argparse.Namespace) -> None:
                 args.max_rstar,
                 args.max_contratio,
                 plot_dir,
+                args.max_scatter,
+                args.max_teff,
             ): tid
             for tid, url in batch
         }
@@ -406,7 +416,9 @@ def main() -> None:
     p_hunt.add_argument("--min-tmag", type=float, default=4.5, help="Minimum TESS magnitude to skip saturated stars (default: 4.5)")
     p_hunt.add_argument("--max-tmag", type=float, default=11.5, help="Maximum TESS magnitude (default: 11.5)")
     p_hunt.add_argument("--max-rstar", type=float, default=1.6, help="Maximum stellar radius in R_sun (default: 1.6)")
+    p_hunt.add_argument("--max-teff", type=float, default=7500.0, help="Maximum stellar Teff in K (default: 7500)")
     p_hunt.add_argument("--max-contratio", type=float, default=0.15, help="Maximum TIC contamination ratio (default: 0.15)")
+    p_hunt.add_argument("--max-scatter", type=float, default=8000.0, help="Maximum 2-min LC scatter in ppm (default: 8000)")
     p_hunt.add_argument("--workers", type=int, default=6, help="Concurrent download/scan workers (default: 6)")
     p_hunt.add_argument("--tag", type=str, default="", help="Optional output folder tag (e.g. b2)")
     p_hunt.add_argument("--skip-cached", action="store_true", help="Skip targets whose FITS file is already in data/fits/")

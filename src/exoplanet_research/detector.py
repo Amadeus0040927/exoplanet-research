@@ -608,8 +608,9 @@ def _fit_and_vet_candidate(
                 sap_depth = -shift_s / base_s
                 sap_depth_ratio = float(sap_depth / max(depth_best, 1e-6))
 
-    # 4. Background flux (SAP_BKG) spike check (linearly detrended across local OOT shoulders)
+    # 4. Background flux (SAP_BKG) spike & unsubtracted asteroid-photobomb check
     bkg_sigma: float | None = None
+    asteroid_bkg_artifact = False
     if sap_bkg is not None:
         bkg_win = sap_bkg[win_mask]
         oot_mask = left_sh | right_sh
@@ -618,6 +619,25 @@ def _fit_and_vet_candidate(
             shift_b, sig_b, _ = bkg_res
             if np.isfinite(sig_b) and sig_b > 0:
                 bkg_sigma = float(abs(shift_b) / sig_b)
+            # If background exhibits a sharp localized bump above its smooth quadratic curve
+            # AND unsubtracted (SAP_FLUX + SAP_BKG) fails to drop (canceling out the star dip
+            # on a passing asteroid), flag ASTEROID_BKG_ARTIFACT. Exclude huge smooth bright-star
+            # Earth-shine ramps (where |d_tot| >> |d_sap| on bright stars with med_sap > 500 e-/s).
+            if sap_flux is not None:
+                bkg_q = _oot_poly_residual(t_win, bkg_win, oot_mask, in_mask, deg=2)
+                if bkg_q is not None:
+                    shift_bq, sig_bq, _ = bkg_q
+                    if shift_bq > 0 and np.isfinite(sig_bq) and sig_bq > 0 and (shift_bq / sig_bq) > 2.5:
+                        sap_q = _oot_poly_residual(t_win, sap_flux[win_mask], oot_mask, in_mask, deg=2)
+                        tot_q = _oot_poly_residual(t_win, sap_flux[win_mask] + bkg_win, oot_mask, in_mask, deg=2)
+                        if sap_q is not None and tot_q is not None:
+                            d_sap_e, _, base_sap_e = sap_q
+                            d_tot_e = tot_q[0]
+                            if d_sap_e < 0 and shift_bq > 0.70 * abs(d_sap_e):
+                                if (-0.25 * abs(d_sap_e) <= d_tot_e <= 0.85 * abs(d_sap_e)) or (
+                                    base_sap_e < 500.0 and d_tot_e > -0.25 * abs(d_sap_e)
+                                ):
+                                    asteroid_bkg_artifact = True
 
     # 5. Centroid shift & momentum-dump step check (MOM_CENTR1, MOM_CENTR2)
     centroid_shift_px: float | None = None
@@ -760,6 +780,9 @@ def _fit_and_vet_candidate(
                         hard_reject = True
         except Exception:
             pass
+    if asteroid_bkg_artifact:
+        flags.append("ASTEROID_BKG_ARTIFACT")
+        hard_reject = True
     if bkg_sigma is not None and bkg_sigma > 6.0:
         flags.append("BKG_SPIKE")
         hard_reject = True

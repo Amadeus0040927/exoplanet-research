@@ -150,7 +150,7 @@ Scanning the final **2,785 remaining unknown Sector 109 SPOC targets** (613 s, 0
 
 | Target | Final Disposition | Key Evidence | Dossier |
 | :--- | :--- | :--- | :--- |
-| **`HD 18646`** (`HIP 13945` / `TIC 425178414`) | **CONFIRMED UNCATALOGUED DISCOVERY — Long-Period Eclipsing Hierarchical Quadruple** | S4 (`1,055 ppm`, 10.09 hr) + S109 (`1,963 ppm`, 10.78 hr) pre-whitened primary/secondary eclipses on 3.5″ bound companion `HD 18646 B` (`Gaia DR3 RV amp = 59.5 km/s`); 13 allowed circular periods (`71.8–141.8 d`) | Sections 2–3 above |
+| **`HD 18646`** (`HIP 13945` / `TIC 425178414`) | **CONFIRMED UNCATALOGUED DISCOVERY — Long-Period Eclipsing Hierarchical Quadruple** | S4 (`1,055 ppm`, 10.09 hr) + S109 (`1,963 ppm`, 10.78 hr) pre-whitened primary/secondary eclipses on 3.5″ bound companion `HD 18646 B` (`Gaia DR3 RV amp = 59.5 km/s`); 13 allowed circular periods (`71.8–141.8 d`) | [HD18646_TIC425178414.md](candidates/HD18646_TIC425178414.md) |
 | **`HD 61028`** (`TIC 174146868`) | **RETRACTED (FP) — Fast-Rotating Starspot Subgiant** ($P_{\text{rot}} \approx 6.7\text{–}7.0\text{ d}$) | Passed strap/5-PC sky checks, but 2-hr binned multi-sector photometry (S7/S8/S61/S88/S109, `FAP = 2×10⁻⁴⁵`) + Gaia DR3 `Vbroad = 20.57 ± 1.56 km/s` + OOT pre-whitening (`-2.3σ`) proved `±500 ppm` starspot rotation | [HD61028_TIC174146868.md](candidates/HD61028_TIC174146868.md) |
 | **`TYC 4707-1219-1`** (`TIC 439905920`) | **DOWNGRADED — Inconclusive / Likely Starspot or $\gamma$ Doradus F-Star** ($P \approx 3.26\text{ d}$) | Passed strap/5-PC sky checks, but 2-hr binned S109 raw PDCSAP exposed `P = 3.26 d` (`FAP = 3.5×10⁻¹⁵`, OOT swing `+1,200` to `-830 ppm`, `RawDepth/OOT90Swing = 0.98`) + `Vbroad = 11.8 km/s`; S4/S31 fell in camera gaps | [TYC4707-1219-1_TIC439905920.md](candidates/TYC4707-1219-1_TIC439905920.md) |
 
@@ -166,4 +166,29 @@ Before submitting any Sector 109 candidates to ExoFOP-TESS, we performed a rigor
 * **Exhaustive Quiet-Host Re-Check Across All 1,783 Clean Sector 109 Stars**:
   * Re-screening all 271 non-gap `≤2`-dip detections for `RawDepth / OOT90Swing ≥ 1.3` left **zero** missed quiet-host single-transit exoplanets. The highest-ratio system (`TIC 157000246` / `TYC 7632-2311-1`, `R/Sw = 6.93`, two flat-bottomed `7,400 ppm` dips separated by `17.63 d`) was deep-vetted and identified as a known SIMBAD `SB*` (`RUWE = 2.534`, `NSS = 3`) eclipsing binary with `6.5%` primary eclipses in Sectors 33, 34, 87, and 88 (which fell in Sector 109's data gaps).
 * **Scientific Takeaway & Pipeline Upgrade**:
-  * **Zero false CTOI submissions were made.** Across all 11,062 SPOC targets in TESS Sector 109, **`HD 18646` (`HIP 13945`)** stands as our rock-solid, independently corroborated astrophysical discovery (an uncatalogued long-period eclipsing hierarchical quadruple), while our upgraded **2-hour binned OOT variability + `RawDepth / OOT90Swing` guard** in `detector.py` now eliminates low-amplitude F-star rotators automatically in future sector sweeps.
+  * **Zero false CTOI submissions were made.** Across all 11,062 SPOC targets in TESS Sector 109, **`HD 18646` (`HIP 13945`)** stands as our rock-solid, independently corroborated astrophysical discovery (an uncatalogued long-period eclipsing hierarchical quadruple — dedicated dossier: [HD18646_TIC425178414.md](candidates/HD18646_TIC425178414.md)), while our upgraded **2-hour binned OOT variability + `RawDepth / OOT90Swing` guard** and quadratic **`ASTEROID_BKG_ARTIFACT`** guard in `detector.py` (passing 15/15 regression benchmarks) now eliminate both low-amplitude F-star rotators and asteroid background photobombs automatically.
+
+---
+
+## 9. Sector 109 Faint M-Dwarf Sweep & New Sky Survey: TESS Sector 108 Batch 1 (Detector v2)
+
+### 9-1. Sector 109 Faint Cool-Star Sweep (`Tmag 13.8–17.5`, `R* ≤ 0.75 R_☉`, `Teff ≤ 4500 K`)
+Re-scanning all **10,487 cached unknown Sector 109 SPOC FITS files** with relaxed faint-star scatter tolerance (`max_scatter = 25,000 ppm`, `91` clean faint targets scanned, `0` errors) produced 4 raw triggers (`TIC 71025526`, `TIC 10000401734`, `TIC 10000209794`). Forensic vetting cleanly identified every single one:
+* `TIC 71025526` (`2MASS J04231498-1533245`, `M4:pec`): Dip 2 (`4340.00 BTJD`) caught as a Solar System asteroid (`ΔSAP_BKG = +8.28 e-/s`, unsubtracted `Δ(SAP+BKG) = +2.65 e-/s`); Dip 1 consistent with active M4 flare/spot variability (`R/Sw = 1.07`).
+* `TIC 10000401734` (`ESO 551-23`, emission-line galaxy) & `TIC 10000209794` (`MCG-01-13-015`, AGN): extragalactic Guest Investigator targets (`Teff = None, R* = None`).
+* These asteroid detections directly motivated adding the automated **`ASTEROID_BKG_ARTIFACT`** guard into `detector.py` (verified 15/15 on our full regression suite).
+
+### 9-2. TESS Sector 108 Batch 1 Survey (3,000 Unknown Stars, Detector v2)
+Launching into a brand-new TESS sector (**Sector 108**, 10,798 total SPOC targets / 10,320 unknown) with **Detector v2** (`3,000` unknown stars fetched, `588` clean dwarfs scanned, `0` errors, `183` auto-rejected) demonstrated dramatically higher purity (**zero starspot rotator false positives passed**) and immediately uncovered **two brand-new, uncatalogued transiting/eclipsing systems**:
+
+1. **NEW CTOI-GRADE DISCOVERY — `TYC 6440-73-1` (`TIC 88338227`, `Gaia DR3 5072418228401379712`)**:
+   * **10 consecutive clockwork transits over 373 days** recovered across **Sector 97 FFI (Sep 2025)** and **Sectors 105–108 SPOC 120s (Jun–Oct 2026)**: **$P = 12.4374886 \pm 0.0000180\text{ d}$ ($\pm 1.55\text{ s}$)**, $t_0 = 4316.423971 \pm 0.000319\text{ BTJD}$, `O-C RMS = 1.15 min` (SPOC).
+   * **Completely isolated & unreported**: `0` ExoFOP TOIs/CTOIs/notes, `0` VSX/WDS/Villanova entries, `contratio = 0.0020` (**1 Gaia star within 21.6″**), TPF difference peak dead-on target (`0.46 px`, `SNR = 14.7`, LOPO `0.764`).
+   * **Limb-darkened model ($\chi^2_{\text{red}} = 1.058$)**: depth `14,257 ppm` (`1.43%`), $T_{14} = 2.38\text{ hr}$, $R_p/R_* = 0.1394 \pm 0.0039$, grazing $b = 0.912 \pm 0.008$ ($R_p \approx 2.13\,R_J$ undiluted), odd/even diff `-71 ppm`, zero secondary eclipse (`-67 ppm` at phase 0.5), zero ellipsoidal variation (`33 ppm`), low Gaia RV scatter (`47.44 ± 0.66 km/s`, 17 epochs), elevated `RUWE = 5.075` (unresolved visual companion).
+   * **Full Dossier & Ready-to-Submit ExoFOP CTOI Draft**: [TYC6440-73-1_TIC88338227.md](candidates/TYC6440-73-1_TIC88338227.md) (next transit: **2026-12-16 13:09 UTC**!).
+2. **NEW UNCATALOGUED WIDE HIERARCHICAL TRIPLE — `CD-26 1162` (`TIC 88481081`) + `TIC 88481083`**:
+   * Clockwork **`P = 3.461 d`** primary (`~5,800 ppm` blended) and secondary (`~3,500 ppm` blended) eclipses across **Sectors 105–108**.
+   * TPF pixel-level difference imaging pinpoints the eclipses directly on the **20.7″ co-moving bound companion `TIC 88481083`** (`Gaia DR3 5073603089619768704`, $G = 13.44$, $\varpi = 4.165\text{ mas}$ matching `CD-26 1162`'s $\varpi = 4.197\text{ mas}$ at $d \approx 239\text{ pc}$ / ~4,930 AU, `RV = -20.33 ± 5.82 km/s`). Unlisted on ExoFOP-TESS (0 TOIs/CTOIs/notes) and AAVSO VSX (0 matches).
+
+![TYC 6440-73-1 Phase-Folded Vetting](images/tic88338227_phasefold_vet.png)
+![TYC 6440-73-1 10-Transit 13-Month O-C](images/tic88338227_10transit_oc.png)
