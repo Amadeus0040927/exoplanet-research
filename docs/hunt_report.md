@@ -79,3 +79,21 @@ With the momentum-dump centroid-jump guard (`MOMENTUM_DUMP_JUMP`) active, we sca
 
 ### HD 49866 / TIC 78382063 Per-Pixel Forensic Check (Unmasking BEB on Pixel `(6, 6)`)
 ![HD 49866 4-Pixel Check](images/hd49866_4pixel_check.png)
+
+
+---
+
+## 5. Batch 3 Live Sweep (3,000 Unknown Sector 109 Stars) & Pipeline v2 Hardening
+
+With upgraded false-positive guards (`CENTER_PEAK_PULSATOR`, quadratic OOT `SAP_MISMATCH`, saturated-star `--min-tmag 4.5` filter, automated **Leave-One-Pixel-Out (LOPO)** TPF vetting, and VizieR CfA Gaia DR3 fallback), we scanned an additional **3,000 unknown Sector 109 stars** (`offset=1750..4750`, 14 workers, 634 s, 0 errors; **512** clean dwarf/subgiant light curves analyzed, **259** candidates auto-rejected).
+
+* **Cumulative Sector 109 progress**: **4,750 unknown SPOC targets fetched** (**809** clean dwarfs/subgiants scanned, **0 errors**).
+* **Notable Batch 3 findings**:
+  * **`TIC 38125059` (`HD 78643`, $T_{\text{mag}} = 6.23$)**: Recovered a 6-sector clockwork eclipsing system across 2019–2026 (`P = 8.48730 d`, primary ~900 ppm / secondary ~450 ppm, with bound 2.3″ companion `HD 78643 B`). Cross-check confirmed it is listed in the Villanova TESS EB catalog (Prša et al. 2022).
+  * **`TIC 9293388` (`HD 30689`, F8V, $T_{\text{mag}} = 8.58$, `contratio = 0.0002`, Gaia `RUWE = 1.111`, `RV = 33.78 ± 0.18 km/s`)**: Passed automated LOPO TPF vetting (`max_pixel_snr = 34.75`, `lopo_retention = 0.646`, `single_pixel_beb_suspect = False`), proving the ~0.8% dip at `t0 = 4327.60 BTJD` is intrinsic to the star. However, un-detrended `PDCSAP` & `SAP` analysis across Sectors 5, 32, and 109 revealed a strong **`P = 5.73 d` starspot rotation wave** (`Lomb-Scargle power = 0.65–0.82`) associated with the ROSAT X-ray source `1RXS J044925.9-103510`.
+* **Resulting Pipeline Hardening**:
+  * Fixed Prša et al. (2022) Villanova TESS EB catalog ingestion via **VizieR Harvard CfA**, raising automatic known-target exclusions to **19,092 unique TICs** (4,569 confirmed + 7,841 TOIs + 4,936 CTOIs + **4,578 TESS EBs**).
+  * Added an automated raw-flux Lomb-Scargle **`STARSPOT_ROTATOR`** guard in `detector.py` (automatically rejects `HD 30689` and `TIC 121711742` while keeping `TOI-2180 b` and `HD 18646` clean `PASS_A`).
+
+### HD 30689 (TIC 9293388) Un-Detrended 3-Sector Starspot Verification
+![HD 30689 Raw 3-Sector Rotation](images/hd30689_raw_all3_sectors.png)

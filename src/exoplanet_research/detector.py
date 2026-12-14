@@ -497,10 +497,10 @@ def _fit_and_vet_candidate(
     if len(t_fit) < 25:
         return None
 
-    # Trapezoid nonlinear least-squares fit
+    # Trapezoid nonlinear least-squares fit (cap duration at 28 hr to avoid multi-day starspot waves)
     x0 = np.array([t0_init, depth_init, dur_init, 0.5, 1.0])
     lb = np.array([t0_init - dur_init, min_depth * 0.5, 0.03, 0.0, 0.98])
-    ub = np.array([t0_init + dur_init, max_depth * 1.3, min(1.5, dur_init * 2.5), 0.95, 1.02])
+    ub = np.array([t0_init + dur_init, max_depth * 1.3, min(1.17, dur_init * 2.2), 0.95, 1.02])
     x0 = np.clip(x0, lb + 1e-6, ub - 1e-6)
 
     def _resid(params: np.ndarray) -> np.ndarray:
@@ -563,8 +563,17 @@ def _fit_and_vet_candidate(
     else:
         baseline_step = 1.0
 
-    # Helper: fit linear trend to OOT points so smooth monotonic drift doesn't mimic an in-transit jump
-    def _oot_linear_residual(t_arr: np.ndarray, y_arr: np.ndarray, oot_m: np.ndarray, in_m: np.ndarray) -> tuple[float, float, float] | None:
+    # 2b. Core-dip check: ensure the middle of the transit is actually dimmed (kills pulsator double-trough triggers!)
+    core_in = np.abs(t_win - t0_best) <= 0.18 * dur_best
+    core_depth_ratio = 1.0
+    if np.sum(core_in) >= 4:
+        core_depth = base_best - float(np.median(f_win[core_in]))
+        core_depth_ratio = float(core_depth / max(depth_best, 1e-6))
+
+    # Helper: fit polynomial trend to OOT points so smooth drift doesn't mimic an in-transit jump
+    def _oot_poly_residual(
+        t_arr: np.ndarray, y_arr: np.ndarray, oot_m: np.ndarray, in_m: np.ndarray, deg: int = 1
+    ) -> tuple[float, float, float] | None:
         valid_oot = oot_m & np.isfinite(y_arr)
         valid_in = in_m & np.isfinite(y_arr)
         if np.sum(valid_oot) < 10 or np.sum(valid_in) < 5:
@@ -573,11 +582,12 @@ def _fit_and_vet_candidate(
         y_o = y_arr[valid_oot]
         t_i = t_arr[valid_in] - t0_best
         y_i = y_arr[valid_in]
-        if np.ptp(t_o) > 1e-4:
-            slope, intercept = np.polyfit(t_o, y_o, 1)
-            oot_res = y_o - (slope * t_o + intercept)
-            in_res = y_i - (slope * t_i + intercept)
-            base_val = float(intercept)
+        use_deg = deg if (np.ptp(t_o) > 1e-4 and np.sum(valid_oot) >= 30) else (1 if np.ptp(t_o) > 1e-4 else 0)
+        if use_deg >= 1:
+            coeffs = np.polyfit(t_o, y_o, use_deg)
+            oot_res = y_o - np.polyval(coeffs, t_o)
+            in_res = y_i - np.polyval(coeffs, t_i)
+            base_val = float(coeffs[-1])
         else:
             base_val = float(np.median(y_o))
             oot_res = y_o - base_val
@@ -586,12 +596,12 @@ def _fit_and_vet_candidate(
         sig_oot = _mad_sigma(oot_res)
         return shift, sig_oot, base_val
 
-    # 3. SAP vs PDCSAP consistency check (linearly detrended across local OOT shoulders)
+    # 3. SAP vs PDCSAP consistency check (quadratic OOT baseline removes smooth SAP ramps cleanly)
     sap_depth_ratio: float | None = None
     if sap_flux is not None:
         sap_win = sap_flux[win_mask]
         oot_mask = left_sh | right_sh
-        sap_res = _oot_linear_residual(t_win, sap_win, oot_mask, in_mask)
+        sap_res = _oot_poly_residual(t_win, sap_win, oot_mask, in_mask, deg=2)
         if sap_res is not None:
             shift_s, _, base_s = sap_res
             if base_s > 0:
@@ -603,7 +613,7 @@ def _fit_and_vet_candidate(
     if sap_bkg is not None:
         bkg_win = sap_bkg[win_mask]
         oot_mask = left_sh | right_sh
-        bkg_res = _oot_linear_residual(t_win, bkg_win, oot_mask, in_mask)
+        bkg_res = _oot_poly_residual(t_win, bkg_win, oot_mask, in_mask, deg=1)
         if bkg_res is not None:
             shift_b, sig_b, _ = bkg_res
             if np.isfinite(sig_b) and sig_b > 0:
@@ -618,8 +628,8 @@ def _fit_and_vet_candidate(
         cy_w = mom_centr2[win_mask]
         oot_mask = (left_sh | right_sh) & np.isfinite(cx_w) & np.isfinite(cy_w)
         in_c_mask = in_mask & np.isfinite(cx_w) & np.isfinite(cy_w)
-        res_x = _oot_linear_residual(t_win, cx_w, oot_mask, in_c_mask)
-        res_y = _oot_linear_residual(t_win, cy_w, oot_mask, in_c_mask)
+        res_x = _oot_poly_residual(t_win, cx_w, oot_mask, in_c_mask, deg=1)
+        res_y = _oot_poly_residual(t_win, cy_w, oot_mask, in_c_mask, deg=1)
         if res_x is not None and res_y is not None:
             dx, sig_x, _ = res_x
             dy, sig_y, _ = res_y
@@ -678,6 +688,9 @@ def _fit_and_vet_candidate(
     if near_gap:
         flags.append("NEAR_GAP_EDGE")
         hard_reject = True
+    if core_depth_ratio < 0.35:
+        flags.append("CENTER_PEAK_PULSATOR")
+        hard_reject = True
     if symmetry_diff > 0.55:
         flags.append("ASYMMETRIC")
         hard_reject = True
@@ -686,9 +699,30 @@ def _fit_and_vet_candidate(
     if baseline_step > 0.50:
         flags.append("BASELINE_STEP")
         hard_reject = True
-    if sap_depth_ratio is not None and (sap_depth_ratio < 0.25 or sap_depth_ratio > 3.5):
+    if sap_depth_ratio is not None and (sap_depth_ratio < 0.38 or sap_depth_ratio > 3.5):
         flags.append("SAP_MISMATCH")
         hard_reject = True
+    if dur_best * 24.0 > 26.0 and flat_best < 0.65:
+        flags.append("LONG_ROTATION_WAVE")
+        hard_reject = True
+
+    # Reject strong periodic starspot rotators masquerading as >14-hr transits
+    if dur_best * 24.0 > 14.0 and len(time) >= 400:
+        try:
+            from astropy.timeseries import LombScargle
+
+            raw_norm = raw_flux / np.nanmedian(raw_flux)
+            raw_std_ppm = float(np.nanstd(raw_norm) * 1e6)
+            if raw_std_ppm > 1800.0:
+                # Subsample for speed (~1500 points max)
+                step_s = max(1, len(time) // 1500)
+                ls = LombScargle(time[::step_s], raw_norm[::step_s] - 1.0)
+                _, ls_pow = ls.autopower(minimum_frequency=1.0 / 12.0, maximum_frequency=1.0 / 1.2)
+                if float(np.max(ls_pow)) > 0.40:
+                    flags.append("STARSPOT_ROTATOR")
+                    hard_reject = True
+        except Exception:
+            pass
     if bkg_sigma is not None and bkg_sigma > 6.0:
         flags.append("BKG_SPIKE")
         hard_reject = True

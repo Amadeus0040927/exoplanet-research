@@ -115,14 +115,27 @@ class KnownCatalogs:
         path = self.cat_dir / "tess_eb_prsa2022.csv"
         if force_refresh or not _is_fresh(path, max_age_days=30.0):
             try:
-                # Villanova TESS Eclipsing Binary Catalog (Prsa et al. 2022, VizieR J/ApJS/258/16)
-                from astroquery.vizier import Vizier
-
-                v = Vizier(columns=["TIC"], row_limit=10000)
-                tables = v.get_catalogs("J/ApJS/258/16")
-                if len(tables) > 0:
-                    df_eb = tables[0].to_pandas()
-                    df_eb.to_csv(path, index=False)
+                # Villanova TESS Eclipsing Binary Catalog (Prsa et al. 2022, VizieR J/ApJS/258/16 via CfA mirror)
+                r = requests.get(
+                    "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+                    params={
+                        "-source": "J/ApJS/258/16/tess-ebs",
+                        "-out": "TIC",
+                        "-out.max": "unlimited",
+                    },
+                    timeout=45,
+                )
+                r.raise_for_status()
+                tics = []
+                for ln in r.text.splitlines():
+                    ln = ln.strip()
+                    if not ln or ln.startswith("#"):
+                        continue
+                    tid = _parse_tic_int(ln.split("\t")[0])
+                    if tid is not None:
+                        tics.append(tid)
+                if tics:
+                    pd.DataFrame({"TIC": sorted(set(tics))}).to_csv(path, index=False)
             except Exception as e:
                 print(f"[warn] Could not fetch Prsa+2022 TESS EB catalog (non-fatal): {e}")
                 if not path.exists():

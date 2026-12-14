@@ -134,6 +134,7 @@ def _scan_one_star(
     tic_id: int,
     sector: int,
     fits_url: str,
+    min_tmag: float,
     max_tmag: float,
     max_rstar: float,
     max_contratio: float,
@@ -151,8 +152,8 @@ def _scan_one_star(
             teff = stellar_params.get("Teff")
 
             # Fast physical pre-filter using FITS header metadata
-            if tmag is not None and tmag > max_tmag:
-                return {"tic_id": tic_id, "status": "SKIPPED_FAINT", "candidates": [], "plots": [], "error": None}
+            if tmag is not None and (tmag < min_tmag or tmag > max_tmag):
+                return {"tic_id": tic_id, "status": "SKIPPED_MAG", "candidates": [], "plots": [], "error": None}
             if rad is not None and (rad < 0.12 or rad > max_rstar):
                 return {"tic_id": tic_id, "status": "SKIPPED_GIANT", "candidates": [], "plots": [], "error": None}
             if cont is not None and cont > max_contratio:
@@ -234,6 +235,7 @@ def cmd_hunt(args: argparse.Namespace) -> None:
                 tid,
                 sector,
                 url,
+                args.min_tmag,
                 args.max_tmag,
                 args.max_rstar,
                 args.max_contratio,
@@ -395,6 +397,7 @@ def main() -> None:
     p_hunt.add_argument("--limit", type=int, default=120, help="Number of prime dwarf stars to scan (default: 120)")
     p_hunt.add_argument("--offset", type=int, default=0, help="Offset in shuffled target pool for sequential sweeps")
     p_hunt.add_argument("--seed", type=int, default=42, help="Random seed for reproducible target sampling")
+    p_hunt.add_argument("--min-tmag", type=float, default=4.5, help="Minimum TESS magnitude to skip saturated stars (default: 4.5)")
     p_hunt.add_argument("--max-tmag", type=float, default=11.5, help="Maximum TESS magnitude (default: 11.5)")
     p_hunt.add_argument("--max-rstar", type=float, default=1.6, help="Maximum stellar radius in R_sun (default: 1.6)")
     p_hunt.add_argument("--max-contratio", type=float, default=0.15, help="Maximum TIC contamination ratio (default: 0.15)")

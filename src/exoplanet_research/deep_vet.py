@@ -49,9 +49,12 @@ def check_simbad(ra: float | None, dec: float | None, tic_id: int) -> dict[str, 
 
 
 def check_gaia_dr3_companions(ra: float | None, dec: float | None, radius_deg: float = 0.006) -> list[dict[str, Any]]:
-    """Query ESA Gaia DR3 TAP around target for RUWE, parallax, and spectroscopic-binary RV amplitude."""
+    """Query ESA Gaia DR3 TAP (with automatic VizieR CfA fallback when ESA Archive is busy)."""
     if ra is None or dec is None:
         return []
+    import csv
+    import io
+
     adql = f"""
     SELECT source_id, ra, dec, phot_g_mean_mag, parallax, parallax_error, pmra, pmdec,
            ruwe, radial_velocity, radial_velocity_error, rv_amplitude_robust, rv_nb_transits,
@@ -63,13 +66,53 @@ def check_gaia_dr3_companions(ra: float | None, dec: float | None, radius_deg: f
         r = requests.get(
             "https://gea.esac.esa.int/tap-server/tap/sync",
             params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql},
-            timeout=30,
+            timeout=15,
+        )
+        if r.status_code == 200 and r.text.lstrip().startswith("source_id,"):
+            return list(csv.DictReader(io.StringIO(r.text)))
+    except Exception:
+        pass
+
+    # Fallback: VizieR Harvard CfA mirror (I/355/gaiadr3)
+    try:
+        rad_arcsec = radius_deg * 3600.0
+        r = requests.get(
+            "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+            params={
+                "-source": "I/355/gaiadr3",
+                "-c": f"{ra} {dec}",
+                "-c.rs": f"{rad_arcsec:.1f}",
+                "-out": "Source,RA_ICRS,DE_ICRS,Gmag,RPmag,Plx,e_Plx,pmRA,pmDE,RUWE,RV,e_RV,NSS",
+                "-out.max": "20",
+            },
+            timeout=20,
         )
         if r.status_code == 200:
-            import csv
-            import io
-
-            return list(csv.DictReader(io.StringIO(r.text)))
+            lines = [ln for ln in r.text.splitlines() if ln.strip() and not ln.startswith("#")]
+            if len(lines) >= 4:
+                header = [h.strip() for h in lines[0].split("\t")]
+                out = []
+                for ln in lines[3:]:
+                    vals = [v.strip() for v in ln.split("\t")]
+                    if len(vals) < len(header):
+                        continue
+                    row = dict(zip(header, vals))
+                    out.append(
+                        {
+                            "source_id": row.get("Source"),
+                            "ra": row.get("RA_ICRS"),
+                            "dec": row.get("DE_ICRS"),
+                            "phot_g_mean_mag": row.get("Gmag"),
+                            "parallax": row.get("Plx"),
+                            "ruwe": row.get("RUWE"),
+                            "radial_velocity": row.get("RV"),
+                            "radial_velocity_error": row.get("e_RV"),
+                            "rv_amplitude_robust": None,
+                            "non_single_star": row.get("NSS"),
+                            "source_mirror": "vizier_cfa",
+                        }
+                    )
+                return out
     except Exception as e:
         return [{"error": str(e)}]
     return []
@@ -245,12 +288,61 @@ def run_tpf_difference_image(
         if target_px is not None:
             dist_px = float(np.hypot(peak_x - target_px["px"], peak_y - target_px["py"]))
 
+        # Automated Leave-One-Pixel-Out (LOPO) test to catch single-pixel Background Eclipsing Binaries!
+        lopo_info: dict[str, Any] = {}
+        if ap_mask is not None and np.sum(ap_mask) >= 3:
+            def _lin_dip(arr1d: np.ndarray) -> tuple[float, float]:
+                vo = oot_mask & np.isfinite(arr1d)
+                vi = in_mask & np.isfinite(arr1d)
+                if np.sum(vo) < 15 or np.sum(vi) < 5:
+                    return 0.0, 0.0
+                sl, ic = np.polyfit(t[vo] - t0_btjd, arr1d[vo], 1)
+                dip_e = float(np.median((sl * (t[vi] - t0_btjd) + ic) - arr1d[vi]))
+                dip_ppm = dip_e / max(abs(ic), 1.0) * 1e6
+                return dip_e, dip_ppm
+
+            full_e, full_ppm = _lin_dip(np.nansum(flux3d[:, ap_mask], axis=1))
+            ap_coords = np.argwhere(ap_mask)
+            best_pix_e = -1e18
+            best_pix_rc = (int(peak_y), int(peak_x))
+            for r_i, c_i in ap_coords:
+                pe, _ = _lin_dip(flux3d[:, r_i, c_i])
+                if pe > best_pix_e:
+                    best_pix_e = pe
+                    best_pix_rc = (int(r_i), int(c_i))
+
+            ap_lopo = ap_mask.copy()
+            ap_lopo[best_pix_rc[0], best_pix_rc[1]] = False
+            lopo_e, lopo_ppm = _lin_dip(np.nansum(flux3d[:, ap_lopo], axis=1))
+            retention = float(lopo_e / full_e) if full_e > 1e-3 else None
+            max_pix_frac = float(best_pix_e / full_e) if full_e > 1e-3 else None
+            beb_suspect = bool(
+                (retention is not None and retention < 0.25)
+                or (max_pix_frac is not None and max_pix_frac > 0.78)
+            )
+            lopo_sky = None
+            if wcs is not None:
+                sc_p = wcs.pixel_to_world(best_pix_rc[1], best_pix_rc[0])
+                lopo_sky = [round(float(sc_p.ra.deg), 6), round(float(sc_p.dec.deg), 6)]
+            lopo_info = {
+                "full_ap_dip_ppm": round(float(full_ppm), 1),
+                "full_ap_dip_e": round(float(full_e), 2),
+                "dominant_pixel_xy": [best_pix_rc[1], best_pix_rc[0]],
+                "dominant_pixel_sky_radec": lopo_sky,
+                "dominant_pixel_dip_e": round(float(best_pix_e), 2),
+                "lopo_dip_ppm": round(float(lopo_ppm), 1),
+                "lopo_retention_ratio": round(retention, 3) if retention is not None else None,
+                "dominant_pixel_fraction": round(max_pix_frac, 3) if max_pix_frac is not None else None,
+                "single_pixel_beb_suspect": beb_suspect,
+            }
+
         result = {
             "status": "OK",
             "peak_pixel": [int(peak_x), int(peak_y)],
             "peak_in_aperture": bool(ap_mask[peak_y, peak_x]) if ap_mask is not None else None,
             "peak_dist_from_target_px": dist_px,
             "max_pixel_snr": float(np.nanmax(snr_img)),
+            "lopo_check": lopo_info,
             "plot_path": str(out_path),
         }
     except Exception as e:
