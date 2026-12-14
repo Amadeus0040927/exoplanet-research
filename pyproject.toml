@@ -1,7 +1,7 @@
 [project]
-name = "exoplanet-hunter"
+name = "exoplanet-research"
 version = "0.1.0"
-description = "Add your description here"
+description = "NASA TESS exoplanet research and single-transit vetting pipeline"
 requires-python = ">=3.12"
 dependencies = [
     "astropy>=8.0.3",
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-exoplanet-hunter = "exoplanet_hunter:main"
+exoplanet-research = "exoplanet_research:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]

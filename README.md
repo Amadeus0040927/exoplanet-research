@@ -1,6 +1,6 @@
-# Exoplanet Hunter — NASA TESS Single-Transit Pipeline
+# Exoplanet Research — NASA TESS Single-Transit Pipeline
 
-Automated Python pipeline for hunting **undiscovered long-period (single-transit) exoplanet candidates** in NASA TESS public SPOC 2-minute light curves.
+Automated Python pipeline for researching and discovering **long-period (single-transit) exoplanet candidates** in NASA TESS public SPOC 2-minute light curves.
 
 ## Strategy
 
@@ -23,19 +23,20 @@ NASA's automated transit-search pipelines generally require ≥ 2 periodic trans
 
 ```bash
 # 1. Calibrate on known single-transit TESS discovery TOI-2180 b
-uv run exoplanet-hunter calibrate
+uv run exoplanet-research calibrate
 
 # 2. Scan unknown bright dwarf stars in TESS Sector 109 (or any sector)
-uv run exoplanet-hunter hunt --sector 109 --limit 500 --offset 250 --max-tmag 13.5 --max-rstar 2.5 --workers 10
+uv run exoplanet-research hunt --sector 109 --limit 500 --offset 250 --max-tmag 13.5 --max-rstar 2.5 --workers 10
 
 # 3. Deep-vet a surviving candidate (TPF difference image + Gaia DR3 + SIMBAD + all sectors)
-uv run exoplanet-hunter deep-vet 425178414 --sector 109 --t0 4324.0770 --duration 10.56
+uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --duration 10.56
 ```
 
 ## Project Structure
 
-- `src/exoplanet_hunter/detector.py` — Detrending, matched-filter search, trapezoid fit, automated vetting
-- `src/exoplanet_hunter/catalogs.py` — NASA Exoplanet Archive, ExoFOP CTOI, STScI MAST sector FITS fetcher
-- `src/exoplanet_hunter/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
-- `src/exoplanet_hunter/plotting.py` — 5-panel automated vetting diagnostic figures
-- `src/exoplanet_hunter/hunter.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
+- `src/exoplanet_research/detector.py` — Detrending, matched-filter search, trapezoid fit, automated vetting
+- `src/exoplanet_research/catalogs.py` — NASA Exoplanet Archive, ExoFOP CTOI, STScI MAST sector FITS fetcher
+- `src/exoplanet_research/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
+- `src/exoplanet_research/plotting.py` — 5-panel automated vetting diagnostic figures
+- `src/exoplanet_research/cli.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
+- `docs/hunt_report.md` — First calibration & Sector 109 research report

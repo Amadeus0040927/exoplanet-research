@@ -1,4 +1,4 @@
-"""CLI runner for NASA TESS Single-Transit Exoplanet Hunter."""
+"""CLI runner for NASA TESS Exoplanet Research Pipeline."""
 
 from __future__ import annotations
 
@@ -383,7 +383,7 @@ def cmd_deep_vet(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="NASA TESS Single-Transit Exoplanet Hunter")
+    parser = argparse.ArgumentParser(description="NASA TESS Exoplanet Research Pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_cal = sub.add_parser("calibrate", help="Calibrate detector on known single-transit TESS exoplanets")
