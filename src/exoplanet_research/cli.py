@@ -204,7 +204,13 @@ def cmd_hunt(args: argparse.Namespace) -> None:
     print(f"[2/3] Fetching SPOC 2-minute light curve list for Sector {sector} from STScI MAST...")
     entries = fetch_sector_lc_entries(sector, DATA_DIR)
     unexplored = [(tid, url) for tid, url in entries if tid not in known]
-    print(f"      Sector {sector} total SPOC targets: {len(entries)} | Unknown targets: {len(unexplored)}")
+    if args.skip_cached:
+        fits_dir = DATA_DIR / "fits"
+        cached_names = {p.name for p in fits_dir.glob(f"*s{sector:04d}*lc.fits")} if fits_dir.exists() else set()
+        before_n = len(unexplored)
+        unexplored = [(tid, url) for tid, url in unexplored if url.rsplit("/", 1)[-1] not in cached_names]
+        print(f"      Skipped {before_n - len(unexplored)} already-cached Sector {sector} stars.")
+    print(f"      Sector {sector} total SPOC targets: {len(entries)} | Remaining unknown targets: {len(unexplored)}")
 
     # Deterministic shuffle with seed so multiple sweeps or reproducible runs work cleanly
     rng = random.Random(args.seed)
@@ -403,6 +409,7 @@ def main() -> None:
     p_hunt.add_argument("--max-contratio", type=float, default=0.15, help="Maximum TIC contamination ratio (default: 0.15)")
     p_hunt.add_argument("--workers", type=int, default=6, help="Concurrent download/scan workers (default: 6)")
     p_hunt.add_argument("--tag", type=str, default="", help="Optional output folder tag (e.g. b2)")
+    p_hunt.add_argument("--skip-cached", action="store_true", help="Skip targets whose FITS file is already in data/fits/")
     p_hunt.add_argument("--refresh-catalogs", action="store_true", help="Force re-download of NASA/ExoFOP catalogs")
     p_hunt.set_defaults(func=cmd_hunt)
 

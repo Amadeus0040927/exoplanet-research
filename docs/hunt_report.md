@@ -97,3 +97,37 @@ With upgraded false-positive guards (`CENTER_PEAK_PULSATOR`, quadratic OOT `SAP_
 
 ### HD 30689 (TIC 9293388) Un-Detrended 3-Sector Starspot Verification
 ![HD 30689 Raw 3-Sector Rotation](images/hd30689_raw_all3_sectors.png)
+
+
+---
+
+## 6. Batch 4 Live Sweep (3,000 Brand-New Sector 109 Stars) — First Isolated Single-Star Exoplanet Candidate: `HD 61028` (`TIC 174146868`)
+
+Using `--skip-cached` with the full 19,092-star exclusion catalog, we scanned **3,000 brand-new unknown Sector 109 stars** (650 s, 0 errors; **503** clean dwarfs/subgiants analyzed; cumulative Sector 109 total: **7,750 stars fetched / 1,312 clean stars analyzed**).
+
+### Top Survivor: **`HD 61028` (`TIC 174146868`, `Gaia DR3 5585561748201641600`)**
+A bright, completely isolated, photometrically quiet 8.61-mag F7V subgiant (~690 light-years away) exhibiting a single, clean, symmetric **~21.5-hour U-shaped transit** centered at **`t0 = 4322.0419 BTJD`** (October 2026):
+
+| Property | Value | Vetting Status |
+| :--- | :--- | :--- |
+| Host Star | `HD 61028` (`F7V`, $T_{\text{mag}} = 8.61$, $R_* = 2.48 R_\odot$, $M_* = 1.35 M_\odot$, $T_{\text{eff}} = 6548\text{ K}$) | Ordinary single star (`*` in SIMBAD) |
+| Gaia DR3 Astrometry & RV | `RUWE = 0.923`, `RV = 19.65 ± 0.20 km/s`, `NSS = 0`, `plx = 4.703 mas` (212 pc) | **Clean single star** (no binary wobble/RV) |
+| Catalog / Literature Status | ExoFOP: 0 TOIs, 0 CTOIs, 0 notes; NASA Archive & SIMBAD: no planets/EBs | **Completely unreported** |
+| Nearby Star Contamination | `contratio = 0.0115`; brightest Gaia star within 25″ is $G = 17.73$ (< 0.04% flux) | **Zero viable BEB contaminants** |
+| Same-Camera/CCD Cross-Check | 20 bright stars on Sector 109 Camera 4 / CCD 2 at `4322.0419`: median **`-2 ppm`** | **Zero spacecraft/CCD systematic** |
+| Aperture-Size Independence | SPOC: `+657 ppm`; 3×3 box: `+826 ppm`; 5×5 wide box: `+564 ppm`; Center pixel `(4,5)`: `SNR = 19.3` | **Survives wide pointing-immune aperture** |
+| Host Quietness (2019–2026) | S7 (179 ppm), S8 (150 ppm), S61 (505 ppm, `LS=0.085`), S88 (466 ppm), S109 (521 ppm, `LS=0.048`) | **Glass-flat; not a starspot/pulsator** |
+| Transit Parameters | Depth ~540–800 ppm (`0.054–0.080%`), Duration **21.51 hr**, `flat_ratio = 0.43` | **Sub-Saturn / Saturn (~6.3–7.5 $R_\oplus$)** |
+| Implied Circular Period | **$P \approx 147\text{ days}$** (~5 months; single transit — follow-up needed for exact $P$) | **CTOI-grade single-transit candidate** |
+
+*Notable rejected lookalikes in Batch 4*: `TIC 459906670` (textbook Solar System asteroid passing through background sky annulus for 5.6 hr!), `TIC 231336559` / `HD 43370` (multi-sector F-star pulsation troughs), `TIC 53457068` (grazing 1.98-day V-shaped EB with synchronous centroid shift).
+
+### HD 61028 (TIC 174146868) Sector 109 Transit
+![HD 61028 Sector 109 Transit](images/PASS_B_TIC174146868_S109_r1.png)
+
+### Wide-Aperture (5×5) & Center-Pixel Confirmation
+![HD 61028 Aperture Test](images/hd61028_aperture_test.png)
+
+### TPF Difference Image & 6-Sector Baseline (2019–2026)
+![HD 61028 TPF Difference](images/tpf_diff_TIC174146868_S109.png)
+![HD 61028 All 6 Sectors](images/hd61028_all6_sectors.png)
