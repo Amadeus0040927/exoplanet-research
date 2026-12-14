@@ -131,3 +131,25 @@ A bright, completely isolated, photometrically quiet 8.61-mag F7V subgiant (~690
 ### TPF Difference Image & 6-Sector Baseline (2019–2026)
 ![HD 61028 TPF Difference](images/tpf_diff_TIC174146868_S109.png)
 ![HD 61028 All 6 Sectors](images/hd61028_all6_sectors.png)
+
+
+---
+
+## 7. Batch 5 Final Sweep & 100% Completion of NASA TESS Sector 109 (11,062 / 11,062 Stars)
+
+Scanning the final **2,785 remaining unknown Sector 109 SPOC targets** (613 s, 0 errors; **471** clean stars analyzed) achieved **100.0% coverage of all 11,062 SPOC 2-minute targets in Sector 109** (527 known excluded + 10,535 unknown fetched; **1,783 clean dwarfs & subgiants analyzed**, **0 errors** across all 5 batches).
+
+### Second Isolated Single-Transit Exoplanet Candidate: **`TYC 4707-1219-1` (`TIC 439905920`)**
+* **Host**: Completely isolated 9.91-mag F-type star ($T_{\text{eff}} = 6603\text{ K}$, $R_* = 1.48 R_\odot$, $M_* = 1.38 M_\odot$, `contratio = 0.0011`, **only 1 Gaia DR3 source within 21.6″**, `RUWE = 1.166`, `RV = 27.27 ± 0.62 km/s`, `NSS = 0`).
+* **Signal**: `PASS_A` (`flags = []`) single U-shaped transit at **`t0 = 4324.0211 BTJD`**, duration **20.41 hr**, `flat_ratio = 0.60`, depth **697 ppm** (detrended PDCSAP) / **1,529–1,684 ppm** (sky-subtracted SPOC / 3×3 / 5×5 wide box).
+* **Implied Planet**: **~4.3–6.6 $R_\oplus$** (Neptune to Sub-Saturn), circular $P_{\text{est}} \approx 601\text{ days}$ ($a \approx 1.55\text{ AU}$, $S \approx 1.56\,S_\oplus$, **$T_{\text{eq}} \approx 285\text{ K}$** — temperate / habitable-zone inner edge!).
+* **Vetting**: Dead-center TPF peak (`0.19 px`, `SNR = 18.2`), survives `5×5` wide box (`+1,684 ppm`), `0/15` same-CCD control stars dimmed (`median = -43 ppm`), glass-flat raw `PDCSAP`/`SAP` (`LS power = 0.056`), 0 ExoFOP / archive entries. Full dossier: [docs/candidates/TYC4707-1219-1_TIC439905920.md](candidates/TYC4707-1219-1_TIC439905920.md).
+* *Notable Batch 5 rejections*: `TIC 59992542` (`CD-22 2940`, caught via 3-sector raw plot as an evolving 3.5-day starspot rotator), `TIC 106626137` (`TYC 6545-1888-1`, caught via unsubtracted `flux + flux_bkg` check as a Solar System asteroid brightening background by `+8.61 e-/s`).
+
+### Sector 109 Grand Summary (100% Complete: 11,062 / 11,062 SPOC Targets)
+
+| Discovery | Type | Key Evidence | Dossier |
+| :--- | :--- | :--- | :--- |
+| **`HD 61028`** (`TIC 174146868`) | **Isolated Single-Transit Exoplanet Candidate #1** (CTOI-grade) | 8.61-mag F7V (`RUWE=0.923`, `RV=19.65±0.20`), 21.5 hr U-shaped transit (~6.3–7.5 $R_\oplus$, $P_{\text{est}} \approx 147\text{ d}$), glass-flat across 2019–2026 | [HD61028_TIC174146868.md](candidates/HD61028_TIC174146868.md) |
+| **`TYC 4707-1219-1`** (`TIC 439905920`) | **Isolated Single-Transit Exoplanet Candidate #2** (CTOI-grade, temperate!) | 9.91-mag F-star (`contratio=0.11%`, 1 Gaia star in 21.6″, `RUWE=1.166`), 20.4 hr U-shaped transit (~4.3–6.6 $R_\oplus$, $P_{\text{est}} \approx 601\text{ d}$, $T_{\text{eq}} \approx 285\text{ K}$) | [TYC4707-1219-1_TIC439905920.md](candidates/TYC4707-1219-1_TIC439905920.md) |
+| **`HD 18646`** (`HIP 13945` / `TIC 425178414`) | **Uncatalogued Long-Period Eclipsing Multiple System** (Hierarchical Quadruple) | S4 (`1,055 ppm`, 10.09 hr) + S109 (`1,963 ppm`, 10.78 hr) primary/secondary eclipses on 3.5″ companion `HD 18646 B` (`RV amp = 59.5 km/s`); 13 circular periods (`71.8–141.8 d`) | Sections 2–3 above |
