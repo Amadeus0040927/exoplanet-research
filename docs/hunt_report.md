@@ -310,7 +310,7 @@ To target genuinely unexplored territory outside the 2-minute SPOC and Planet Hu
 
 
 ### 14.3 Flagship World-First Discovery: `TIC 159737160` (`TYC 3089-995-1`)
-- **Full Peer-Reviewed Dossier**: [`docs/candidates/TIC159737160_TYC3089_995_1.md`](candidates/TIC159737160_TYC3089_995_1.md)
+- **Full Peer-Reviewed Dossier**: [`docs/candidates/TIC159737160_TYC3089_995_1.md`](candidates/TIC159737160_TYC3089_995_1.md) ([**Published on Planet Hunters TESS `Planets!`**](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4203998))
 - **Summary**: **World-first** `18.8–21.5σ` long-period (`P ≥ 58.96 d`) flat-bottomed (`flat = 0.86–0.87`) **`4.54 ± 0.14 R_⊕` Warm/Temperate Neptune** (`T14 = 4.62–4.76 hr`) transiting a bright single K1V dwarf (`T = 11.02`, `G = 11.56`, `d = 140.1 pc`, `M_G = 5.82`, `R* = 0.775 R_☉`, `RUWE = 0.831`) in Sector 80 (`t0 = 3497.160 BTJD`, `Cam 3/CCD 1`). Sky-subtracted S80 TPF difference centroid locks onto target within `0.057 px (1.19″)` (`core = +12.6σ`, `TPF FLUX_BKG diff = -0.49 e⁻/s/px`, `Same-CCD N = 12` control `-13 ppm`), rejecting the nearest `21.0″` `G = 16.35` neighbor at `15.7σ` (`Δχ² = +245.7`). Grazing geometry `b ≥ 0.95` is excluded at `>3.1σ`. Seven TESS sectors (`S25/26/40/52/53/79/80`) rule out **100% of periods `< 58.96 d`** (`T_eq ≈ 266–400 K`), and **19 Gaia DR3 RVS epochs** (`RV = -5.19 ± 0.49 km/s`, `p = 0.7787`) limit any companion to `< 36–59 M_J` (`45–200 d`). Confirmed **0 TOIs, 0 CTOIs, 0 ExoFOP Notes/Time-Series/Imaging/Spectra/Files, 0 MAST TCEs, 0 PHT threads, and 0 prior transit reports**.
 
 ![TIC 159737160 Discovery Proof](images/tic159737160_discovery_proof.png)
