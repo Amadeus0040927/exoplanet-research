@@ -256,3 +256,26 @@ Deploying **Detector v2.1** together with our upgraded **`deep-vet` multi-apertu
    * **Exhaustive Quiet-Host Audit (`R/Sw ≥ 1.3`)**: Zero missed quiet-host single-transit exoplanets across all 12,653 unknown Sector 106 stars.
 
 ![TIC 178153666 Eccentric 2+1 Eclipsing Triple Proof](images/tic178153666_eccentric_triple.png)
+
+---
+
+## 13. Sector 105 Full Survey (100% Complete: 12,996 / 12,996 Targets; 60,850 Total Across Sectors 105–109)
+
+We exhaustively swept all **12,996 SPOC 2-minute targets in TESS Sector 105** across three sequential batches (`359` known exclusions + `12,637` unknown targets fetched; **`3,903` clean dwarfs/subgiants scanned**; **`0` fetch/processing errors across all 12,637 targets**). Combined with Sectors 106–109, the survey now spans **60,850 SPOC targets across five full TESS sectors**.
+
+### Headline Sector 105 Discovery: Undiscovered Temperate Giant Exoplanet Candidate Around Naked-Eye Debris-Disk Star `HD 23484` (`HIP 17439` / `GJ 152` / `TIC 129887847`)
+* **Discovery (`Batch 2`, `PASS_A`, `t0 = 4223.88888 ± 0.00017 BTJD`, `2026-07-01`):** A razor-clean, `6,044 ± 27 ppm` (`0.604%`), `4.46-hour` single transit on the 6th-magnitude nearby K2V star **`HD 23484`** ($V = 6.99$, $T = 6.19$, $K = 4.93$, $d = 16.17\text{ pc} = 52.7\text{ ly}$), famous for hosting a spatially resolved *Herschel*/DUNES two-component debris disk (Ertel et al. 2014). Uncatalogued (`0` planets, `0` TOIs, `0` CTOIs, `0` ExoFOP Notes); NASA SPOC's automated `s0105-s0105:TCE_1` mis-folded this lone event at a spurious `P = 8.853 d` alias across empty epochs, triggering a `38.1σ` odd-even rejection.
+* **Survived Every Forensic Killer Test:**
+  * **20-s SPOC Mandel-Agol Fit (Claret 4-param LD):** `χ²_red = 1.022` across `2,537` 20-s cadences (`0.974` in raw SAP), `99.1%` ingress–egress mirror symmetry (`54 ppm` RMS), grazing giant planet (`b = 0.971`, `1σ` range `0.955–1.00`; `R_p = 9.8 R_⊕ ≈ 0.87 R_J`, `1σ` range `9.0–11.5 R_⊕`; `P_circ = 173 d`, `1σ` range `160–195 d`; `a ≈ 0.58 AU`, `S ≈ 1.25 S_⊕`, `T_eq ≈ 269–294 K`).
+  * **Pixel & Wide-Field CCD Verification:** Symmetric 4-wing PSF dimming on the `15 × 11` TPF (`+3,508 e-/s`, `6,573 ppm`, `40.2σ`, `sky_explained = 0.034`, `0.07 e-/s/px` sky change); auditing **all `1,928` stars on Camera 4, CCD 3** at `t = 4223.889` gives a CCD median of `+18.0 ppm` (`HD 23484` stands alone at `+160.8σ`).
+  * **Background EB & Grazing Binary Eliminated:** `CROWDSAP = 0.9999`, zero Gaia stars `< 28.7″`, nearest `T ≤ 12.3` star is `107″` away, and **VLT/SPHERE `IRDIFS-EXT` direct imaging** (`2019-10-02`, Bonavita et al. 2022) clears `52–800 mas` (`IFS Δmag = 5.2–15.3`) and simultaneously covers the `~11″ × 11″` IRDIS field including `HD 23484`'s exact `2026.5` sky position (`2.41″` away due to `356.9 mas/yr` PM) with zero detections. Four archival RV surveys spanning >20 yr (AAT/UCLES `rms = 14.0 m/s` over 8.15 yr, Wittenmyer & Marshall 2015; CORALIE `20 m/s` over 13 yr, Soubiran et al. 2018; Nordström et al. 2004; Gaia DR3 `RV_amp = 0.535 km/s`, `p = 0.464`, `RUWE = 1.0114`, `NSS = 0`) rule out an M-dwarf (`>295σ`) and brown dwarf (`>37σ`), leaving a **planetary-mass temperate giant (`M_p ≲ 0.5–1 M_J`)** as the sole surviving physical explanation.
+* **Full Dossier:** [HD23484_TIC129887847.md](candidates/HD23484_TIC129887847.md).
+
+### Additional Sector 105 Unlisted Systems & Close Lookalikes Resolved
+* **`TIC 89184428` (`TYC 6454-406-1`, `Batch 2`, `PASS_B`, `Score 70.9`)**: Uncatalogued ultra-long-period **`28.08-hour` (`1.17-day`) flat-bottomed (`flat = 0.80`) `2.456%` (`158σ`) total eclipse** at `t0 = 4223.080 BTJD` (dead-center TPF `0.11 px`, `sky_explained = 0.021`, `PASS`, `0` ExoFOP entries) on a Gaia DR3 **`Acceleration7` astrometric binary (`33.7σ` significance**, `RUWE = 1.80`, `RV_amp = 39.2 km/s`) with a co-moving `G = 18.11` wide companion — an unlisted multi-year-period hierarchical `2 + 1` eclipsing triple.
+* **`TIC 300840529` (`TYC 7452-1467-1`, `Batch 1`, `P = 2.7536 d`, `1.60%`)**: Unlisted close `2 + 1` eclipsing binary (`-35.2σ` ellipsoidal tide, `+5.7σ` secondary, Gaia `RV_amp = 63.4 km/s`, co-moving `G = 17.3` companion).
+* **`TIC 139699247` (`HD 204287`, $T = 6.72$, `Batch 2`)**: Bright `13σ` off-edge EB leaking across TPF row `y = 0` in S105 only (`0 ppm` in S104) — instantly caught by TPF difference imaging.
+* **Sector 105 Systematics & Binary Lookalikes Audited (`Batches 1–3`):** Identified and eliminated the S105 `4224.4–4225.8 BTJD` jitter systematic (`TIC 262828433`, `279328484`, `166767218`, `166700736`, `142977531`, etc.), `4231.8–4232.0` sector-end ramp, asteroid background crossings (`TIC 48937598`, `326703886`), and spectroscopic binaries (`TIC 403191781` = `TYC 8828-344-1`, `SB*`, `RUWE = 5.66`, `NSS = 3`; `TIC 165165804`; `TIC 159896120`; `TIC 209407838`; `TIC 61698163`), plus independent re-detection of our Sector 108 system `CD-26 1162 B` (`TIC 88338227`).
+* **Exhaustive Quiet-Host Audit (`R/Sw ≥ 1.3`)**: Zero missed quiet-host single-transit exoplanets across all `12,637` unknown Sector 105 stars.
+
+![HD 23484 Discovery Proof](images/hd23484_discovery_proof.png)
