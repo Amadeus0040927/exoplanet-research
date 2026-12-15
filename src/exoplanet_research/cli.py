@@ -367,10 +367,20 @@ def cmd_deep_vet(args: argparse.Namespace) -> None:
     for nb in bright_neighbors[:8]:
         print(f"        TIC {nb['tic_id']} | sep={nb['sep_arcsec']:.1f}\" | Tmag={nb['tmag']:.2f}")
 
-    print("[4/5] Running TPF pixel-level difference image (OOT minus In-Transit)...")
+    print("[4/5] Running TPF pixel-level difference image & multi-aperture Earth-shine check...")
     tpf_png = out_dir / f"tpf_diff_TIC{tic}_S{args.sector}.png"
     tpf_res = run_tpf_difference_image(tic, args.sector, args.t0, args.duration, neighbors, tpf_png)
     print(f"      TPF diff result: {tpf_res}")
+    ma = tpf_res.get("multi_aperture_check") if isinstance(tpf_res, dict) else None
+    if isinstance(ma, dict) and "earthshine_sky_oversub_suspect" in ma:
+        verdict = "WARNING: EARTHSHINE_SKY_OVERSUB_SUSPECT" if ma["earthshine_sky_oversub_suspect"] else "PASS (Star-concentrated)"
+        print(
+            f"      Multi-aperture Earth-shine check: {verdict} | "
+            f"sky_explained={ma.get('sky_explained_ratio')} | "
+            f"7x7/5x5={ma.get('box_7x7_over_5x5_ratio')} | "
+            f"ring_med={ma.get('outer_ring_med_dip_per_px')} e-/s/px (SNR={ma.get('outer_ring_ts_snr')}, pos={ma.get('outer_ring_pos_frac')}) | "
+            f"local_sky_corr={ma.get('local_sky_corrected_dip_ppm')} ppm (retain={ma.get('local_sky_retention_ratio')})"
+        )
 
     print("[5/5] Scanning ALL available TESS SPOC sectors for repeating transits...")
     multi = scan_all_sectors_for_repeats(tic, stellar_params=tic_params)

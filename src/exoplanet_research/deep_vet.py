@@ -184,7 +184,15 @@ def run_tpf_difference_image(
             sr = lk.search_targetpixelfile(f"TIC {tic_id}", author="SPOC", sector=sector)
             if len(sr) == 0:
                 return {"status": "NO_TPF"}
-            tpf = sr[0].download()
+            # Prefer standard 120s cadence TPF over huge 20s fast-cadence TPF when both exist
+            tpf_idx = 0
+            for i in range(len(sr)):
+                exp_raw = sr[i].exptime[0]
+                exp = float(exp_raw.value) if hasattr(exp_raw, "value") else float(exp_raw)
+                if 100.0 <= exp <= 150.0:
+                    tpf_idx = i
+                    break
+            tpf = sr[tpf_idx].download()
             if tpf is None:
                 return {"status": "DOWNLOAD_FAILED"}
 
@@ -205,6 +213,7 @@ def run_tpf_difference_image(
         # Compute pixel coordinates of brightest dimming peak vs aperture & target star
         peak_y, peak_x = np.unravel_index(np.nanargmax(diff_img), diff_img.shape)
         ap_mask = tpf.pipeline_mask
+        ny, nx = oot_img.shape
 
         # World-to-pixel conversion for target & neighbors
         wcs = tpf.wcs
@@ -223,97 +232,41 @@ def run_tpf_difference_image(
                 else:
                     neighbor_px.append(entry)
 
-        # Plot 3-panel TPF diagnostic: OOT mean image, Difference image (OOT - IN), and SNR difference
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4.8), dpi=140, facecolor="white")
-        ny, nx = oot_img.shape
-        extent = [-0.5, nx - 0.5, -0.5, ny - 0.5]
-
-        # 1. Out-of-transit log image + aperture + neighbors
-        ax = axes[0]
-        im0 = ax.imshow(np.log10(np.maximum(oot_img, 1.0)), origin="lower", cmap="viridis", extent=extent)
-        if ap_mask is not None:
-            for r_i in range(ny):
-                for c_i in range(nx):
-                    if ap_mask[r_i, c_i]:
-                        ax.add_patch(plt.Rectangle((c_i - 0.5, r_i - 0.5), 1, 1, fill=False, edgecolor="#facc15", lw=1.4))
-        if target_px:
-            ax.plot(target_px["px"], target_px["py"], "*", color="red", markersize=11, label=f"Target TIC {tic_id}")
-        for nb in neighbor_px:
-            if -0.5 <= nb["px"] <= nx - 0.5 and -0.5 <= nb["py"] <= ny - 0.5:
-                sz = max(3.5, 11.0 - 0.45 * nb["tmag"])
-                ax.plot(nb["px"], nb["py"], "o", color="white", markeredgecolor="black", markersize=sz)
-        ax.set_title("Out-of-Transit (log10 flux) + Aperture", fontsize=10, fontweight="bold")
-        ax.set_xlabel("Pixel X")
-        ax.set_ylabel("Pixel Y")
-        plt.colorbar(im0, ax=ax, fraction=0.046)
-
-        # 2. Difference image (OOT - IN): bright yellow/red = where the dip happened!
-        ax = axes[1]
-        vmax = float(np.nanpercentile(np.abs(diff_img), 99))
-        im1 = ax.imshow(diff_img, origin="lower", cmap="RdBu_r", vmin=-vmax, vmax=vmax, extent=extent)
-        if ap_mask is not None:
-            for r_i in range(ny):
-                for c_i in range(nx):
-                    if ap_mask[r_i, c_i]:
-                        ax.add_patch(plt.Rectangle((c_i - 0.5, r_i - 0.5), 1, 1, fill=False, edgecolor="black", lw=1.2, ls="--"))
-        if target_px:
-            ax.plot(target_px["px"], target_px["py"], "*", color="lime", markeredgecolor="black", markersize=12, label="Target")
-        ax.plot(peak_x, peak_y, "x", color="black", markersize=10, markeredgewidth=2.2, label="Max Dip Pixel")
-        for nb in neighbor_px:
-            if -0.5 <= nb["px"] <= nx - 0.5 and -0.5 <= nb["py"] <= ny - 0.5:
-                ax.plot(nb["px"], nb["py"], "o", color="none", markeredgecolor="cyan", markersize=7, lw=1.2)
-        ax.set_title("Difference Image (OOT - In-Transit)\nRed = Dimmed Pixel", fontsize=10, fontweight="bold")
-        ax.set_xlabel("Pixel X")
-        ax.legend(loc="upper right", fontsize=8)
-        plt.colorbar(im1, ax=ax, fraction=0.046)
-
-        # 3. Per-pixel SNR of the dip
-        ax = axes[2]
-        oot_std = np.nanstd(flux3d[oot_mask], axis=0) / np.sqrt(max(1, np.sum(in_mask)))
-        snr_img = np.where(oot_std > 0, diff_img / oot_std, 0.0)
-        im2 = ax.imshow(snr_img, origin="lower", cmap="inferno", vmin=0, vmax=max(5.0, float(np.nanmax(snr_img))), extent=extent)
-        if target_px:
-            ax.plot(target_px["px"], target_px["py"], "*", color="cyan", markeredgecolor="black", markersize=12)
-        ax.set_title("Per-Pixel Dimming SNR", fontsize=10, fontweight="bold")
-        ax.set_xlabel("Pixel X")
-        plt.colorbar(im2, ax=ax, fraction=0.046)
-
-        fig.suptitle(f"TPF Pixel-Level Difference Vetting — TIC {tic_id} (Sector {sector}, t0={t0_btjd:.4f})", fontsize=12.5, fontweight="bold")
-        fig.tight_layout()
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out_path, dpi=140)
-        plt.close(fig)
-
-        dist_px = None
-        if target_px is not None:
-            dist_px = float(np.hypot(peak_x - target_px["px"], peak_y - target_px["py"]))
+        def _lin_dip_stats(arr1d: np.ndarray) -> tuple[float, float, float]:
+            """Linearly detrend OOT window and return (dip_e, dip_ppm, snr)."""
+            vo = oot_mask & np.isfinite(arr1d)
+            vi = in_mask & np.isfinite(arr1d)
+            if int(np.sum(vo)) < 15 or int(np.sum(vi)) < 5:
+                return 0.0, 0.0, 0.0
+            sl, ic = np.polyfit(t[vo] - t0_btjd, arr1d[vo], 1)
+            base_in = sl * (t[vi] - t0_btjd) + ic
+            base_oot = sl * (t[vo] - t0_btjd) + ic
+            dip_e = float(np.median(base_in - arr1d[vi]))
+            dip_ppm = dip_e / max(abs(float(ic)), 1.0) * 1e6
+            res_oot = arr1d[vo] - base_oot
+            oot_mad = 1.4826 * float(np.median(np.abs(res_oot - np.median(res_oot))))
+            snr = dip_e / max(oot_mad / np.sqrt(max(1, int(np.sum(vi)))), 1e-9)
+            return dip_e, dip_ppm, snr
 
         # Automated Leave-One-Pixel-Out (LOPO) test to catch single-pixel Background Eclipsing Binaries!
         lopo_info: dict[str, Any] = {}
-        if ap_mask is not None and np.sum(ap_mask) >= 3:
-            def _lin_dip(arr1d: np.ndarray) -> tuple[float, float]:
-                vo = oot_mask & np.isfinite(arr1d)
-                vi = in_mask & np.isfinite(arr1d)
-                if np.sum(vo) < 15 or np.sum(vi) < 5:
-                    return 0.0, 0.0
-                sl, ic = np.polyfit(t[vo] - t0_btjd, arr1d[vo], 1)
-                dip_e = float(np.median((sl * (t[vi] - t0_btjd) + ic) - arr1d[vi]))
-                dip_ppm = dip_e / max(abs(ic), 1.0) * 1e6
-                return dip_e, dip_ppm
-
-            full_e, full_ppm = _lin_dip(np.nansum(flux3d[:, ap_mask], axis=1))
+        full_ap_dip_e = 0.0
+        full_ap_dip_ppm = 0.0
+        if ap_mask is not None and int(np.sum(ap_mask)) >= 3:
+            full_e, full_ppm, _ = _lin_dip_stats(np.nansum(flux3d[:, ap_mask], axis=1))
+            full_ap_dip_e, full_ap_dip_ppm = full_e, full_ppm
             ap_coords = np.argwhere(ap_mask)
             best_pix_e = -1e18
             best_pix_rc = (int(peak_y), int(peak_x))
             for r_i, c_i in ap_coords:
-                pe, _ = _lin_dip(flux3d[:, r_i, c_i])
+                pe, _, _ = _lin_dip_stats(flux3d[:, r_i, c_i])
                 if pe > best_pix_e:
                     best_pix_e = pe
                     best_pix_rc = (int(r_i), int(c_i))
 
             ap_lopo = ap_mask.copy()
             ap_lopo[best_pix_rc[0], best_pix_rc[1]] = False
-            lopo_e, lopo_ppm = _lin_dip(np.nansum(flux3d[:, ap_lopo], axis=1))
+            lopo_e, lopo_ppm, _ = _lin_dip_stats(np.nansum(flux3d[:, ap_lopo], axis=1))
             retention = float(lopo_e / full_e) if full_e > 1e-3 else None
             max_pix_frac = float(best_pix_e / full_e) if full_e > 1e-3 else None
             beb_suspect = bool(
@@ -336,6 +289,304 @@ def run_tpf_difference_image(
                 "single_pixel_beb_suspect": beb_suspect,
             }
 
+        # Multi-aperture concentric box test + outer-ring sky over-subtraction (Earth-shine) check!
+        # Real transits/eclipses plateau in e-/s once the stellar PSF is enclosed (3x3 -> 5x5 -> 7x7)
+        # and show ~0 median dimming in the outer 7x7\5x5 sky annulus, whereas Earth-shine / scattered-light
+        # background over-subtraction drops every sky pixel uniformly so the dip grows linearly with area.
+        multi_ap_info: dict[str, Any] = {}
+        try:
+            if ap_mask is not None and int(np.sum(ap_mask)) > 0:
+                star_search_img = np.where(ap_mask & np.isfinite(oot_img), oot_img, -np.inf)
+            else:
+                star_search_img = np.where(np.isfinite(oot_img), oot_img, -np.inf)
+            cy, cx = np.unravel_index(int(np.argmax(star_search_img)), oot_img.shape)
+
+            # Optimal 2x2 core containing (cy, cx) with maximal OOT stellar flux
+            best_2x2_mask = None
+            best_2x2_flux = -np.inf
+            for y0 in (cy - 1, cy):
+                for x0 in (cx - 1, cx):
+                    if 0 <= y0 and y0 + 2 <= ny and 0 <= x0 and x0 + 2 <= nx:
+                        cand_m = np.zeros((ny, nx), dtype=bool)
+                        cand_m[y0 : y0 + 2, x0 : x0 + 2] = True
+                        fsum = float(np.nansum(oot_img[cand_m]))
+                        if fsum > best_2x2_flux:
+                            best_2x2_flux = fsum
+                            best_2x2_mask = cand_m
+
+            def _box_mask(size: int) -> np.ndarray:
+                h = size // 2
+                m = np.zeros((ny, nx), dtype=bool)
+                m[max(0, cy - h) : min(ny, cy + h + 1), max(0, cx - h) : min(nx, cx + h + 1)] = True
+                return m
+
+            m3 = _box_mask(3)
+            m5 = _box_mask(5)
+            m7 = _box_mask(7)
+            ap_ref = ap_mask if (ap_mask is not None and int(np.sum(ap_mask)) > 0) else m3
+            ap_npix = int(np.sum(ap_ref))
+
+            if ap_mask is None or int(np.sum(ap_mask)) < 3:
+                full_ap_dip_e, full_ap_dip_ppm, _ = _lin_dip_stats(np.nansum(flux3d[:, ap_ref], axis=1))
+
+            box_specs = [
+                ("2x2", best_2x2_mask),
+                ("3x3", m3),
+                ("5x5", m5),
+                ("7x7", m7),
+                ("spoc_ap", ap_ref),
+            ]
+            boxes_out: dict[str, dict[str, Any]] = {}
+            for bname, bmask in box_specs:
+                if bmask is None or int(np.sum(bmask)) == 0:
+                    continue
+                npix = int(np.sum(bmask))
+                de, dppm, bsnr = _lin_dip_stats(np.nansum(flux3d[:, bmask], axis=1))
+                boxes_out[bname] = {
+                    "n_pix": npix,
+                    "dip_e": round(float(de), 2),
+                    "dip_ppm": round(float(dppm), 1),
+                    "dip_per_px": round(float(de / npix), 4),
+                    "snr": round(float(bsnr), 2),
+                }
+
+            # Outer sky annulus (7x7 \ 5x5 excluding SPOC aperture; robust median rejects point sources)
+            ring_mask = m7 & (~m5) & (~ap_ref)
+            if int(np.sum(ring_mask)) < 8:
+                ring_mask = m7 & (~m5)
+            if int(np.sum(ring_mask)) < 5:
+                ring_mask = (~ap_ref) & (~m3)
+            if int(np.sum(ring_mask)) < 3:
+                ring_mask = ~ap_ref
+
+            ring_npix = int(np.sum(ring_mask))
+            ring_med_per_px = 0.0
+            ring_pos_frac = 0.0
+            ring_ts_dip_per_px = 0.0
+            ring_ts_snr = 0.0
+            local_sky_corr_e = full_ap_dip_e
+            local_sky_corr_ppm = full_ap_dip_ppm
+            local_sky_retention: float | None = None
+            sky_explained_ratio: float | None = None
+
+            if ring_npix >= 3:
+                ring_coords = np.argwhere(ring_mask)
+                ring_pix_dips = [_lin_dip_stats(flux3d[:, r_i, c_i])[0] for r_i, c_i in ring_coords]
+                ring_arr = np.asarray(ring_pix_dips, dtype=np.float64)
+                ring_med_per_px = float(np.median(ring_arr))
+                ring_pos_frac = float(np.mean(ring_arr > 0.0))
+
+                ring_ts = np.nanmedian(flux3d[:, ring_mask], axis=1)
+                ring_ts_dip_per_px, _, ring_ts_snr = _lin_dip_stats(ring_ts)
+
+                ap_ts = np.nansum(flux3d[:, ap_ref], axis=1)
+                local_sky_corr_e, local_sky_corr_ppm, _ = _lin_dip_stats(ap_ts - ring_ts * float(ap_npix))
+                if full_ap_dip_e > 1e-3:
+                    sky_explained_ratio = float((ring_med_per_px * float(ap_npix)) / full_ap_dip_e)
+                    local_sky_retention = float(local_sky_corr_e / full_ap_dip_e)
+
+            d3_e = boxes_out.get("3x3", {}).get("dip_e", 0.0)
+            d5_e = boxes_out.get("5x5", {}).get("dip_e", 0.0)
+            d7_e = boxes_out.get("7x7", {}).get("dip_e", 0.0)
+            d7_ppm = boxes_out.get("7x7", {}).get("dip_ppm", 0.0)
+
+            ratio_7_over_5 = float(d7_e / d5_e) if d5_e > 1e-3 else None
+            ratio_7_over_spoc_ppm = float(d7_ppm / full_ap_dip_ppm) if full_ap_dip_ppm > 1.0 else None
+            core_3_over_7 = float(d3_e / d7_e) if d7_e > 1e-3 else None
+
+            # Optional unsubtracted (FLUX + FLUX_BKG) diagnostic in SPOC aperture
+            spoc_bkg_rise_e: float | None = None
+            spoc_unsub_dip_e: float | None = None
+            bkg3d_obj = getattr(tpf, "flux_bkg", None)
+            if bkg3d_obj is not None:
+                bkg3d = bkg3d_obj.value if hasattr(bkg3d_obj, "value") else np.asarray(bkg3d_obj)
+                if bkg3d.shape == flux3d.shape:
+                    bkg_ap_ts = np.nansum(bkg3d[:, ap_ref], axis=1)
+                    ap_ts_raw = np.nansum(flux3d[:, ap_ref], axis=1)
+                    bd_e, _, _ = _lin_dip_stats(bkg_ap_ts)
+                    td_e, _, _ = _lin_dip_stats(ap_ts_raw + bkg_ap_ts)
+                    spoc_bkg_rise_e = round(float(-bd_e), 2)
+                    spoc_unsub_dip_e = round(float(td_e), 2)
+
+            # Flag spatially extended Earth-shine / sky-background over-subtraction
+            earthshine_suspect = False
+            if full_ap_dip_e > 1e-3 and sky_explained_ratio is not None:
+                if ring_pos_frac >= 0.70 and ring_ts_snr >= 3.0 and (
+                    sky_explained_ratio >= 0.45
+                    or (
+                        sky_explained_ratio >= 0.25
+                        and (
+                            (ratio_7_over_5 is not None and ratio_7_over_5 >= 1.25)
+                            or (ratio_7_over_spoc_ppm is not None and ratio_7_over_spoc_ppm >= 1.25)
+                        )
+                    )
+                ):
+                    earthshine_suspect = True
+                elif (
+                    ring_ts_snr >= 2.5
+                    and sky_explained_ratio >= 0.20
+                    and ratio_7_over_5 is not None
+                    and ratio_7_over_5 >= 1.35
+                    and ratio_7_over_spoc_ppm is not None
+                    and ratio_7_over_spoc_ppm >= 1.35
+                    and core_3_over_7 is not None
+                    and core_3_over_7 < 0.40
+                ):
+                    earthshine_suspect = True
+
+            multi_ap_info = {
+                "star_center_xy": [int(cx), int(cy)],
+                "boxes": boxes_out,
+                "outer_ring_npix": ring_npix,
+                "outer_ring_med_dip_per_px": round(float(ring_med_per_px), 4),
+                "outer_ring_ts_dip_per_px": round(float(ring_ts_dip_per_px), 4),
+                "outer_ring_ts_snr": round(float(ring_ts_snr), 2),
+                "outer_ring_pos_frac": round(float(ring_pos_frac), 3),
+                "sky_explained_ratio": round(float(sky_explained_ratio), 3) if sky_explained_ratio is not None else None,
+                "local_sky_corrected_dip_e": round(float(local_sky_corr_e), 2),
+                "local_sky_corrected_dip_ppm": round(float(local_sky_corr_ppm), 1),
+                "local_sky_retention_ratio": round(float(local_sky_retention), 3) if local_sky_retention is not None else None,
+                "box_7x7_over_5x5_ratio": round(float(ratio_7_over_5), 3) if ratio_7_over_5 is not None else None,
+                "box_7x7_over_spoc_ppm_ratio": round(float(ratio_7_over_spoc_ppm), 3) if ratio_7_over_spoc_ppm is not None else None,
+                "core_3x3_over_7x7_ratio": round(float(core_3_over_7), 3) if core_3_over_7 is not None else None,
+                "spoc_bkg_rise_e": spoc_bkg_rise_e,
+                "spoc_unsubtracted_tot_dip_e": spoc_unsub_dip_e,
+                "earthshine_sky_oversub_suspect": earthshine_suspect,
+            }
+        except Exception as e_ma:
+            multi_ap_info = {"error": str(e_ma)}
+
+        # Plot 4-panel TPF diagnostic: OOT mean image, Difference image (OOT - IN), SNR, and Multi-Aperture Scaling
+        fig, axes = plt.subplots(1, 4, figsize=(19.5, 4.9), dpi=140, facecolor="white")
+        extent = [-0.5, nx - 0.5, -0.5, ny - 0.5]
+
+        # 1. Out-of-transit log image + aperture + neighbors
+        ax = axes[0]
+        im0 = ax.imshow(np.log10(np.maximum(oot_img, 1.0)), origin="lower", cmap="viridis", extent=extent)
+        if ap_mask is not None:
+            for r_i in range(ny):
+                for c_i in range(nx):
+                    if ap_mask[r_i, c_i]:
+                        ax.add_patch(plt.Rectangle((c_i - 0.5, r_i - 0.5), 1, 1, fill=False, edgecolor="#facc15", lw=1.4))
+        if target_px:
+            ax.plot(target_px["px"], target_px["py"], "*", color="red", markersize=11, label=f"Target TIC {tic_id}")
+        for nb in neighbor_px:
+            if -0.5 <= nb["px"] <= nx - 0.5 and -0.5 <= nb["py"] <= ny - 0.5:
+                sz = max(3.5, 11.0 - 0.45 * nb["tmag"])
+                ax.plot(nb["px"], nb["py"], "o", color="white", markeredgecolor="black", markersize=sz)
+        ax.set_title("1. Out-of-Transit (log10 flux) + Aperture", fontsize=9.8, fontweight="bold")
+        ax.set_xlabel("Pixel X")
+        ax.set_ylabel("Pixel Y")
+        plt.colorbar(im0, ax=ax, fraction=0.046)
+
+        # 2. Difference image (OOT - IN): bright yellow/red = where the dip happened!
+        ax = axes[1]
+        vmax = float(np.nanpercentile(np.abs(diff_img), 99))
+        im1 = ax.imshow(diff_img, origin="lower", cmap="RdBu_r", vmin=-vmax, vmax=vmax, extent=extent)
+        if ap_mask is not None:
+            for r_i in range(ny):
+                for c_i in range(nx):
+                    if ap_mask[r_i, c_i]:
+                        ax.add_patch(plt.Rectangle((c_i - 0.5, r_i - 0.5), 1, 1, fill=False, edgecolor="black", lw=1.2, ls="--"))
+        if target_px:
+            ax.plot(target_px["px"], target_px["py"], "*", color="lime", markeredgecolor="black", markersize=12, label="Target")
+        ax.plot(peak_x, peak_y, "x", color="black", markersize=10, markeredgewidth=2.2, label="Max Dip Pixel")
+        for nb in neighbor_px:
+            if -0.5 <= nb["px"] <= nx - 0.5 and -0.5 <= nb["py"] <= ny - 0.5:
+                ax.plot(nb["px"], nb["py"], "o", color="none", markeredgecolor="cyan", markersize=7, lw=1.2)
+        ax.set_title("2. Difference Image (OOT - In-Transit)\nRed = Dimmed Pixel", fontsize=9.8, fontweight="bold")
+        ax.set_xlabel("Pixel X")
+        ax.legend(loc="upper right", fontsize=8)
+        plt.colorbar(im1, ax=ax, fraction=0.046)
+
+        # 3. Per-pixel SNR of the dip
+        ax = axes[2]
+        oot_std = np.nanstd(flux3d[oot_mask], axis=0) / np.sqrt(max(1, np.sum(in_mask)))
+        snr_img = np.where(oot_std > 0, diff_img / oot_std, 0.0)
+        im2 = ax.imshow(snr_img, origin="lower", cmap="inferno", vmin=0, vmax=max(5.0, float(np.nanmax(snr_img))), extent=extent)
+        if target_px:
+            ax.plot(target_px["px"], target_px["py"], "*", color="cyan", markeredgecolor="black", markersize=12)
+        ax.set_title("3. Per-Pixel Dimming SNR", fontsize=9.8, fontweight="bold")
+        ax.set_xlabel("Pixel X")
+        plt.colorbar(im2, ax=ax, fraction=0.046)
+
+        # 4. Multi-aperture scaling & Earth-shine sky-background check
+        ax = axes[3]
+        if "boxes" in multi_ap_info and multi_ap_info["boxes"]:
+            labels_bar = []
+            vals_e = []
+            vals_ppm = []
+            colors_bar = []
+            for key, lbl, col in [
+                ("2x2", "2x2", "#0284c7"),
+                ("3x3", "3x3", "#0ea5e9"),
+                ("5x5", "5x5", "#2563eb"),
+                ("7x7", "7x7", "#4f46e5"),
+                ("spoc_ap", "SPOC", "#0f766e"),
+            ]:
+                if key in multi_ap_info["boxes"]:
+                    labels_bar.append(f"{lbl}\n({multi_ap_info['boxes'][key]['n_pix']}px)")
+                    vals_e.append(multi_ap_info["boxes"][key]["dip_e"])
+                    vals_ppm.append(multi_ap_info["boxes"][key]["dip_ppm"])
+                    colors_bar.append(col)
+            labels_bar.append("SPOC\n-SkyRing")
+            vals_e.append(multi_ap_info.get("local_sky_corrected_dip_e", 0.0))
+            vals_ppm.append(multi_ap_info.get("local_sky_corrected_dip_ppm", 0.0))
+            colors_bar.append("#dc2626" if multi_ap_info.get("earthshine_sky_oversub_suspect") else "#16a34a")
+
+            xpos = np.arange(len(labels_bar))
+            bars = ax.bar(xpos, vals_e, color=colors_bar, alpha=0.88, edgecolor="#1e293b", linewidth=0.7)
+            ax.axhline(0.0, color="#334155", linewidth=0.9)
+            ymax = max(max(vals_e), 1.0)
+            ymin = min(min(vals_e), 0.0)
+            pad = max(0.18 * (ymax - ymin), 1.0)
+            bot_pad = pad * 0.95 if ymin < 0 else pad * 0.35
+            ax.set_ylim(ymin - bot_pad, ymax + pad * 1.2)
+            for bar, ve, vp in zip(bars, vals_e, vals_ppm):
+                va = "bottom" if ve >= 0 else "top"
+                dy_txt = 0.03 * (ymax - ymin) if ve >= 0 else -0.03 * (ymax - ymin)
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2.0,
+                    ve + dy_txt,
+                    f"{ve:+.1f}\n({vp:+.0f}ppm)",
+                    ha="center",
+                    va=va,
+                    fontsize=7.2,
+                    color="#0f172a",
+                )
+            ax.set_xticks(xpos)
+            ax.set_xticklabels(labels_bar, fontsize=7.8)
+            ax.set_ylabel("Dip Depth (e-/s)")
+            ax.grid(axis="y", alpha=0.25)
+            sky_exp = multi_ap_info.get("sky_explained_ratio")
+            r75 = multi_ap_info.get("box_7x7_over_5x5_ratio")
+            status_lbl = (
+                "EARTH-SHINE SUSPECT!"
+                if multi_ap_info.get("earthshine_sky_oversub_suspect")
+                else "PASS (Star-Focused)"
+            )
+            title_col = "#b91c1c" if multi_ap_info.get("earthshine_sky_oversub_suspect") else "#15803d"
+            ax.set_title(
+                f"4. Multi-Aperture: {status_lbl}\n"
+                f"SkyExpl={sky_exp if sky_exp is not None else 'N/A'} | 7x7/5x5={r75 if r75 is not None else 'N/A'}",
+                fontsize=9.2,
+                fontweight="bold",
+                color=title_col,
+            )
+        else:
+            ax.text(0.5, 0.5, "Multi-aperture check unavailable", ha="center", va="center", transform=ax.transAxes)
+            ax.set_title("4. Multi-Aperture Check", fontsize=9.8, fontweight="bold")
+
+        fig.suptitle(f"TPF Pixel-Level Difference Vetting — TIC {tic_id} (Sector {sector}, t0={t0_btjd:.4f})", fontsize=12.5, fontweight="bold")
+        fig.tight_layout()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out_path, dpi=140)
+        plt.close(fig)
+
+        dist_px = None
+        if target_px is not None:
+            dist_px = float(np.hypot(peak_x - target_px["px"], peak_y - target_px["py"]))
+
         result = {
             "status": "OK",
             "peak_pixel": [int(peak_x), int(peak_y)],
@@ -343,6 +594,7 @@ def run_tpf_difference_image(
             "peak_dist_from_target_px": dist_px,
             "max_pixel_snr": float(np.nanmax(snr_img)),
             "lopo_check": lopo_info,
+            "multi_aperture_check": multi_ap_info,
             "plot_path": str(out_path),
         }
     except Exception as e:
