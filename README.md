@@ -16,7 +16,7 @@ NASA's automated transit-search pipelines generally require ≥ 2 periodic trans
    - Orbit gap & symmetry/baseline-step checks
 5. **Deep Vetting (`deep-vet`)**:
    - All-sector TESS SPOC repeat-transit scan
-   - Pixel-level **TPF in-transit minus out-of-transit difference imaging**
+   - Pixel-level **TPF in-transit minus out-of-transit difference imaging**, **Leave-One-Pixel-Out (LOPO)** BEB check, and **multi-aperture (`2×2`–`7×7` + outer sky-ring median) Earth-shine sky-background over-subtraction guard** (preferring 120-s TPFs)
    - Live **ExoFOP-TESS**, **SIMBAD (CfA TAP)**, and **ESA Gaia DR3** (parallax, RUWE, and spectroscopic-binary RV amplitude) cross-checks.
 
 ## Quickstart
@@ -41,6 +41,7 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 - `src/exoplanet_research/cli.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
 - `docs/hunt_report.md` — Complete Sector 109 (100%), Sector 108 (100%), & Sector 107 (100%) survey log (34,858 SPOC targets) and calibration report
 - `docs/candidates/` — Peer-reviewed individual discovery & forensic vetting dossiers
+- `docs/submission_drafts.md` — Copy-paste-ready submission drafts for ExoFOP-TESS Notes, AAVSO VSX, and Planet Hunters TESS Talk
 
 ## Key Findings
 
