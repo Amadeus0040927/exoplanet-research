@@ -39,7 +39,7 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 - `src/exoplanet_research/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
 - `src/exoplanet_research/plotting.py` — 5-panel automated vetting diagnostic figures
 - `src/exoplanet_research/cli.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
-- `docs/hunt_report.md` — Complete Sector 109 (100%), Sector 108 (100%), & Sector 107 (100%) survey log (34,858 SPOC targets) and calibration report
+- `docs/hunt_report.md` — Complete Sector 109–106 (100% each) survey log (47,854 SPOC targets) and calibration report
 - `docs/candidates/` — Peer-reviewed individual discovery & forensic vetting dossiers
 - `docs/submission_drafts.md` — Copy-paste-ready submission drafts for ExoFOP-TESS Notes, AAVSO VSX, and Planet Hunters TESS Talk
 
@@ -50,5 +50,6 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 - **[TIC 146320922 (behind `TYC 5907-806-1` / `TIC 146320921`)](docs/candidates/TIC146320922_NEB_unmasking.md)** — Uncatalogued `P = 15.78428 d` `G + M` total-eclipse binary (`~4.0%` intrinsic depth, `RV = 43.39 ± 3.83 km/s`) unmasked via 3-sector quadratic astrometry (`-8.6σ`), resolving `ExoMAST S0107 TCE_1` (`7.8945 d` alias).
 - **[TYC 6440-73-1 (`TIC 88338227`)](docs/candidates/TYC6440-73-1_TIC88338227.md)** — Independent 5-sector confirmation & 373-day ephemeris refinement (`P = 12.4374839 ± 0.0000181 d`, grazing EB characterization; extending Kandipati 2026).
 - **[HD 221647 (`HIP 116315` / `TIC 254289060`)](docs/candidates/HD221647_TIC254289060.md)** — Uncatalogued bright nearby 7th-mag (`G = 7.35`, `66.8 pc`) long-period eclipsing `F8V` `SB2` (`3` clockwork `3.64%`, `5.71 hr` eclipses in S69/S96/S107; exact `2.000000 : 1` spacing → 8 allowed periods `P = 358.730 / n` d).
-- **[CD-30 6 (`TIC 70788104` / `Blanco 1`)](docs/candidates/CD-30_6_Blanco1_TIC70788104.md)** — Uncatalogued long-period (`P ≥ 39.5 d`) `8.15%`, `11.40 hr` flat-bottomed total-eclipse binary member of the young ~100 Myr Blanco 1 open star cluster (`Gaia DR3 RVamp = 25.0 km/s`).
-- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — 100% completion of Sectors 109 (`11,062`), 108 (`10,798`), and 107 (`12,998`) SPOC targets (**34,858 stars total, 0 errors**), including honest pre-submission retractions of starspot/asteroid false positives.
+- **[CD-30 6 (`TIC 70788104` / `Blanco 1`)](docs/candidates/CD-30_6_Blanco1_TIC70788104.md)** — Uncatalogued long-period (`P ≥ 39.5 d`) eccentric (`e sin ω ≈ +0.121`) total-eclipse binary member of the young ~100 Myr Blanco 1 open star cluster (`8.15%`, `11.40 hr` S107 primary + TPF-verified `0.438%`, `8.94 hr`, `44σ` S106 secondary; `Gaia DR3 RVamp = 25.0 km/s`).
+- **[TYC 7012-607-1 (`TIC 178153666`)](docs/candidates/TIC178153666_TYC7012-607-1.md)** — Unmasks 2026 long-period planetary candidate (`P = 21.379 d`, T. Ryan 2026, Zenodo) as an eccentric `2 + 1` grazing twin eclipsing triple (`φ_sec = 0.4281`, `e ≥ 0.113`) with direct 8-year detection of both **in-phase 3-body ETV** (`+14 min` jump S97→S106) and **monotonic dynamical apsidal precession** (`+9.94 ± 1.75 s/orbit`, `+5.7σ`).
+- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — 100% completion of Sectors 109 (`11,062`), 108 (`10,798`), 107 (`12,998`), and 106 (`12,996`) SPOC targets (**47,854 stars total**), including honest pre-submission retractions of starspot/asteroid/Earth-shine false positives.

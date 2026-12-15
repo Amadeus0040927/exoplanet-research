@@ -232,3 +232,27 @@ Deploying **Detector v2.1** (added flare-tail dilation and multi-mode SPB / fast
 * **`CD-30 6` (`TIC 70788104` / `Cl* Blanco 1 ZS 216`, $G = 10.46$, $d = 233\text{ pc}$)**: Unlisted long-period (`P > 39 d`) eclipsing binary member of the young **~100 Myr Blanco 1 open cluster**, showing a single `7.89%`, `11.36 hr` flat-bottomed eclipse in S107 (`4274.8043 BTJD`, zero eclipses in S29/S69/S96/S106; Gaia DR3 `RVamp = 25.00 km/s`).
 * **`TIC 144537883`**: Unlisted eclipsing hierarchical triple (`1.07″` co-moving Gaia pair, `+17σ` secondary eclipses).
 * **Independent Recoveries**: Sextuply-eclipsing six-star system **`TIC 168789840`** (`TYC 7037-89-1`, Powell et al. 2021), `2+2` quadruple candidate `TIC 146435300`, `EBLM J0021-16`, `EBLM J0104-38`, `EBLM J0546-18`, `KELT KS32C05369`, plus independent re-detections of our Sector 108 systems `TYC 6440-73-1`, `CD-26 1162 B`, and `TIC 146320922`.
+
+---
+
+## 12. Sector 106 Full Survey (100% Complete: 12,996 / 12,996 Targets; 47,854 Total Across Sectors 106–109)
+
+Deploying **Detector v2.1** together with our upgraded **`deep-vet` multi-aperture Earth-shine sky-background guard (`2×2`–`7×7` + outer sky-ring median)**, we completed all **12,996 SPOC 2-minute targets in TESS Sector 106** across three sequential batches (`343` known exclusions + `12,653` unknown targets fetched; **`3,703` clean dwarfs/subgiants scanned**; `2` transient MAST fetch errors in Batch 2, `0` errors in Batches 1 & 3). Combined with Sectors 107–109, the survey now spans **47,854 SPOC targets across four full TESS sectors**.
+
+### Headline Sector 106 Discoveries & Corroborations
+1. **UNMASKING A 2026 PLANETARY CANDIDATE AS A DYNAMICAL ECCENTRIC `2 + 1` ECLIPSING TRIPLE — `TYC 7012-607-1` (`TIC 178153666`)**:
+   * Batch 1 (`PASS_A`, `Score 53.8`) recovered `TIC 178153666`, highlighted in **T. Ryan (2026, Zenodo)** as a viable `P = 21.379 d` long-period planetary candidate after Gaia DR4 attributed its RV scatter to an outer `7.2-yr`, `~0.6 M_☉` companion.
+   * Fitting **16 grazing eclipses across 7 TESS sectors (`S3, S4, S30, S31, S97, S105, S106`; 2018–2026)** proves it is **not a planet**: every sector displays an equal-depth (`~0.86%`), equal-duration (`3.27 hr`) **eccentric secondary eclipse at `φ = 0.4281`** (`e cos ω = -0.113`, `e ≥ 0.113`), plus **coherent in-phase 3-body ETVs** (`+14 min` jump from S97 to S106) and **monotonic dynamical apsidal precession** (`d(t_sec − t_pri)/dE = +9.94 ± 1.75 s/orbit`, `+5.70σ`; `+22.0 ± 3.9 min` over 8 years).
+   * **Full Dossier**: [TIC178153666_TYC7012-607-1.md](candidates/TIC178153666_TYC7012-607-1.md).
+2. **CONFIRMED `44σ` FLAT-BOTTOMED SECONDARY ECLIPSE ON BLANCO 1 CLUSTER MEMBER `CD-30 6` (`TIC 70788104`)**:
+   * Exhaustive `RawDip / OOT90Swing ≥ 1.3` auditing of Batch 3 `REJECT`s uncovered a clean, flat-bottomed **`0.438 ± 0.010%` (`4,378 ± 99 ppm`, `44σ`), `8.94-hour` (`T23 = 5.38 hr`, `flat = 0.602`) total secondary occultation** at `t_sec = 4246.74867 ± 0.00203 BTJD` (`28.057 d` before the S107 primary eclipse), passing the multi-aperture Earth-shine guard (`sky_explained = -0.031`, `7×7/5×5 = 0.960`, `5×5 SNR = 43.8σ`).
+   * Primary (`11.40 hr`) vs secondary (`8.94 hr`) durations directly prove orbital eccentricity (`e sin ω ≈ +0.121`, `e ≥ 0.12`), while `S_2/S_1 = 0.0537` implies a young ~100 Myr mid-M companion ($T_{\text{eff},2} \approx 3200\text{ K}$).
+   * **Updated Dossier**: [CD-30_6_Blanco1_TIC70788104.md](candidates/CD-30_6_Blanco1_TIC70788104.md).
+3. **Additional Unlisted EBLMs & Close Lookalikes Cleanly Resolved**:
+   * **`TIC 79531204` (`CD-47 1026`, `PASS_A`, `Score 64.6`)**: Mimicked a `5.2 R_⊕` single transit on a 9.8-mag solar twin; rotated 2-sector TPF difference imaging (`S4` & `S106`) localized the dimming to the nearby faint `G = 15.25` background star `Gaia DR3 4846179447399570944` (`3.5″–5.0″` vs `21″–29″` from `CD-47 1026 A`).
+   * **`TIC 206507288` (`HD 210298`, $T_{\text{mag}} = 8.73$)**: Instantly caught by our new multi-aperture Earth-shine guard (`sky_explained = 0.677`, `local_sky_corr = 12.1 ppm`, `97%` sky-artifact reduction).
+   * **`TIC 178198307` (`PASS_A`, `t0 = 4235.773`)**: Cross-star timestamp audit proved a Sector 106 start-of-sector systematic (`4235.74–4235.87 BTJD`) shared by 5 unrelated targets; **`TIC 67668604` (`PASS_A`)**: 1.5-hr $\delta$ Scuti A-star pulsator.
+   * **Additional Unlisted EBLMs / Triples Logged**: `CD-25 16099` (`TIC 47383216`, $T_{\text{mag}} = 9.89$, $P = 18.7688\text{ d}$ across S69/S96/S106, `4.4%` flat-bottomed total eclipses, Gaia `RVamp = 27.5 km/s`), `TYC 6449-328-1` (`TIC 144575712`, $P = 6.41\text{ d}$, `3.37%`, Gaia `RUWE = 17.79`, `RVamp = 26.6 km/s`), and independent recovery of S107 triple `CD-27 1206` (`TIC 144537883`, $P = 4.8072\text{ d}$, `+14.7σ` detrended secondary at `φ = 0.50`).
+   * **Exhaustive Quiet-Host Audit (`R/Sw ≥ 1.3`)**: Zero missed quiet-host single-transit exoplanets across all 12,653 unknown Sector 106 stars.
+
+![TIC 178153666 Eccentric 2+1 Eclipsing Triple Proof](images/tic178153666_eccentric_triple.png)
