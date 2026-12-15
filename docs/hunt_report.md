@@ -283,9 +283,9 @@ We exhaustively swept all **12,996 SPOC 2-minute targets in TESS Sector 105** ac
 
 ---
 
-## 14. Virgin `TESS-SPOC` FFI (200-s) Campaign — Sectors 86, 85, 84, and 83 (`58,604` Prime Dwarfs Scanned; `119,454` Stars Cumulative!)
+## 14. Virgin `TESS-SPOC` FFI (200-s) Campaign — Sectors 86, 85, 84, 83, 82, and 81 (`82,099` Prime Dwarfs Scanned; `142,949` Stars Cumulative!)
 
-To target genuinely unexplored territory outside the 2-minute SPOC and Planet Hunters TESS footprint, we deployed our 5-gate virgin FFI streaming scanner (`hunt_ffi_diamond.py`: parallel MAST TIC pre-filtering + PDCSAP/SAP/Zero-BKG consistency + live anti-dipole 3×3-centroid TPF difference imaging + live Gaia DR3 single-star vetting + live ExoFOP `0/0/0` check) across **four complete `TESS-SPOC` FFI sectors** (`587,007` virgin FFI-only stars pre-filtered → **`58,604` prime dwarfs scanned** with near-zero errors):
+To target genuinely unexplored territory outside the 2-minute SPOC and Planet Hunters TESS footprint, we deployed our 5-gate virgin FFI streaming scanner (`hunt_ffi_diamond.py`: parallel MAST TIC pre-filtering + PDCSAP/SAP/Zero-BKG consistency + live anti-dipole 3×3-centroid TPF difference imaging + live Gaia DR3 single-star vetting + live ExoFOP full-JSON `0` check covering `tois/ctois/time_series/imaging/spectroscopy/files`) across **six complete `TESS-SPOC` FFI sectors** (`880,765` virgin FFI-only stars pre-filtered → **`82,099` prime dwarfs scanned** with near-zero errors):
 
 | Sector | Virgin FFI-Only Stars Pre-Filtered | Prime Dwarfs Scanned | Key Outcomes |
 |---|---:|---:|---|
@@ -293,7 +293,9 @@ To target genuinely unexplored territory outside the 2-minute SPOC and Planet Hu
 | **S85** | `146,669` | `13,304` | Independent recovery of real 282.5-d TTV Saturn **`TIC 233236594`** (`TYC 4428-368-1`, 3 transits S22/S74/S85; prior PHT thread `/talk/2110/4188077` opened Nov 24, 2026); uncatalogued M+M binary `TIC 85294953`. |
 | **S84** | `146,707` | `14,574` | 100% vetted; eliminated hierarchical triple `TIC 176948080` (`P = 1.8463 d`, `+14.0σ` secondary), BEB `TIC 177137492`, and Gaia SBs. |
 | **S83** | `146,876` | `14,371` | **Independent Pre-TOI Recovery: `TIC 262590678` (`TYC 580-278-1`)** (`120–124σ` two-sector `S83+S92` Warm Jupiter; active TFOP-WG SG1 `LCO-Hal-0m4p` follow-up logged `2026-12-14` by `collins` at `P = 63.399675 d`, matching our `N=4` alias to 0.4 s!); independent recovery of `TIC 193980106` (`Transit Trials / derek.io`); plus secondary uncatalogued candidates `TIC 20827517` and `TIC 420821088`. |
-| **FFI Subtotal** | **`587,007`** | **`58,604`** | **Cumulative Campaign Total (`S109–S105` SPOC + `S86–S83` FFI): `119,454` stars scanned!** |
+| **S82** | `146,854` | `12,893` | `100%` vetted (`5,429` events); eliminated `TIC 314909608` (`1.9″` blend, `ipd = 19`), `TIC 125854510` (offset pixel `(5,6)`), `TIC 468218857` / `TIC 269924279` (odd-even/secondary EBs), and `TIC 416587199` (`RUWE = 8.01, NSS = 1, RVa = 21.2`). |
+| **S81** | `146,904` | `10,602` | `100%` vetted (`3,959` events, `0` errors); eliminated `TIC 30714864` (crowded blend, `ipd = 54`, `11.6″` companion), `TIC 418376897` (`NSS = 2`), `TIC 87135806` (`RUWE = 3.39, NSS = 3`), `TIC 84924299` (`NSS = 2`), and `TIC 375952053` (`RUWE = 2.83` + Earth-shine). |
+| **FFI Subtotal** | **`880,765`** | **`82,099`** | **Cumulative Campaign Total (`S109–S105` SPOC + `S86–S81` FFI): `142,949` stars scanned!** |
 
 ### 14.1 Independent Pre-TOI Recovery & Forensic Vetting: `TIC 262590678` (`TYC 580-278-1`)
 - **Full Peer-Reviewed Dossier**: [`docs/candidates/TIC262590678_TYC580_278_1.md`](candidates/TIC262590678_TYC580_278_1.md)
