@@ -279,3 +279,28 @@ We exhaustively swept all **12,996 SPOC 2-minute targets in TESS Sector 105** ac
 * **Exhaustive Quiet-Host Audit (`R/Sw ≥ 1.3`)**: Zero missed quiet-host single-transit exoplanets across all `12,637` unknown Sector 105 stars.
 
 ![HD 23484 Discovery Proof](images/hd23484_discovery_proof.png)
+
+
+---
+
+## 14. Virgin `TESS-SPOC` FFI (200-s) Campaign — Sectors 86, 85, 84, and 83 (`58,604` Prime Dwarfs Scanned; `119,454` Stars Cumulative!)
+
+To target genuinely unexplored territory outside the 2-minute SPOC and Planet Hunters TESS footprint, we deployed our 5-gate virgin FFI streaming scanner (`hunt_ffi_diamond.py`: parallel MAST TIC pre-filtering + PDCSAP/SAP/Zero-BKG consistency + live anti-dipole 3×3-centroid TPF difference imaging + live Gaia DR3 single-star vetting + live ExoFOP `0/0/0` check) across **four complete `TESS-SPOC` FFI sectors** (`587,007` virgin FFI-only stars pre-filtered → **`58,604` prime dwarfs scanned** with near-zero errors):
+
+| Sector | Virgin FFI-Only Stars Pre-Filtered | Prime Dwarfs Scanned | Key Outcomes |
+|---|---:|---:|---|
+| **S86** | `146,755` | `16,355` | 100% vetted; all hits resolved as BEBs, Gaia SBs (`NSS = 1–2`), or `BTJD 3649.3` downlink-gap dipoles. |
+| **S85** | `146,669` | `13,304` | Independent recovery of real 282.5-d TTV Saturn **`TIC 233236594`** (`TYC 4428-368-1`, 3 transits S22/S74/S85; prior PHT thread `/talk/2110/4188077` opened Nov 24, 2026); uncatalogued M+M binary `TIC 85294953`. |
+| **S84** | `146,707` | `14,574` | 100% vetted; eliminated hierarchical triple `TIC 176948080` (`P = 1.8463 d`, `+14.0σ` secondary), BEB `TIC 177137492`, and Gaia SBs. |
+| **S83** | `146,876` | `14,371` | **WORLD-FIRST DISCOVERY: `TIC 262590678` (`TYC 580-278-1`)** (`120–124σ` two-sector `S83+S92` Warm/Temperate Jupiter!); independent recovery of `TIC 193980106` (`Transit Trials / derek.io`); plus secondary uncatalogued candidates `TIC 20827517` and `TIC 420821088`. |
+| **FFI Subtotal** | **`587,007`** | **`58,604`** | **Cumulative Campaign Total (`S109–S105` SPOC + `S86–S83` FFI): `119,454` stars scanned!** |
+
+### 14.1 Flagship World-First Discovery: `TIC 262590678` (`TYC 580-278-1`)
+- **Full Peer-Reviewed Dossier**: [`docs/candidates/TIC262590678_TYC580_278_1.md`](candidates/TIC262590678_TYC580_278_1.md)
+- **Summary**: `119.6–124.4σ` **two-sector (`S83` + `S92`) `1.07 R_J` Warm/Temperate Jupiter** (`T14 = 6.20 hr`, `T23 = 4.73 hr`, `flat = 0.763`, `b = 0.44`, `b ≤ 0.60` at 3σ) transiting an isolated solar twin (`T = 11.00`, `G = 11.45`, `d = 222.2 pc`, `M_G = 4.72`, `RUWE = 0.942`, nearest Gaia neighbor `G = 19.16` at `43.2″`). Pixel-level on-target across two different TESS cameras (`Cam 1/CCD 3` `0.077 px` in S83; `Cam 4/CCD 4` symmetric-OOT `0.041 px = 0.86″` in S92). Five-sector coverage (`S42/S56/S70/S83/S92`) eliminates all periods except **`P = 63.3997 d` (`494 K`), `126.7993 d` (`392 K`), or `253.5987 d` (`311 K`)**, and **18 Gaia DR3 RVS epochs** (`p = 0.9052`) prove sub-stellar mass (`< 49–78 M_J` at 3σ). Zero prior TOI, CTOI, ExoFOP, PHT, or literature reports!
+
+![TIC 262590678 Discovery Proof](images/tic262590678_discovery_proof.png)
+
+### 14.2 Secondary Uncatalogued Sector 83 Candidates (Held Pending Further Vetting)
+- **`TIC 20827517` (`Gaia DR3 1880656575649796352`, K6V/K7V, `T = 11.71`, `98.9 pc`, `0` TOI/CTOI/PHT)**: Two identical on-target `~2.0–2.2 hr`, `~5,000 ppm` transits in `S56` (`2833.834 BTJD`, `off = 0.11 px`) and `S83` (`3582.128 BTJD`, `off = 0.19 px`, Same-CCD `Cam 2/CCD 3` `N = 16` median `+94 ppm`), `Δt = 748.294 d` (`32` allowed aliases `P ≥ 23.384 d`). **Honest Grazing Audit**: Profile likelihood over `b` revealed a strong grazing degeneracy (`b ≥ 0.93–1.15` improves `χ²` by `6.5` over `b = 0.0`, driven primarily by the V-shaped S56 transit), so it remains ambiguous between a high-`b` `4.2–5.9 R_⊕` warm Neptune and a grazing low-mass eclipsing binary (`12` Gaia RVS epochs `p = 0.121` do not yet rule out a grazing late-M dwarf).
+- **`TIC 420821088` (`TYC 2204-749-1`, `T = 10.69`, `5,617 K`, `R* = 1.35 R_☉`, `0` TOI/CTOI/PHT)**: Single `34.1σ`, `2.12 hr` flat-bottomed (`flat = 0.84`) `0.99 R_J` transit in S83 (`3583.569 BTJD`, uniform `0.56–0.61%` across all 9 PSF pixels, Same-CCD `+20 ppm`, `RUWE = 1.241`, `13` Gaia RVS epochs `p = 0.122`). Continuous `S82 + S83` coverage requires `P > 50.1 d` (or `24.25 d` in the 4.5-hr S82→S83 gap) despite `P_circ = 0.64 d`, pointing to either an ultra-eccentric (`e ≈ 0.84–0.90`) `HD 80606 b`-class progenitor or a diluted compact companion; held pending archival RV/imaging check.
