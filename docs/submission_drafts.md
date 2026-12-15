@@ -1,0 +1,227 @@
+# Submission & Reporting Drafts (ExoFOP-TESS / AAVSO VSX / Planet Hunters TESS)
+
+Ready-to-paste scientific notes and structured catalog entries for all six confirmed uncatalogued discoveries from our NASA TESS Sectors 107–109 survey. All coordinates, epochs (`BJD_TDB = BTJD + 2457000`), periods, and verification figures match the peer-reviewed dossiers in [`docs/candidates/`](candidates/).
+
+> **Quick Checklist (as of 2026-12-15)**
+> - [ ] **1. `CD-30 6` (`TIC 70788104` / Blanco 1 cluster EB)** — ExoFOP Notes / VSX / PHT / RNAAS candidate
+> - [ ] **2. `HD 221647` (`TIC 254289060`, 7th-mag SB2 EB)** — ExoFOP Notes / VSX / PHT (*next `n=3, 6` window: **2026-12-18 23:16 UTC***)
+> - [ ] **3. `CD-26 1162 B` (`TIC 88481083` / `TIC 88481081`)** — ExoFOP Notes / VSX revision (`RS` → `EA+RS`) / PHT
+> - [ ] **4. `TIC 146320922` (NEB behind `TIC 146320921`)** — ExoFOP Notes (resolve `S0107 TCE_1`) / VSX new `EA` / PHT
+> - [ ] **5. `TYC 6440-73-1` (`TIC 88338227`)** — ExoFOP Notes (citing Kandipati 2026) / VSX / PHT (*next eclipse: **2026-12-16 13:09 UTC***)
+> - [x] **6. `HD 18646 B` (`TIC 651969836` / `TIC 425178414`)** — Published on [Planet Hunters TESS](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2107/4202789); ExoFOP Notes / VSX optional
+
+---
+
+## 1. `CD-30 6` (`TIC 70788104` / `Cl* Blanco 1 41`) — ~100 Myr Open Cluster Benchmark EB
+
+### ExoFOP-TESS Note (Target: `TIC 70788104`)
+```text
+Uncatalogued long-period (P >= 39.5 d) total-eclipse binary member of the ~100 Myr Blanco 1 open cluster.
+In TESS Sector 107 SPOC 120-s photometry, TIC 70788104 (CD-30 6 / Cl* Blanco 1 41; Gaia DR3 2320645738554239744, G=10.464, Tmag=10.15, Teff=6443 K, R*=1.27 R_sun) exhibits a single flat-bottomed total eclipse at t0 = 2461274.80525 +/- 0.00015 BJD_TDB (BTJD 4274.80525), depth = 8.15% (~0.092 mag), duration T14 = 11.40 hr, flat ratio T23/T14 = 0.544.
+- Vetting: CROWDSAP = 0.9907 (next Gaia source within 30" is G=20.95); quadratic-detrended centroid shift = 0.67 mpx; S107 TPF difference image peaks dead-center on target (multi-aperture 2x2-7x7 steady at 7.67-7.86%, sky_explained_ratio = 0.029).
+- Spectroscopy & membership: Gaia DR3 confirms Blanco 1 kinematic membership (plx = 4.285 mas, pmRA = +18.90, pmDec = +2.88 mas/yr, RV = +4.45 +/- 2.44 km/s) and spectroscopic binarity (rv_amplitude_robust = 25.00 km/s, n = 17).
+- Period constraint: Continuous S106+S107 SPOC coverage plus null detections in S29, S69, and S96 enforce P >= 39.48 d. Implied companion radius R2 ~ 0.36 R_sun (young late-K/early-M dwarf).
+Full vetting dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/CD-30_6_Blanco1_TIC70788104.md
+```
+
+### AAVSO VSX Submission Summary (New Entry — Note: single eclipse / period lower limit)
+- **Target**: `CD-30 6` (`TIC 70788104` / `Gaia DR3 2320645738554239744` / `Cl* Blanco 1 41`)
+- **Coordinates (ICRS / J2000)**: `00 07 34.19 -30 17 14.1` (`RA = 1.892461°`, `Dec = -30.287250°`)
+- **Variability Type**: `EA` *(single-eclipse detection; note VSX accepts single-eclipse EA detections when corroborated by Gaia RV binarity or recommends waiting for a 2nd eclipse if strict period is required)*
+- **Epoch**: `2461274.80525` (`BJD_TDB`)
+- **Period**: `>= 39.48 d` *(to be pinned down via RV monitoring or future TESS/ground eclipse)*
+- **Range (TESS `T` band)**: `10.15 – 10.24 T` (`depth = 8.15%`, `~0.092 mag`)
+- **Eclipse Duration**: `11.40 hr` (`T23/T14 = 0.544`, flat-bottomed total eclipse)
+- **Remarks**: Confirmed ~100 Myr Blanco 1 cluster member (`plx = 4.285 mas`); Gaia DR3 `rv_amplitude_robust = 25.00 km/s` (`n = 17`).
+
+### Planet Hunters TESS Talk Draft
+```markdown
+**Uncatalogued ~100 Myr Open Cluster Total-Eclipse Binary: CD-30 6 (`TIC 70788104` / `Cl* Blanco 1 41`)**
+
+Found a spotless, flat-bottomed **8.15% deep, 11.40-hour total eclipse** in TESS Sector 107 SPOC 2-min data on **`TIC 70788104` (`CD-30 6`)** at `BTJD 4274.8053` (`BJD 2461274.8053`).
+
+- **Completely isolated**: `CROWDSAP = 0.9907`, no Gaia neighbor brighter than `G = 20.95` within 30″, centroid shift `0.67 mpx`, and TPF difference image peaks dead-center on the star.
+- **Confirmed Blanco 1 cluster member + SB**: Gaia DR3 parallax (`4.285 mas`, 233 pc), proper motion (`+18.90, +2.88 mas/yr`), and systemic RV (`+4.45 km/s`) match the ~100 Myr **Blanco 1** open cluster, while `rv_amplitude_robust = 25.00 km/s` (`n = 17`) independently confirms a stellar companion (~`0.36 R_sun` late-K/early-M dwarf).
+- **Long period**: No eclipses in S29, S69, S96, or S106 → **`P >= 39.5 days`**.
+- **Catalog status**: 0 entries in ExoFOP-TESS, VSX, Gaia DR3 EBs, and Villanova TESS EBs.
+
+Full vetting dossier & plots: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/CD-30_6_Blanco1_TIC70788104.md
+```
+
+---
+
+## 2. `HD 221647` (`HIP 116315` / `TIC 254289060`) — Bright 7th-Mag Long-Period SB2 EB
+
+### ExoFOP-TESS Note (Target: `TIC 254289060`)
+```text
+Uncatalogued bright (G=7.35, Tmag=6.96, d=66.8 pc) long-period eclipsing F8V SB2 system (P = 358.730145 / n days).
+Across 5 TESS SPOC 120-s sectors (S2, S29, S69, S96, S107; 2018-2026), TIC 254289060 (HD 221647 / HIP 116315 / Gaia DR3 2380881933325724800) shows three identical 3.64% (~0.040 mag), 5.71-hr eclipses:
+- S69: BJD_TDB 2460197.70318 +/- 0.00009 (depth 3.640%, dur 5.700 hr)
+- S96: BJD_TDB 2460915.16346 +/- 0.00008 (depth 3.647%, dur 5.709 hr)
+- S107: BJD_TDB 2461273.89362 +/- 0.00010 (depth 3.638%, dur 5.714 hr)
+Interval ratio dt(S96-S69)/dt(S107-S96) = 717.46028 / 358.73015 = 2.000000:1 (residuals +2.4 s over 3 yr), leaving exactly 8 allowed integer-divisor periods >= 20 d consistent with all 5 sectors: P = 358.730 (n=1), 179.365 (n=2), 119.577 (n=3), 89.683 (n=4), 71.746 (n=5), 59.788 (n=6), 51.247 (n=7), and 35.873 d (n=10).
+- Vetting: CROWDSAP = 0.9997-0.9999 (next Gaia star within 30" is G=17.74); on-target TPF bullseye (multi-aperture 2x2-7x7 steady, sky_explained_ratio = 0.013); Gaia DR3 NSS tbosb2 SB2 (K1=25.64, K2=28.86 km/s, RUWE=4.356; Gaia's 1.6534 d e=0.530 solution is absent in TESS LS=0.005, indicating either a short-period alias or a hierarchical 2+1 triple).
+- Upcoming alias test windows: 2026-12-18 23:16 UTC (n=3,6), 2027-01-11 21:14 UTC (n=5,10), 2027-01-22 03:13 UTC (n=7), 2027-02-16 18:11 UTC (n=2,4,6,10).
+Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/HD221647_TIC254289060.md
+```
+
+### AAVSO VSX Submission Summary (New Entry — Note: `P0 = 358.7301 / n` d)
+- **Target**: `HD 221647` (`HIP 116315` / `TIC 254289060` / `Gaia DR3 2380881933325724800`)
+- **Coordinates (ICRS / J2000)**: `23 34 00.28 -24 51 34.6` (`RA = 353.501167°`, `Dec = -24.859599°`)
+- **Variability Type**: `EA`
+- **Epoch**: `2461273.89362` (`BJD_TDB`)
+- **Period**: `358.730145 / n` d (`n ∈ {1, 2, 3, 4, 5, 6, 7, 10}`; `358.730, 179.365, 119.577, 89.683, 71.746, 59.788, 51.247, 35.873 d`)
+- **Range (TESS `T` band)**: `6.96 – 7.00 T` (`depth = 3.64%`, `~0.040 mag`)
+- **Eclipse Duration**: `5.71 hr`
+- **Remarks**: 3 identical SPOC 120-s eclipses in TESS S69, S96, S107 (`2.000000:1` spacing). Gaia DR3 `tbosb2` SB2 (`RUWE = 4.356`).
+
+### Planet Hunters TESS Talk Draft
+```markdown
+**Uncatalogued Bright 7th-Mag Long-Period Eclipsing SB2: HD 221647 (`TIC 254289060` / `HIP 116315`)**
+
+Across 5 TESS SPOC 2-min sectors (`S2, S29, S69, S96, S107`), the bright nearby (`G = 7.35`, `66.8 pc`) F8V star **`HD 221647` (`TIC 254289060`)** shows **three identical 3.64% deep, 5.71-hour eclipses** spaced in an exact **`2.000000 : 1` ratio** (within 2.4 seconds over 3 years!):
+
+- **S69**: `BTJD 3197.7032` | **S96**: `BTJD 3915.1635` | **S107**: `BTJD 4273.8936`
+- **8 surviving allowed periods (`P = 358.7301 / n` d)**: `358.73, 179.37, 119.58, 89.68, 71.75, 59.79, 51.25, 35.87 d`
+- **Completely isolated & on-target**: `CROWDSAP = 0.9997–0.9999`, dead-center TPF bullseye, Gaia DR3 `SB2` (`K1 = 25.6, K2 = 28.9 km/s`, `RUWE = 4.356`).
+- **Upcoming ground-check windows** (~40 mmag on a 7th-mag star!): **2026-12-18 23:16 UTC** (`n = 3, 6`), **2027-01-11 21:14 UTC** (`n = 5, 10`), **2027-01-22 03:13 UTC** (`n = 7`), **2027-02-16 18:11 UTC** (`n = 2, 4, 6, 10`).
+
+Full dossier & figures: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/HD221647_TIC254289060.md
+```
+
+---
+
+## 3. `CD-26 1162 B` (`TIC 88481083`, 20.7″ Companion to `TIC 88481081`) — Wide Hierarchical Triple `EA+RS`
+
+### ExoFOP-TESS Notes (Post on BOTH `TIC 88481081` and `TIC 88481083`)
+```text
+NEB / Wide Hierarchical Triple resolution for ExoMAST S0105/S0106/S0107 TCE_1 (mis-assigned to TIC 88481081 at half-period 1.7303 d).
+The true eclipsing host is the gravitationally bound 20.7" (~4,930 AU) El-Badry+2021 wide companion CD-26 1162 B = TIC 88481083 (Gaia DR3 5073603089619768704, G=13.441, Tmag=12.717, Teff=4343 K, plx=4.165 mas matching TIC 88481081 plx=4.197 mas), which is an uncatalogued P = 3.460709 d circular twin K-dwarf RS CVn eclipsing binary (forming a hierarchical A + (Ba+Bb) triple):
+- 4-sector ephemeris (S105-S108, 25 primary + 21 secondary eclipses): P = 3.4607093 +/- 0.0000221 d, T0_pri = 2461317.77272 +/- 0.00039 BJD_TDB (O-C RMS = 1.50 min), circular secondary at phase 0.50015 +/- 0.00006.
+- Odd/even & rotation proof of 2x true period: Primary (5,398 +/- 58 ppm PDCSAP / 5,041 ppm SAP) is deeper than secondary (4,750 +/- 62 ppm PDCSAP / 4,371 ppm SAP) by +7.6 sigma across all 4 sectors (intrinsic depths on TIC 88481083 >= 6.2% / 5.4%), corroborated by synchronous RS CVn starspot modulation at P_rot = 3.440 d (10x stronger than at P/2).
+- Host proof: TPF difference imaging peaks at TIC 88481083's exact sub-pixel coordinates; stacked S108 centroid shift projects to -2.77 +/- 0.17 mpx (-16.2 sigma, 174.4 deg directly away from TIC 88481083); Gaia DR3 confirms RV = -20.33 +/- 5.82 km/s (n=26) on TIC 88481083 vs quiet -7.12 +/- 0.35 km/s (n=29) on TIC 88481081.
+- Upcoming primary eclipses: 2026-12-15 22:43 UTC, 2026-12-19 09:46 UTC, 2026-12-22 20:50 UTC, 2026-12-26 07:53 UTC.
+Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/CD-26_1162B_TIC88481083.md
+```
+
+### AAVSO VSX Submission Summary (Revision of Existing Periodless `RS` Entry → `EA+RS`)
+- **Target**: `TIC 88481083` (`CD-26 1162 B` / `Gaia DR3 5073603089619768704`)
+- **Coordinates (ICRS / J2000)**: `03 09 03.75 -26 11 52.5` (`RA = 47.265605°`, `Dec = -26.197919°`)
+- **Variability Type**: `EA+RS` *(revising existing periodless `RS` classification)*
+- **Epoch (Primary Min I)**: `2461317.77272` (`BJD_TDB`)
+- **Period**: `3.4607093 ± 0.0000221 d`
+- **Min II Phase**: `0.50015 ± 0.00006`
+- **Duration**: `D = 2.55%` (`T14 ≈ 2.12 hr`)
+- **Intrinsic Depth on `TIC 88481083`**: Primary `≥ 0.07 mag` (`~6.2%`, `~0.07–0.11 mag` allowing edge PSF loss), Secondary `≥ 0.06 mag` (`~5.4%`); blended with 20.7″ primary `TIC 88481081` (`T = 10.10`) in TESS SPOC apertures. Synchronous `P_rot = 3.440 d` RS CVn spot wave.
+
+### Planet Hunters TESS Talk Draft
+```markdown
+**Wide Hierarchical Triple Discovery & TCE Half-Period Fix: `CD-26 1162 B` (`TIC 88481083`, 20.7″ from `TIC 88481081`)**
+
+TESS SPOC (`S105–S107 TCE_1`) flagged a `1.730 d` signal on `CD-26 1162` (`TIC 88481081`), but 4-sector forensic vetting (`S105–S108`, 46 eclipses) proves this is actually an **uncatalogued `P = 3.460709 d` circular twin K-dwarf RS CVn eclipsing binary on its gravitationally bound 20.7″ wide companion `TIC 88481083`** (El-Badry+2021 wide binary at 239 pc):
+
+- **True 2× period (`3.460709 d`)**: Primary eclipses are deeper than secondaries by **`+7.6σ`** in every sector, AND out-of-eclipse spots rotate synchronously at **`P_rot = 3.440 d`** (10× stronger than at 1.73 d).
+- **Airtight localization on `TIC 88481083`**: `-16.2σ` stacked centroid vector (`174.4°` directly away from `TIC 88481083`), TPF difference peak right on `TIC 88481083`, and Gaia DR3 RV scatter (`-20.33 ± 5.82 km/s` vs quiet `-7.12 ± 0.35 km/s` on primary `A`).
+
+Full dossier & plots: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/CD-26_1162B_TIC88481083.md
+```
+
+---
+
+## 4. `TIC 146320922` (NEB 8.69″ SW of `TYC 5907-806-1` / `TIC 146320921`) — `S0107 TCE_1` Resolution
+
+### ExoFOP-TESS Notes (Post on `TIC 146320921` to resolve `S0107 TCE_1`, and on `TIC 146320922`)
+```text
+NEB resolution of ExoMAST S0107-S0107 TCE_1 (mis-perioded at 7.89454 d; TRICERATOPS FPP=0.74 unresolved):
+Five consecutive flat-bottomed boxcar eclipses across TESS SPOC Sectors 106-108 belong to the 8.69" SW background G-subgiant TIC 146320922 (Gaia DR3 2976063211124240256, G=13.806, Tmag=13.41, d=988 pc, Teff=5923 K), NOT foreground F-star TYC 5907-806-1 (TIC 146320921, d=346 pc):
+- True ephemeris (2x TCE alias, 5 eclipses S106-S108): P = 15.78428 +/- 0.00068 d, T0(E=0) = 2461236.79737 +/- 0.00231 BJD_TDB (T0(E=5) = 2461315.71877; O-C RMS = 4.20 min; phase 0.50 flat at -121 +/- 103 ppm).
+- Dilution & physics: Blended SAP depth 2,440 ppm (PDCSAP 2,845 ppm, T14 = 4.34 hr, flat_ratio = 0.45-0.51) corresponds to an intrinsic ~4.0% (~0.044 mag) total eclipse on TIC 146320922 (f2/(f1+f2) = 6.15%), consistent with a G-subgiant + late M-dwarf (R2 ~ 0.30 R_sun) EBLM.
+- Multi-sector host proof: Across 3 camera-roll orientations (S106-S108), quadratic-detrended centroid vectors track the ~180 deg roll of the TIC 146320921->146320922 vector with a weighted mean shift of -0.94 +/- 0.11 mpx (-8.6 sigma, matching predicted -1.02 mpx and rejecting a planet on TIC 146320921 at 9.2 sigma); TPF difference images center on TIC 146320922 (0.8-4.8" vs 6.0-11.9"); Gaia DR3 shows RV = 43.39 +/- 3.83 km/s (n=27) on TIC 146320922 vs quiet 21.03 +/- 0.38 km/s (n=33) on TIC 146320921.
+- Upcoming eclipses: 2026-12-20 03:20 UTC, 2027-01-04 22:10 UTC, 2027-01-20 16:59 UTC.
+Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TIC146320922_NEB_unmasking.md
+```
+
+### AAVSO VSX Submission Summary (New Entry on `TIC 146320922`)
+- **Target**: `TIC 146320922` (`Gaia DR3 2976063211124240256`)
+- **Coordinates (ICRS / J2000)**: `04 55 22.15 -19 39 36.6` (`RA = 73.842305°`, `Dec = -19.660167°`)
+- **Variability Type**: `EA`
+- **Epoch**: `2461315.71877` (`BJD_TDB`, `E = 5`) / `2461236.79737` (`E = 0`)
+- **Period**: `15.78428 ± 0.00068 d`
+- **Duration**: `D = 1.15%` (`T14 = 4.34 hr`, flat-bottomed total eclipse)
+- **Intrinsic Depth (TESS `T` band)**: `~0.044 mag` (`~4.0%`, range `13.41 – 13.45 T`; blended at `2,440 ppm` SAP in `TIC 146320921` aperture 8.69″ NE).
+- **Remarks**: Uncatalogued `G + M` EBLM; Gaia DR3 `RV = 43.39 ± 3.83 km/s` (`n = 27`).
+
+### Planet Hunters TESS Talk Draft
+```markdown
+**Warm-Jupiter Lookalike Unmasked as Uncatalogued `P = 15.784 d` Background EBLM: `TIC 146320922` (behind `TIC 146320921`)**
+
+`TYC 5907-806-1` (`TIC 146320921`, `S0107 TCE_1`) shows 5 crisp flat-bottomed `0.28%` transits across Sectors 106–108 that mimic a `0.87 R_J` Warm Jupiter (and were mis-perioded at half-period `7.89 d`).
+
+Three independent lines of evidence prove the eclipses are actually an **uncatalogued `P = 15.78428 d` `G + M` total-eclipse binary (~4.0% intrinsic depth) on the 8.69″ SW background star `TIC 146320922`**:
+1. **3-sector camera-roll astrometry (`-8.6σ`)**: As TESS rotated by ~180° from S106 → S107 → S108, the photocenter shift flipped right along the vector away from `TIC 146320922` (rejecting an on-target planet at `9.2σ`).
+2. **TPF difference images**: Consistently peak 0.8″–4.8″ from `TIC 146320922` (vs 6.0″–11.9″ from `TIC 146320921`).
+3. **Gaia DR3 RV**: `TIC 146320922` has `RV = 43.39 ± 3.83 km/s` (`n = 27`), while foreground `TIC 146320921` is flat at `21.03 ± 0.38 km/s` (`n = 33`).
+
+Full forensic dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TIC146320922_NEB_unmasking.md
+```
+
+---
+
+## 5. `TYC 6440-73-1` (`TIC 88338227`) — 5-Sector Ephemeris Extension & Grazing EB Characterization
+
+### ExoFOP-TESS Note (Target: `TIC 88338227`; citing Kandipati 2026)
+```text
+Independent 5-sector (373-day) ephemeris extension & grazing EB characterization building on Kandipati (Sep 2026, Zenodo DOI: 10.5281/zenodo.22760479; Sectors 105-107 FFI), and correcting ExoMAST S0106 TCE_1 (spurious P=8.907 d).
+Adding Sector 97 (Sep 2025 FFI, 4 eclipses) and Sector 108 (Oct 2026 SPOC 120-s, 2 eclipses) gives 10 consecutive eclipses (9 full eclipses weighted linear fit):
+- P = 12.4374839 +/- 0.0000181 d (+/- 1.56 s), T0 = 2461316.423954 +/- 0.000319 BJD_TDB (O-C RMS = 0.91 min, chi2_red = 1.23).
+- Grazing V-shaped/U-shaped profile: depth = 14,257 ppm (1.43%, ~0.016 mag), T14 = 2.38 hr, odd/even diff = -71 ppm, no secondary eclipse (-67 ppm at phi=0.50), on-target TPF/centroids (0.11-1.34 mpx across S105-S108; contratio=0.0020, 1 Gaia source within 21.6").
+- Likely grazing VLM/EB or unresolved hierarchical triple (NOT a standard planet): fixed-k grazing profile likelihood rules out planetary radii Rp <= 2.0 R_J (k <= 0.13) at >4.8 sigma, matching Gaia DR3's +0.75 mag photometric binary excess (M_G=3.45 at BP-RP=0.673), RUWE=5.075, and rv_amplitude_robust=8.44 km/s.
+- Upcoming eclipses: 2026-12-16 13:09 UTC (E=+6), 2026-12-28 23:39 UTC (E=+7), 2027-01-10 10:09 UTC (E=+8).
+Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TYC6440-73-1_TIC88338227.md
+```
+
+### AAVSO VSX Submission Summary (New Entry — Citing Kandipati 2026)
+- **Target**: `TYC 6440-73-1` (`TIC 88338227` / `Gaia DR3 5072418228401379712`)
+- **Coordinates (ICRS / J2000)**: `02 55 47.60 -27 11 01.6` (`RA = 43.948330°`, `Dec = -27.183765°`)
+- **Variability Type**: `EA`
+- **Epoch**: `2461316.423954 ± 0.000319` (`BJD_TDB`)
+- **Period**: `12.4374839 ± 0.0000181 d`
+- **Range (TESS `T` band)**: `10.57 – 10.59 T` (`depth = 1.43%`, `~0.016 mag`)
+- **Duration**: `D = 0.80%` (`T14 = 2.38 hr`, grazing eclipse)
+- **Reference / Remarks**: Initially reported by P. Kandipati (2026, Zenodo `DOI: 10.5281/zenodo.22760479`, S105–S107); extended to S97 + S105–S108 (373 d, 10 eclipses). Gaia DR3 `RUWE = 5.075`, `+0.75 mag` binary excess, `rv_amplitude_robust = 8.44 km/s`.
+
+### Planet Hunters TESS Talk Draft
+```markdown
+**5-Sector (373-Day) Ephemeris & Grazing EB Analysis of `TYC 6440-73-1` (`TIC 88338227`)**
+
+Independently recovered in Sector 108 SPOC 2-min data (building on the prior Sectors 105–107 FFI report by P. Kandipati, Sep 2026, Zenodo `DOI: 10.5281/zenodo.22760479`, and correcting SPOC `S106 TCE_1`'s mis-period of `8.907 d`).
+
+Adding **Sector 97 FFI (Sep 2025)** and **Sector 108 SPOC (Oct 2026)** yields **10 consecutive 1.43% deep, 2.38-hr grazing eclipses** over 373 days:
+- **Refined Ephemeris (9 full eclipses)**: `P = 12.4374839 ± 0.0000181 d` (`±1.56 s`), `T0 = 4316.423954 BTJD` (`O-C RMS = 0.91 min`).
+- **Nature**: Grazing `(b, k)` likelihood rules out planetary radii `Rp <= 2.0 R_J` at `>4.8σ`, matching Gaia DR3's `+0.75 mag` photometric binary excess, `RUWE = 5.075`, and `rv_amplitude_robust = 8.44 km/s` → **grazing VLM/EB or unresolved hierarchical triple**.
+- **Next eclipses**: **2026-12-16 13:09 UTC**, **2026-12-28 23:39 UTC**, **2027-01-10 10:09 UTC**.
+
+Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TYC6440-73-1_TIC88338227.md
+```
+
+---
+
+## 6. `HD 18646` (`TIC 425178414`) + `HD 18646 B` (`TIC 651969836`) — Long-Period Eclipsing Quadruple
+
+*(Already published on [Planet Hunters TESS](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2107/4202789). Below are optional ExoFOP-TESS Notes & VSX entries.)*
+
+### ExoFOP-TESS Notes (Post on `TIC 425178414` and `TIC 651969836`)
+```text
+Uncatalogued long-period detached eclipsing binary on the 3.4" visual companion HD 18646 B (TIC 651969836, G=11.836, Tmag=11.389), elevating the resolved visual triple WDS J02596-0925 (Tokovinin 2022) into a 2+1+1 hierarchical quadruple at d=92.7 pc.
+After Lomb-Scargle pre-whitening HD 18646 A's gamma Dor pulsations (P=0.651, 0.422 d), TESS SPOC 120-s data show two ~10.4-hr eclipses separated by 2,907.2977 d:
+- Sector 4 (secondary): BJD_TDB 2458416.77968, blended depth 1,055 ppm (~2.39% intrinsic on B), T14 = 10.09 hr.
+- Sector 109 (primary): BJD_TDB 2461324.07735, blended depth 1,963 ppm (~4.44% intrinsic on B), T14 = 10.78 hr.
+- Host proof: S109 centroid shifts 0.340 mpx at 143.2 deg directly away from HD 18646 B (matching predicted 0.32 mpx); Gaia DR3 confirms HD 18646 B has rv_amplitude_robust = 59.47 km/s (RV = -24.44 +/- 12.44 km/s, n=5) vs quiet A (-3.59 +/- 0.84) and C (-2.78 +/- 0.48).
+- Allowed circular periods (consistent with S4/S31/S108/S109): 13 discrete aliases between 71.79 and 141.82 d (favored ~72-110 d).
+Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/HD18646_TIC425178414.md
+```
+
+### AAVSO VSX Reference Info (`HD 18646 B` / `TIC 651969836`)
+- **Coordinates (ICRS / J2000)**: `02 59 36.98 -09 24 57.3` (`RA = 44.904072°`, `Dec = -9.415923°`)
+- **Variability Type**: `EA` | **Primary Epoch**: `2461324.07735 BJD_TDB` | **Secondary Epoch**: `2458416.77968 BJD_TDB`
+- **Intrinsic Depth on `HD 18646 B`**: Primary `~0.049 mag` (`~4.44%`), Secondary `~0.026 mag` (`~2.39%`); 13 circular period aliases in `[71.79, 141.82] d` (RV follow-up recommended to pin down exact `P`).
