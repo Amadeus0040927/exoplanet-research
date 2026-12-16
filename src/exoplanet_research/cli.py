@@ -411,6 +411,31 @@ def cmd_deep_vet(args: argparse.Namespace) -> None:
     print(f"\nDeep vet report saved to: {report_path}")
 
 
+def cmd_periods(args: argparse.Namespace) -> None:
+    from .periods import load_sectors, scan
+
+    try:
+        sectors = load_sectors(args.fits_dir, args.tic)
+        rows = scan(sectors, args.events, args.duration, args.min_period, args.max_period, args.opposite)
+    except (ValueError, OSError, KeyError) as exc:
+        raise SystemExit(f"Cannot check periods: {exc}") from exc
+    report = dict(
+        tic_id=args.tic, events_btjd=sorted(args.events), duration_hr=args.duration,
+        opposite=args.opposite, min_period=args.min_period, max_period=args.max_period,
+        sectors=[s.number for s in sectors], trials=rows,
+    )
+    path = RESULTS_DIR / "periods" / f"TIC{args.tic}" / ("opposite.json" if args.opposite else "same.json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
+    print(f"TIC {args.tic} | cached sectors {report['sectors']} | {len(rows)} trial periods")
+    for row in rows:
+        depth = row["largest_depth_ppm"]
+        text = f"largest fitted depth {depth:.0f} ppm" if depth is not None else "no additional test"
+        print(f"{row['period_days']:12.6f} d | measured {row['measured']} | "
+              f"insufficient {row['insufficient']} | {text}")
+    print(f"Coverage only. No periods confirmed or excluded. Details: {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="NASA TESS Exoplanet Research Pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -441,6 +466,16 @@ def main() -> None:
     p_vet.add_argument("--t0", type=float, required=True, help="Mid-transit time in BTJD")
     p_vet.add_argument("--duration", type=float, required=True, help="Transit duration in hours")
     p_vet.set_defaults(func=cmd_deep_vet)
+
+    p_periods = sub.add_parser("periods", help="Test repeat times against local SPOC light curves")
+    p_periods.add_argument("tic", type=int)
+    p_periods.add_argument("--events", type=float, nargs="+", required=True, help="Known midpoints in BTJD")
+    p_periods.add_argument("--duration", type=float, required=True, help="Template duration in hours")
+    p_periods.add_argument("--min-period", type=float, required=True, help="Minimum orbital period in days")
+    p_periods.add_argument("--max-period", type=float, help="Maximum orbital period in days")
+    p_periods.add_argument("--opposite", action="store_true", help="Two opposite eclipses half a cycle apart")
+    p_periods.add_argument("--fits-dir", type=Path, default=DATA_DIR / "fits", help="Local SPOC LC directory")
+    p_periods.set_defaults(func=cmd_periods)
 
     args = parser.parse_args()
     args.func(args)

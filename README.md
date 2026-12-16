@@ -32,6 +32,69 @@ uv run exoplanet-research hunt --sector 109 --limit 500 --offset 250 --max-tmag 
 uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --duration 10.56
 ```
 
+## Checking trial periods offline
+
+Use `periods` with two or more measured midpoints (BTJD), a template duration
+(hours) and an orbital period range (days). Supply one standard SPOC
+`*-<16-digit TIC>-*_lc.fits` file per sector in `data/fits`, or pass
+`--fits-dir PATH`. Only matching files in this directory are examined.
+The command makes no requests for missing sectors.
+
+```bash
+# HD 221647: three dips assumed to be the same type of event
+uv run exoplanet-research periods 254289060 --events 3197.703181 3915.163462 4273.893616 --duration 5.71 --min-period 20 --max-period 360
+
+# HD 18646: conditional opposite-eclipse check in the original period range
+uv run exoplanet-research periods 425178414 --events 1416.77258489 4324.08020039 --duration 10.4 --min-period 71 --max-period 142 --opposite
+```
+
+The default model divides the first-to-last time interval by positive integers.
+Each intermediate event must fall within 10% of the duration of a distinct
+predicted centre. With `--opposite`, exactly two inputs are assumed to be
+separated by an odd number of half periods. In both modes, the minimum event
+spacing must exceed 2.1 durations to keep adjacent events out of the fit.
+
+Results go to `results/periods/TIC<id>/same.json` or `opposite.json` (replaced
+on the next run of that mode). Each trial lists additional centres between the
+first and last usable exposure in each sector. Input events are skipped.
+
+- Empty `windows` means no additional predicted centre in the available spans.
+- `insufficient` means the fit lacked support. The depth is null.
+- `measured` reports a signed depth in ppm. Positive values indicate dimming.
+  A small depth alone does not rule out a period. Check noise, timing uncertainty
+  and the shape of the event before interpreting it.
+
+The template is a symmetric trapezoid with a flat fraction of 0.38 plus a local
+quadratic trend. For a 10.4-hour dip, the fit uses ±16 hours, requiring at least
+75% coverage within ±3 hours and 60% on **each** side from 6 to 16 hours.
+Windows scale with duration. Counts use TIMEDEL, with at least four core samples
+and five per side. Only positive finite PDCSAP values with QUALITY = 0 are used.
+The method does not infer the source, model eclipse timing variations or fit an
+eccentric orbit.
+
+## Reading candidate quality flags
+
+`PASS_A` is a screening priority, not a confirmation. The detector checks the fitted
+event at the original cadence, since a populated 10-minute bin may contain only one
+good exposure. The CSV and JSON fields `core_coverage`, `left_coverage` and
+`right_coverage` estimate the fraction of expected samples in the fitting window
+using the sector median cadence, capped at 1. These estimates assume a uniform cadence.
+
+For fitted duration D, the following review thresholds apply.
+
+- `SPARSE_CORE` means fewer than four good samples or less than 50% coverage within
+  ±0.18 D of the midpoint.
+- `SPARSE_BASELINE` means less than 35% coverage on either side, measured separately
+  from 0.7 D to 2.2 D away from the midpoint.
+- `FIT_AT_BOUND` marks a fitted time, depth or duration at a solver limit.
+
+These flags cap an otherwise passing candidate at `PASS_B`. Existing rejection
+rules still apply. `FIT_FAILED` marks a rejected unconverged or failed fit.
+Inspect flagged light curves before using them to constrain a period.
+
+Run offline regression tests with `uv run --frozen --offline python -m unittest discover -s tests -v`
+after installing the locked environment.
+
 ## Project Structure
 
 - `src/exoplanet_research/detector.py` — Detrending, matched-filter search, trapezoid fit, automated vetting

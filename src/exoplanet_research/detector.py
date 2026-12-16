@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 import numpy as np
+import pandas as pd
 from scipy.interpolate import interp1d
 from scipy.ndimage import median_filter
 from scipy.optimize import least_squares
@@ -47,6 +48,9 @@ class TransitCandidate:
     tier: str = "UNVETTED"
     flags: list[str] = field(default_factory=list)
     score: float = 0.0
+    core_coverage: float | None = None
+    left_coverage: float | None = None
+    right_coverage: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -120,6 +124,25 @@ def split_segments(time: np.ndarray, max_gap_days: float = 0.35) -> list[tuple[i
     return [(int(s), int(e)) for s, e in zip(starts, ends)]
 
 
+def _binned_medians(
+    time: np.ndarray, flux: np.ndarray, edges: np.ndarray, *, min_points: int = 1,
+    include_last: bool = False,
+) -> np.ndarray:
+    """Group finite samples once instead of scanning the whole series for every bin."""
+    n = len(edges) - 1
+    ids = np.searchsorted(edges, time, side="right") - 1
+    if include_last:
+        ids[time == edges[-1]] = n - 1
+    valid = (ids >= 0) & (ids < n) & np.isfinite(flux)
+    groups = pd.Series(flux[valid]).groupby(ids[valid], sort=False)
+    medians = groups.median()
+    if min_points > 1:
+        medians = medians[groups.size() >= min_points]
+    result = np.full(n, np.nan)
+    result[medians.index.to_numpy(dtype=int)] = medians.to_numpy()
+    return result
+
+
 def detrend_segment_transit_preserving(
     t: np.ndarray,
     f: np.ndarray,
@@ -148,12 +171,7 @@ def detrend_segment_transit_preserving(
     edges = np.linspace(t[0], t[-1], n_bins + 1)
     centers = 0.5 * (edges[:-1] + edges[1:])
 
-    bin_idx = np.clip(np.searchsorted(edges, t, side="right") - 1, 0, n_bins - 1)
-    binned = np.full(n_bins, np.nan)
-    for b in range(n_bins):
-        vals = fn[bin_idx == b]
-        if len(vals) > 0:
-            binned[b] = np.nanmedian(vals)
+    binned = _binned_medians(t, fn, edges, include_last=True)
 
     valid = np.isfinite(binned)
     if np.sum(valid) < 8:
@@ -233,7 +251,7 @@ def extract_lc_arrays(lc: Any) -> dict[str, np.ndarray | None]:
     mask = np.isfinite(time) & np.isfinite(flux) & (flux > 0)
     if qual is not None:
         # Reject severe quality flags (lightkurve default mask already handles most on read)
-        mask &= np.isfinite(qual) & (qual.astype(np.int64) == 0)
+        mask &= qual == 0
 
     order = np.argsort(time[mask])
     idx = np.where(mask)[0][order]
@@ -449,6 +467,7 @@ def detect_single_transits(
             mom_centr1=arr["mom_centr1"],
             mom_centr2=arr["mom_centr2"],
             segments=segments,
+            cadence_days=dt_med,
             pt_sigma=pt_sigma,
             n_dips_in_sector=n_dips_in_sector,
             lc_scatter_ppm=lc_scatter_ppm,
@@ -476,6 +495,7 @@ def _fit_and_vet_candidate(
     mom_centr1: np.ndarray | None,
     mom_centr2: np.ndarray | None,
     segments: list[tuple[int, int]],
+    cadence_days: float,
     pt_sigma: float,
     n_dips_in_sector: int,
     lc_scatter_ppm: float,
@@ -514,10 +534,16 @@ def _fit_and_vet_candidate(
     def _resid(params: np.ndarray) -> np.ndarray:
         return (f_fit - trapezoid_model(t_fit, *params)) / max(pt_sigma, 1e-5)
 
+    fit_warning = None
     try:
         res = least_squares(_resid, x0, bounds=(lb, ub), loss="soft_l1", max_nfev=300)
         t0_best, depth_best, dur_best, flat_best, base_best = [float(v) for v in res.x]
-    except Exception:
+        if not res.success:
+            fit_warning = "FIT_FAILED"
+        elif np.any(res.active_mask[:3]):
+            fit_warning = "FIT_AT_BOUND"
+    except (ValueError, RuntimeError, FloatingPointError, np.linalg.LinAlgError):
+        fit_warning = "FIT_FAILED"
         t0_best, depth_best, dur_best, flat_best, base_best = t0_init, depth_init, dur_init, 0.5, 1.0
 
     # Evaluate transit fit improvement
@@ -540,13 +566,13 @@ def _fit_and_vet_candidate(
     snr_red = float(depth_best / max(pk["sig_red"], 1e-6))
 
     # 1. Near gap / orbit edge check
-    near_gap = False
+    # A fitted midpoint can itself fall between two segments.
+    near_gap = True
     for s, e in segments:
         seg_start = time[s]
         seg_end = time[e - 1]
         if seg_start <= t0_best <= seg_end:
-            if (t0_best - 0.5 * dur_best - seg_start) < 0.15 or (seg_end - (t0_best + 0.5 * dur_best)) < 0.15:
-                near_gap = True
+            near_gap = min(t0_best - seg_start, seg_end - t0_best) - 0.5 * dur_best < 0.15
             break
     # Also check for internal gaps > 0.12 days inside transit window
     t_in_sorted = np.sort(t_win[in_mask])
@@ -573,8 +599,18 @@ def _fit_and_vet_candidate(
 
     # 2b. Core-dip check: ensure the middle of the transit is actually dimmed (kills pulsator double-trough triggers!)
     core_in = np.abs(t_win - t0_best) <= 0.18 * dur_best
-    core_depth_ratio = 1.0
-    if np.sum(core_in) >= 4:
+    # Measure support at native cadence after fitting. A few samples per 10-min
+    # bin can satisfy the coarse search even when most exposures are missing.
+    n_core = int(np.sum(core_in))
+
+    def coverage(count: int, width: float) -> float:
+        return min(1.0, count * cadence_days / width)
+
+    core_coverage = coverage(n_core, 0.36 * dur_best)
+    left_coverage = coverage(int(np.sum(left_sh)), 1.5 * dur_best)
+    right_coverage = coverage(int(np.sum(right_sh)), 1.5 * dur_best)
+    core_depth_ratio = None
+    if n_core >= 4:
         core_depth = base_best - float(np.median(f_win[core_in]))
         core_depth_ratio = float(core_depth / max(depth_best, 1e-6))
 
@@ -716,7 +752,17 @@ def _fit_and_vet_candidate(
     if near_gap:
         flags.append("NEAR_GAP_EDGE")
         hard_reject = True
-    if core_depth_ratio < 0.35:
+    if fit_warning:
+        flags.append(fit_warning)
+        if fit_warning == "FIT_FAILED":
+            hard_reject = True
+    sparse_core = core_depth_ratio is None or core_coverage < 0.5
+    sparse_baseline = min(left_coverage, right_coverage) < 0.35
+    if sparse_core:
+        flags.append("SPARSE_CORE")
+    if sparse_baseline:
+        flags.append("SPARSE_BASELINE")
+    if core_depth_ratio is not None and core_depth_ratio < 0.35:
         flags.append("CENTER_PEAK_PULSATOR")
         hard_reject = True
     if symmetry_diff > 0.55:
@@ -752,16 +798,11 @@ def _fit_and_vet_candidate(
             if len(t_oot_v) >= 200 and (t_oot_v[-1] - t_oot_v[0]) > 4.0:
                 bin_d = 2.0 / 24.0
                 edges_v = np.arange(float(t_oot_v[0]), float(t_oot_v[-1]) + bin_d, bin_d)
-                bt_v: list[float] = []
-                bf_v: list[float] = []
-                for a_e, b_e in zip(edges_v[:-1], edges_v[1:]):
-                    bm = (t_oot_v >= a_e) & (t_oot_v < b_e)
-                    if int(np.sum(bm)) >= 5:
-                        bt_v.append(0.5 * (float(a_e) + float(b_e)))
-                        bf_v.append(float(np.median(f_oot_v[bm])))
-                if len(bt_v) >= 35:
-                    bt_arr = np.asarray(bt_v, dtype=np.float64)
-                    bf_arr = np.asarray(bf_v, dtype=np.float64)
+                binned = _binned_medians(t_oot_v, f_oot_v, edges_v, min_points=5)
+                valid = np.isfinite(binned)
+                if np.sum(valid) >= 35:
+                    bt_arr = (0.5 * (edges_v[:-1] + edges_v[1:]))[valid]
+                    bf_arr = binned[valid]
                     oot_swing_90 = float(np.percentile(bf_arr, 95) - np.percentile(bf_arr, 5))
                     pos_peak_95 = float(np.percentile(bf_arr, 95) - np.median(bf_arr))
                     raw_in_m = np.isfinite(raw_norm) & (np.abs(time - t0_best) <= max(0.35 * dur_best, 0.08))
@@ -859,6 +900,9 @@ def _fit_and_vet_candidate(
         tier = "REJECT"
     elif (
         snr_red >= 8.0
+        and not sparse_core
+        and not sparse_baseline
+        and fit_warning is None
         and flat_best >= 0.15
         and n_dips_in_sector <= 2
         and "MILD_CENTROID_SHIFT" not in flags
@@ -888,6 +932,9 @@ def _fit_and_vet_candidate(
         centroid_shift_px=centroid_shift_px,
         centroid_shift_sigma=centroid_shift_sigma,
         near_gap=near_gap,
+        core_coverage=core_coverage,
+        left_coverage=left_coverage,
+        right_coverage=right_coverage,
         lc_scatter_ppm=lc_scatter_ppm,
         tmag=tmag,
         teff_k=teff_k,
