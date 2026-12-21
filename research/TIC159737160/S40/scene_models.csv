@@ -1,0 +1,10 @@
+profile,n_stars,geometry,target_e_s,neighbor_e_s,target_ppm,neighbor_ppm
+empirical,9,moving_plane,4640.96,238.469,3636.54,-379.6
+empirical,9,fixed_plane,4602.828,201.958,3438.22,-316.57
+empirical,9,moving_constant,4650.29,231.875,3642.75,-388.26
+gaussian,9,moving_plane,4516.588,699.854,3471.78,101.75
+gaussian,9,fixed_plane,4561.188,621.877,3473.47,38.01
+gaussian,9,moving_constant,4517.957,701.003,3477.04,104.25
+empirical,11,moving_plane,4459.931,608.266,3865.33,-556.23
+empirical,11,fixed_plane,4433.549,520.369,3639.28,-454.36
+empirical,11,moving_constant,4467.828,611.709,3858.92,-531.03
