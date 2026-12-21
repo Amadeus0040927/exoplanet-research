@@ -3,6 +3,7 @@
 **Working hypothesis, 16 December 2026.** S52 and S80 show similar dips. Seven cycles between them imply 109.97517 d. S40 has a signal close to the predicted center, but its shape depends on the background and fitting assumptions. Ground-based data checked here do not establish a fourth event. The cycle count, source identity and companion type remain open.
 
 - [Period screen down to one day and prior reports (日本語)](PERIOD.md)
+- [Transit forecast through Sector 131 (日本語)](FORECAST.md)
 - [TESS reanalysis](TESS.md) and [three-event figure](comparison.png)
 - [Sector 40 follow-up](S40/README.md) and [image diagnostics](S40/diagnostics.png)
 - [SuperWASP, KELT and ZTF coverage](Ground/README.md)
