@@ -119,20 +119,35 @@ def check_gaia_dr3_companions(ra: float | None, dec: float | None, radius_deg: f
 
 
 def check_exofop_live(tic_id: int) -> dict[str, Any]:
-    """Check ExoFOP-TESS public JSON summary for a TIC ID."""
+    """Check ExoFOP-TESS public JSON summary AND HTML observing notes page for a TIC ID."""
+    import re
+
     url = f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic_id}&json"
+    notes_url = f"https://exofop.ipac.caltech.edu/tess/edit_obsnotes.php?id={tic_id}"
     try:
         r = requests.get(url, timeout=20)
         if r.status_code == 200:
             data = r.json()
+            obsnotes_html_count: int | None = None
+            try:
+                rn = requests.get(notes_url, timeout=20)
+                if rn.status_code == 200:
+                    obsnotes_html_count = len(re.findall(r"data tag\s+\d+", rn.text))
+            except Exception:
+                obsnotes_html_count = None
+            json_notes = len(data.get("notes") or [])
+            total_notes = max(json_notes, obsnotes_html_count or 0)
             return {
                 "status": "OK",
-                "tois": data.get("tois", []),
-                "ctois": data.get("ctois", []),
-                "notes_count": len(data.get("notes", [])),
-                "spec_count": len(data.get("spectroscopy", [])),
-                "imaging_count": len(data.get("imaging", [])),
-                "tfop_sg": data.get("basic_info", {}).get("tfop_master_priority"),
+                "tois": data.get("tois") or [],
+                "ctois": data.get("ctois") or [],
+                "notes_count": total_notes,
+                "obsnotes_html_count": obsnotes_html_count,
+                "time_series_count": len(data.get("time_series") or []),
+                "spec_count": len(data.get("spectroscopy") or []),
+                "imaging_count": len(data.get("imaging") or []),
+                "files_count": len(data.get("files") or []),
+                "tfop_sg": (data.get("basic_info") or {}).get("tfop_master_priority"),
             }
     except Exception as e:
         return {"status": "ERR", "error": str(e)}

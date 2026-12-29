@@ -6,7 +6,7 @@ Automated Python pipeline for researching and discovering **long-period (single-
 
 NASA's automated transit-search pipelines generally require ≥ 2 periodic transits within a single ~27-day observing sector, leaving long-period (potentially habitable-zone) **single-transit** planets largely unexplored. This toolkit:
 
-1. **Cross-matches & excludes known targets** using live NASA Exoplanet Archive (Confirmed Planets + TOIs) and ExoFOP-TESS (Community TOIs).
+1. **Cross-matches & excludes known targets** using live NASA Exoplanet Archive (Confirmed Planets + TOIs), ExoFOP-TESS Community TOIs, Prsa et al. (2022) TESS-EBs, and **ExoFOP-TESS bulk Observing Notes (`download_obsnotes.php`, 33,562 notes across 14,768 TICs)** so previously reported stars are filtered out upfront.
 2. **Two-stage transit-preserving detrending** (wide 3.5-day masked rolling median + finer out-of-transit Savitzky-Golay smoothing) that removes stellar variability while preserving single transits up to ~24 hours long.
 3. **Multi-duration matched-filter search** (1.5–24 hr) scored by empirical **red-noise SNR** ($\text{SNR}_{\text{red}}$) and full 2-minute trapezoid fitting.
 4. **Automated false-positive vetting**:
@@ -17,7 +17,7 @@ NASA's automated transit-search pipelines generally require ≥ 2 periodic trans
 5. **Deep Vetting (`deep-vet`)**:
    - All-sector TESS SPOC repeat-transit scan
    - Pixel-level **TPF in-transit minus out-of-transit difference imaging**, **Leave-One-Pixel-Out (LOPO)** BEB check, and **multi-aperture (`2×2`–`7×7` + outer sky-ring median) Earth-shine sky-background over-subtraction guard** (preferring 120-s TPFs)
-   - Live **ExoFOP-TESS**, **SIMBAD (CfA TAP)**, and **ESA Gaia DR3** (parallax, RUWE, and spectroscopic-binary RV amplitude) cross-checks.
+   - Live **ExoFOP-TESS** (both full JSON `tois/ctois/time_series/imaging/spectroscopy/files` **and** HTML `edit_obsnotes.php` observing notes), **SIMBAD (CfA TAP)**, and **ESA Gaia DR3** (parallax, RUWE, and spectroscopic-binary RV amplitude) cross-checks.
 
 ## Quickstart
 
@@ -35,11 +35,11 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 ## Project Structure
 
 - `src/exoplanet_research/detector.py` — Detrending, matched-filter search, trapezoid fit, automated vetting
-- `src/exoplanet_research/catalogs.py` — NASA Exoplanet Archive, ExoFOP CTOI, STScI MAST sector FITS fetcher
-- `src/exoplanet_research/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3 & SIMBAD checks
+- `src/exoplanet_research/catalogs.py` — NASA Exoplanet Archive, ExoFOP CTOI & Observing Notes bulk pre-exclusion, Prsa+2022 TESS-EB, STScI MAST sector FITS fetcher
+- `src/exoplanet_research/deep_vet.py` — Multi-sector search, TPF difference imaging, Gaia DR3, SIMBAD, and dual JSON+HTML ExoFOP live checks
 - `src/exoplanet_research/plotting.py` — 5-panel automated vetting diagnostic figures
 - `src/exoplanet_research/cli.py` — CLI (`calibrate`, `hunt`, `deep-vet`)
-- `docs/hunt_report.md` — Complete Sector 109–105 (100% each) survey log (60,850 SPOC targets) and calibration report
+- `docs/hunt_report.md` — Complete survey log across Sectors 109–105 SPOC (`60,850` stars), Sectors 86–80 `TESS-SPOC` FFI (`93,251` dwarfs), and Sectors 104–99 MIT QLP virgin FFI (`48,173` unique dwarfs; **`202,274` stars total**) plus calibration reports
 - `docs/candidates/` — Peer-reviewed individual discovery & forensic vetting dossiers
 - `docs/submission_drafts.md` — Copy-paste-ready submission drafts for ExoFOP-TESS Notes, AAVSO VSX, and Planet Hunters TESS Talk
 
@@ -55,4 +55,4 @@ uv run exoplanet-research deep-vet 425178414 --sector 109 --t0 4324.0770 --durat
 - **[HD 221647 (`HIP 116315` / `TIC 254289060`)](docs/candidates/HD221647_TIC254289060.md)** — Uncatalogued bright nearby 7th-mag (`G = 7.35`, `66.8 pc`) long-period eclipsing `F8V` `SB2` (`3` clockwork `3.64%`, `5.71 hr` eclipses in S69/S96/S107; exact `2.000000 : 1` spacing → 8 allowed periods `P = 358.730 / n` d).
 - **[CD-30 6 (`TIC 70788104` / `Blanco 1`)](docs/candidates/CD-30_6_Blanco1_TIC70788104.md)** — Uncatalogued long-period (`P ≥ 39.5 d`) eccentric (`e sin ω ≈ +0.121`) total-eclipse binary member of the young ~100 Myr Blanco 1 open star cluster (`8.15%`, `11.40 hr` S107 primary + TPF-verified `0.438%`, `8.94 hr`, `44σ` S106 secondary; `Gaia DR3 RVamp = 25.0 km/s`).
 - **[TYC 7012-607-1 (`TIC 178153666`)](docs/candidates/TIC178153666_TYC7012-607-1.md)** — Unmasks 2026 long-period planetary candidate (`P = 21.379 d`, T. Ryan 2026, Zenodo) as an eccentric `2 + 1` grazing twin eclipsing triple (`φ_sec = 0.4281`, `e ≥ 0.113`) with direct 8-year detection of both **in-phase 3-body ETV** (`+14 min` jump S97→S106) and **monotonic dynamical apsidal precession** (`+9.94 ± 1.75 s/orbit`, `+5.7σ`).
-- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — 100% completion of Sectors 109–105 SPOC 2-minute targets (`60,850` stars) plus **7 full Virgin `TESS-SPOC` FFI Sectors (S86–S80: `1,027,673` FFI-only stars pre-filtered → `93,251` prime dwarfs scanned; `154,101` stars total!)**, including honest pre-submission retractions of starspot/asteroid/Earth-shine/grazing-EB false positives.
+- **[Survey Log & Forensic Audits](docs/hunt_report.md)** — 100% completion of Sectors 109–105 SPOC 2-minute targets (`60,850` stars), **7 full Virgin `TESS-SPOC` FFI Sectors (S86–S80: `1,027,673` FFI-only stars pre-filtered → `93,251` prime dwarfs scanned)**, and **11 Virgin 2026 MIT QLP FFI Batches (S104–S99: `48,173` unique virgin dwarfs / `51,402` QLP FITS scanned with 7-layer ExoFOP-ObsNotes pre-exclusion and `0%` collisions — `202,274` stars total!)**, including unreported 6-transit grazing candidate `TIC 138712345` (`P = 25.987023 d`) and honest pre-submission retractions of starspot/RTS/asteroid/Earth-shine/diluted-EB/grazing-EB false positives.

@@ -15,6 +15,7 @@ from astroquery.mast import Catalogs
 
 NEA_TAP_URL = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 EXOFOP_CTOI_URL = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv"
+EXOFOP_OBSNOTES_URL = "https://exofop.ipac.caltech.edu/tess/download_obsnotes.php?output=csv"
 MAST_CURL_URL_TMPL = "https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_{sector}_lc.sh"
 
 _TIC_FITS_RE = re.compile(r"tess\d+-s(\d{4})-(\d{16})-\d+-[a-z]_lc\.fits")
@@ -47,6 +48,7 @@ class KnownCatalogs:
         self.confirmed: dict[int, list[str]] = {}
         self.tois: dict[int, list[str]] = {}
         self.ctois: dict[int, list[str]] = {}
+        self.obsnotes: set[int] = set()
         self.ebs: set[int] = set()
         self._tic_cache_path = self.cat_dir / "tic_params_cache.json"
         self._tic_cache: dict[str, dict[str, Any]] = {}
@@ -60,6 +62,7 @@ class KnownCatalogs:
         self._load_confirmed(force_refresh=force_refresh)
         self._load_tois(force_refresh=force_refresh)
         self._load_ctois(force_refresh=force_refresh)
+        self._load_obsnotes(force_refresh=force_refresh)
         self._load_tess_ebs(force_refresh=force_refresh)
 
     def _load_confirmed(self, force_refresh: bool = False) -> None:
@@ -111,6 +114,28 @@ class KnownCatalogs:
                 cid = row.get("CTOI", "")
                 self.ctois.setdefault(tid, []).append(f"CTOI-{cid}")
 
+    def _load_obsnotes(self, force_refresh: bool = False) -> None:
+        """Fetch ExoFOP-TESS bulk observing notes CSV to exclude already-reported stars upfront."""
+        path = self.cat_dir / "exofop_obsnotes.csv"
+        if force_refresh or not _is_fresh(path):
+            try:
+                r = requests.get(EXOFOP_OBSNOTES_URL, timeout=90)
+                r.raise_for_status()
+                path.write_bytes(r.content)
+            except Exception as e:
+                print(f"[warn] Could not refresh ExoFOP observing notes table: {e}")
+                if not path.exists():
+                    return
+        if path.exists():
+            import csv
+
+            self.obsnotes.clear()
+            with path.open("r", encoding="utf-8", errors="ignore") as fh:
+                for row in csv.DictReader(fh):
+                    tid = _parse_tic_int(row.get("TIC ID") or row.get("tic_id"))
+                    if tid is not None:
+                        self.obsnotes.add(tid)
+
     def _load_tess_ebs(self, force_refresh: bool = False) -> None:
         path = self.cat_dir / "tess_eb_prsa2022.csv"
         if force_refresh or not _is_fresh(path, max_age_days=30.0):
@@ -152,16 +177,18 @@ class KnownCatalogs:
                 tic_id in self.confirmed
                 or tic_id in self.tois
                 or tic_id in self.ctois
+                or tic_id in self.obsnotes
                 or tic_id in self.ebs
             ),
             "confirmed": self.confirmed.get(tic_id, []),
             "tois": self.tois.get(tic_id, []),
             "ctois": self.ctois.get(tic_id, []),
+            "has_obsnote": tic_id in self.obsnotes,
             "is_eb": tic_id in self.ebs,
         }
 
     def known_tic_set(self) -> set[int]:
-        return set(self.confirmed) | set(self.tois) | set(self.ctois) | self.ebs
+        return set(self.confirmed) | set(self.tois) | set(self.ctois) | self.obsnotes | self.ebs
 
     def get_tic_params(self, tic_ids: list[int], chunk_size: int = 200) -> dict[int, dict[str, Any]]:
         """Query MAST TIC v8 stellar parameters for a batch of TIC IDs with disk caching."""
