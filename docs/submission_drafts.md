@@ -225,3 +225,37 @@ Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/doc
 - **Coordinates (ICRS / J2000)**: `02 59 36.98 -09 24 57.3` (`RA = 44.904072°`, `Dec = -9.415923°`)
 - **Variability Type**: `EA` | **Primary Epoch**: `2461324.07735 BJD_TDB` | **Secondary Epoch**: `2458416.77968 BJD_TDB`
 - **Intrinsic Depth on `HD 18646 B`**: Primary `~0.049 mag` (`~4.44%`), Secondary `~0.026 mag` (`~2.39%`); 13 circular period aliases in `[71.79, 141.82] d` (RV follow-up recommended to pin down exact `P`).
+
+---
+
+## 7. `TIC 299098988` (`Gaia DR3 2458393654794277504`) — Unreported Flat-Bottomed Temperate Sub-Saturn Candidate
+
+### Planet Hunters TESS `Planets!` (`/talk/2110`) Draft *(Pending User Approval)*
+**Title** (`118` chars, `≤ 135`):
+`Unreported Single-Transit Temperate Sub-Saturn Candidate on Isolated Solar Twin TIC 299098988 (S97, 8.65 h, ~7.0 R_e)`
+
+```markdown
+Hello everyone! I am a student researching publicly available NASA TESS data with the help of AI, and I would really appreciate any checks or feedback from the community and experts!
+
+While searching TESS Sector 97 MIT QLP FFI light curves (FFI-only targets without 2-min SPOC or TESS-SPOC coverage), I found a clean, isolated, flat-bottomed **~8.65-hour, ~0.48%-deep (`20.7σ`) single transit** on **`TIC 299098988`** (`Gaia DR3 2458393654794277504`, `2MASS J01242168-1105595`, `UCAC4 395-001606`).
+
+### Key Summary
+- **Catalog / Prior-Report Check (2026-12-30)**: `0` hits across NASA Exoplanet Archive (Confirmed/TOIs), ExoFOP-TESS (0 TOI / 0 CTOI / 0 Observing Notes / 0 Follow-up), Planet Hunters TESS Talk (all aliases), ExoMAST (0 TCEs), VSX, Gaia DR3 EBs, ASAS-SN, ZTF, arXiv, Zenodo, and GitHub.
+- **Host Star (Isolated Solar Twin)**: `T = 12.17`, `G = 12.64`, `d = 342.0 ± 2.1 pc` (`ϖ = 2.924 mas`), `Teff = 5,683 K` (TIC) / `5,428 K` (Gaia), `R* = 0.977 ± 0.049 R_sun`, `M* = 1.01 M_sun`, `[Fe/H] = -0.058`, `contratio = 0.0061`. Photometrically quiet (`S97 DET` Lomb-Scargle peak power `0.0023`).
+- **Transit Event (Sector 97, Cam 1 / CCD 1)**:
+  - Mid-transit: **`t0 = 3957.4318 ± 0.0013 BTJD`** (`JD 2460957.4318`, **`2025-10-08 22:20 UTC`**)
+  - Depth across independent extractions: `QLP SAP = 4,276 ± 208 ppm` (`20.5σ`), `QLP DET = 4,339 ± 214 ppm` (`20.3σ`), `TESScut` 2D-plane `2×2 = 4,397 ppm`, `3×3 = 4,781 ± 231 ppm` (`20.7σ`), `4×4 = 4,812 ± 234 ppm` (`20.6σ`).
+  - Quadratic limb-darkened fit (`u1 = 0.36, u2 = 0.28`, `χ²_red = 0.904`): **`R_p = 7.0 ± 0.4 R_earth` (`~0.63 R_J`)**, **`T14 = 8.61–8.65 hr`**, **`flat = T23/T14 = 0.87–0.88`**, flat non-grazing plateau (`b = 0.00–0.78`) disfavoring grazing V-shaped models (`b = 0.90–1.02`) by `Δχ² = +5.4 to +8.3`.
+- **False-Positive Vetting**:
+  - **Zero sky/background artifact**: Unsubtracted raw `3×3` flux drops by `-9.10 e-/s` while the outer sky annulus is flat (`-0.04 e-/s/px`), and QLP `SAP_BKG` changes by `-0.8` out of `21,512` (`0.004%`).
+  - **On-target pixel localization & isolation**: Drift-free (quadratic-detrended) `9×9` difference-image centroid locks to **`0.091 px (1.92″)`** (`18.3σ` peak pixel; zero QLP centroid shift `0.3σ / -1.4σ`). DESI Legacy Survey DR10 (`40″×40″`) and Gaia DR3 show **zero Gaia neighbors within `40.6″`** (nearest is `G = 21.35`).
+  - **Same-CCD Control (`N = 20`, S97 Cam 1 / CCD 1)**: Median **`+18 ppm` (`MAD = 279 ppm`)** vs `+4,781 ppm` on target.
+  - **Gaia DR3 Astrometry & 15-Epoch RVS**: `RUWE = 0.990`, `NSS = 0`, `IPD = 0`, `RV = +19.31 ± 1.07 km/s` (`n = 15`, `rv_chisq_pvalue = 0.8219`, quieter than 84% of matched single-star twins → `K < 3.8 km/s` at 95%).
+- **Period & Temperature**: Zero additional transits across all 4 archival TESS sectors (`S3`, `S30`, 54.6-day `S97`, and `S108` `TESScut` = `128.6 d` total) → strictly **`P > 30.85 d`** (`90.5%` of `31–60 d` ruled out). Circular-orbit duration yields **`P_circ ≈ 97–247 d`** (`a ≈ 0.41–0.77 AU`, **`T_eq ≈ 282–385 K`** for `A_B = 0.3`).
+- **Caveats / Follow-Up**: Reconnaissance spectroscopy and speckle/AO imaging are still needed to conclusively rule out a faint `< 1″` bound blend or grazing low-mass companion.
+
+Here is the link to the full vetting report on GitHub:
+https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TIC299098988_Temperate_SubSaturn.md
+
+I would greatly appreciate your thoughts on whether this candidate merits CTOI listing or spectroscopic follow-up!
+```
