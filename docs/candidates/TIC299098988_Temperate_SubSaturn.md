@@ -1,7 +1,7 @@
 # Discovery & Forensic Vetting Dossier: TIC 299098988 (`Gaia DR3 2458393654794277504`)
 
-**Status**: **Unreported Single-Transit Temperate Sub-Saturn Candidate (`0` Prior Reports Across 8 Independent Sources; Published on [Planet Hunters TESS `Planets!`](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4215372))**
-**Discovery Date**: 2026-12-30 (Detected in TESS Sector 97 54-Day Double-Sector MIT QLP 200-s FFI Campaign; Posted to PHT `2026-12-30 01:20 UTC`)
+**Status**: **Unreported Two-Sector (`S30 + S97`) Repeat Temperate Sub-Saturn Candidate (`0` Prior Reports Across 8 Independent Sources; Published on [Planet Hunters TESS `Planets!`](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4215372))**
+**Discovery & Follow-Up Dates**: S97 Discovery `2026-12-30` (Posted `01:20 UTC`); S30 Repeat Transit Verified `2026-12-30` (flagged in SAP by `@gulpfumetti` on PHT Talk)
 **8-Source Zero-Miss Novelty Verification (Verified 2026-12-30)**:
 - **NASA Exoplanet Archive**: `0` Confirmed Planets, `0` TOIs
 - **ExoFOP-TESS (JSON + Live HTML `edit_obsnotes.php`)**: `0` TOIs, `0` CTOIs, `0` Observing Notes, `0` Time Series, `0` Spectroscopy, `0` Imaging, `0` Files, `0` Tags
@@ -91,14 +91,47 @@ Key forensic results:
 | `0.98` (grazing) | `588.13` | **`+7.93`** (`+7.6` grid) | `0.1154` | `12.3 R_⊕` (`1.10 R_J`) | `10.90` | `0.00` | — | — |
 | `1.02` (grazing) | `588.49` | **`+8.28`** (`+7.9` grid) | `0.1441` | `15.4 R_⊕` (`1.37 R_J`) | `10.89` | `0.00` | — | — |
 
-### 3.3 All 4 Archival TESS Sectors (`128.6 Days` Clean Baseline)
+### 3.3 All 4 Archival TESS Sectors (`128.6 Days` Clean Baseline) & Sector 30 Repeat Transit Verification
 
-| Sector | Observation Window (BTJD) | Span | Pipeline Used | OOT MAD | Result |
-|---|---|---:|---|---:|---|
-| **Sector 3** | `1383.83 – 1405.83` | `22.0 d` | QLP `KSPSAP` (30-min) | `950 ppm` | Clean; max 8-hr dip `868 ppm` (`0` transits) |
-| **Sector 30** | `2116.00 – 2140.64` | `24.6 d` | QLP `KSPSAP` (10-min) | `2,656 ppm` | Clean; max 8-hr dip `1,710 ppm` (`0` transits) |
-| **Sector 97** | `3933.71 – 3988.28` | **`54.6 d`** | QLP + `TESScut` 2D-plane (200-s) | `2,506 ppm` | **Single `20.7σ` transit at `3957.4318 BTJD`** (`P > 30.85 d`) |
-| **Sector 108** | `4291.00 – 4318.35` | `27.4 d` | `TESScut` 2D-plane (200-s) | `~3,100 ppm` | Clean; no `~4,800 ppm` transit (`4311.6` verified as momentum-dump step) |
+Following a sharp community review on Planet Hunters TESS by **`@gulpfumetti`**, who examined unmasked `SAP` photometry across all four sectors and noted a matching planetary transit in Sector 30 (`2126.155 BTJD`) alongside five other candidate dips (`S3: 1402.579, 1404.558`; `S30: 2127.162`; `S108: 4303.749, 4309.912`), we re-extracted all four sectors with `TESScut` 2D-plane sky-subtracted photometry including calm `QUALITY = 2048` (`StrayLight`) cadences (`sky < 250 e⁻/s/px`):
+
+| Sector | Observation Window (BTJD) | Span | Pipeline / Notes | Forensic Verdict |
+|---|---|---:|---|---|
+| **Sector 3** | `1382.06 – 1408.66` | `26.6 d` | QLP + `TESScut` 2D-plane (30-min) | Clean (`0` transits); `1402.58` & `1404.56` verified as pre-momentum-dump pointing ramps ending in S3's 2.0-day thruster dumps (`1402.70`/`1404.68`, `Q=164`), replicated on nearby S3 control stars `TIC 299098978` (`+963 / +1,203 ppm`) & `TIC 10837715` (`+661 / +1,178 ppm`). |
+| **Sector 30** | `2115.90 – 2141.79` | `25.9 d` | QLP + `TESScut` 2D-plane (10-min, incl. calm `Q=2048`) | **CONFIRMED IDENTICAL REPEAT TRANSIT at `t0 = 2126.162 ± 0.002 BTJD` (`2020-10-03`, `Cam 1 / CCD 2`)!** Missed by strict `Q=0` filtering due to an early mild `Q=2048` flag (`sky = 140–153 e⁻/s/px`, 15–20 hr before the actual Earth-shine spike). The later dip at `2127.162` is a severe Earth-shine spike (`sky = 1,400–3,120 e⁻/s/px`) that vanishes completely in 2D-plane (`+940 ppm`, `-2.9σ`). |
+| **Sector 97** | `3936.37 – 3988.29` | **`54.6 d`** | QLP + `TESScut` 2D-plane (200-s) | **Discovery Transit at `t0 = 3957.432 ± 0.002 BTJD` (`2025-10-08`, `Cam 1 / CCD 1`, `20.7σ`, `Q=0`).** |
+| **Sector 108** | `4291.00 – 4318.35` | `27.4 d` | `TESScut` 2D-plane (200-s) | Clean (`0` transits); `4303.75` is a smooth baseline ramp (`0.7σ`, target pixel `-1.8σ`), `4309.91` is a minor sky-drop residual (`2.54 px` off-target, target pixel `+1.5σ`), and `4311.60` is a momentum-dump step. |
+
+#### Sector 30 Repeat Transit Forensic Proof (`Cam 1 / CCD 2`, 2020-10-03)
+- **Aperture-Invariant Depth Matching S97 to `< 0.7σ`**: `1-px peak = 4,932 ± 596 ppm` (`8.3σ`), **`2×2 core = 5,240 ± 242 ppm` (`21.7σ`)**, **`3×3 standard = 4,895 ± 310 ppm` (`15.8σ`)**, `5×5 wide = 4,818 ± 484 ppm` (`10.0σ`) — matching S97 (`4,781 ± 231 ppm`).
+- **Individual LD Fit Agreement**: S30 (`t0 = 2126.16228 ± 0.00221`, `Rp/R* = 0.0683 ± 0.0027`, `T14 = 8.59 ± 0.19 hr`, `b = 0.24`, `χ² = 172.4 / 167 dof`) vs S97 (`t0 = 3957.43160 ± 0.00216`, `Rp/R* = 0.0660 ± 0.0017`, `T14 = 8.66 ± 0.09 hr`, `b = 0.20`, `χ² = 584.7 / 642 dof`).
+- **Sub-Tenth-Pixel On-Target Localization**: Drift-free `9×9` difference-image centroid aligns to **`0.066 px = 1.4″`** (`0.053 px = 1.1″` centered on `2126.155`) of the OOT PSF, with all 9 pixels of the `3×3` PSF dropping uniformly (`3,584–7,654 ppm`).
+- **S30 Same-CCD 2D-Plane Controls (`N = 10` nearby bright stars during `Q=2048`)**: Median **`+213 ppm` (`MAD = 388 ppm`, all 10 stars within `-665` to `+674 ppm`)** vs `+4,895 ppm` on `TIC 299098988`.
+- **Joint Two-Sector (`S30 + S97`) LD Fit (`N = 821`, `dof = 813`, `χ²_red = 0.928`)**: Tightly favors non-grazing U-shaped geometry (`b ≈ 0.60–0.78`, `flat ≈ 0.68–0.80`, `R_p ≈ 7.4–7.9 R_⊕ ≈ 0.66–0.71 R_J`) and **rules out grazing V-shaped models (`b = 0.94–1.02`) by `Δχ² = +12.3 to +14.8` (`3.5–3.8σ`)**!
+
+![TIC 299098988 Joint S30+S97 Verification](../images/tic299098988_joint_s30_s97.png)
+
+### 3.4 Surviving Discrete Orbital Period Aliases (`Δt = 1831.269 ± 0.003 d` low-`b` / `1831.255 ± 0.007 d` joint)
+
+Testing all integer orbit counts `N = 1..60` (`P = Δt / N ≥ 30.5 d`) against clean 4-sector coverage (`S3, S30, S97, S108` including calm `Q=2048`) eliminates 34 aliases and leaves **26 surviving discrete orbital periods**, with the circular-orbit duration sweet spot (`N = 7–19`) falling squarely in the **temperate / habitable-zone regime (`96–262 d`, `T_eq = 277–386 K`)**:
+
+| Alias `N` | Period `P` (days) | Semi-Major Axis `a` (AU) | `T_eq` (`A_B = 0.3`) | Next 2027 Transit Window (UTC) | Notes |
+|---:|---:|---:|---:|---|---|
+| `4` | `457.814` | `1.166` | `230 K` | **`2027-01-09 ~17:50`** (`86.5°` Sun elong) | Cold outer HZ (`4 | N` convergence!) |
+| `6` | `305.209` | `0.890` | `263 K` | `2027-06-11 08:16` (`66.1°`) | Habitable zone |
+| **`7`** | **`261.608`** | `0.803` | **`277 K`** | `2027-03-16 03:24` (`27.1°`) | Circular sweet spot (`b ≈ 0.70`) |
+| **`8`** | **`228.907`** | `0.735` | **`289 K`** | **`2027-01-09 ~17:50`** (`86.5°` Sun elong) | **Prime HZ + `2027-01-09` window!** |
+| **`9`** | **`203.473`** | `0.679` | **`301 K`** | `2027-06-11 08:16` (`66.1°`) | Circular sweet spot (`b ≈ 0.62`) |
+| **`11`** | **`166.478`** | `0.594` | **`322 K`** | `2027-02-20 08:37` (`47.0°`) | Circular sweet spot (`b ≈ 0.55`) |
+| **`12`** | **`152.605`** | `0.561` | **`331 K`** | **`2027-01-09 ~17:50`** (`86.5°` Sun elong) | **Prime circular `b ≈ 0.50` + `2027-01-09` window!** |
+| **`13`** | **`140.866`** | `0.532` | `340 K` | `2027-04-25 09:20` | Circular sweet spot (`b ≈ 0.45`) |
+| **`14`** | **`130.804`** | `0.506` | `349 K` | `2027-03-16 03:24` | Circular sweet spot (`b ≈ 0.40`) |
+| **`17`** | **`107.721`** | `0.445` | `372 K` | `2027-03-31 12:44` | Circular sweet spot (`b ≈ 0.20`) |
+| **`18`** | **`101.736`** | `0.428` | `379 K` | `2027-03-01 14:35` | Circular sweet spot (`b ≈ 0.10`) |
+| **`19`** | **`96.382`** | `0.413` | `386 K` | `2027-02-02 20:03` (`63.3°`) | Circular `b = 0.00` |
+| *Others* | *`N = 1, 2, 3, 21, 22, 23, 24, 28, 29, 31, 34, 39, 44, 49`* | — | `145–529 K` | **`N = 24, 28, 44` also hit `2027-01-09 ~17:50`** | Complete 26-alias set (`P = 37.37–1831.26 d`) |
+
+*High-Priority Follow-Up Alert*: Six surviving aliases (`N = 4, 8, 12, 24, 28, 44` — including the two prime temperate/HZ circular-orbit solutions `P = 228.91 d` and `P = 152.60 d`) converge on a **single common ground-based transit window on `2027-01-09 ~17:50 UTC` (`BTJD 4415.249 ± 0.004`, `86.5°` solar elongation)**!
 
 ---
 
