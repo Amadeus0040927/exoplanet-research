@@ -230,7 +230,8 @@ Full dossier: https://github.com/Amadeus0040927/exoplanet-research/blob/main/doc
 
 ## 7. `TIC 299098988` (`Gaia DR3 2458393654794277504`) — Unreported Flat-Bottomed Temperate Sub-Saturn Candidate
 
-### Planet Hunters TESS `Planets!` (`/talk/2110`) Draft *(Pending User Approval)*
+### Planet Hunters TESS `Planets!` (`/talk/2110`) — Published `2026-12-30 01:20 UTC`
+- **Live Thread**: https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4215372
 **Title** (`118` chars, `≤ 135`):
 `Unreported Single-Transit Temperate Sub-Saturn Candidate on Isolated Solar Twin TIC 299098988 (S97, 8.65 h, ~7.0 R_e)`
 

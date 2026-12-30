@@ -1,7 +1,7 @@
 # Discovery & Forensic Vetting Dossier: TIC 299098988 (`Gaia DR3 2458393654794277504`)
 
-**Status**: **Unreported Single-Transit Temperate Sub-Saturn Candidate (`0` Prior Reports Across 8 Independent Sources)**
-**Discovery Date**: 2026-12-30 (Detected in TESS Sector 97 54-Day Double-Sector MIT QLP 200-s FFI Campaign)
+**Status**: **Unreported Single-Transit Temperate Sub-Saturn Candidate (`0` Prior Reports Across 8 Independent Sources; Published on [Planet Hunters TESS `Planets!`](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4215372))**
+**Discovery Date**: 2026-12-30 (Detected in TESS Sector 97 54-Day Double-Sector MIT QLP 200-s FFI Campaign; Posted to PHT `2026-12-30 01:20 UTC`)
 **8-Source Zero-Miss Novelty Verification (Verified 2026-12-30)**:
 - **NASA Exoplanet Archive**: `0` Confirmed Planets, `0` TOIs
 - **ExoFOP-TESS (JSON + Live HTML `edit_obsnotes.php`)**: `0` TOIs, `0` CTOIs, `0` Observing Notes, `0` Time Series, `0` Spectroscopy, `0` Imaging, `0` Files, `0` Tags
