@@ -1,7 +1,7 @@
 # Discovery & Forensic Vetting Dossier: TIC 146517598 (`Gaia DR3 2960718426847891200`)
 
-**Status**: **World-First Unreported Five-Sector Clockwork Warm Mini-Saturn Candidate (`P = 37.92213 ± 0.00012 d`, `5/5` Transits Across `S32, S98, S106, S107, S108`; `0` Prior Reports Across Independent Catalogs & Literature)**
-**Discovery & Verification Date**: `2026-12-31` (First discovered in `S98 Cam 2 --mid-fgk` MIT QLP `SAP_FLUX`, then recovered across all 5 predicted epochs in 7 archival TESS sectors `2018–2026`)
+**Status**: **World-First Unreported Five-Sector Clockwork Warm Mini-Saturn Candidate (`P = 37.92213 ± 0.00012 d`, `5/5` Transits Across `S32, S98, S106, S107, S108`; `0` Prior Reports Across Independent Catalogs & Literature; Published on [Planet Hunters TESS `Planets!`](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4215962))**
+**Discovery & Verification Date**: `2026-12-30` (Posted `17:06 UTC`; first discovered in `S98 Cam 2 --mid-fgk` MIT QLP `SAP_FLUX`, then recovered across all 5 predicted epochs in 7 archival TESS sectors `2018–2026`)
 **Zero-Miss Novelty Verification (Verified 2026-12-31)**:
 - **NASA Exoplanet Archive (`pscomppars` + `toi`)**: `0` Confirmed Planets, `0` TOIs
 - **ExoFOP-TESS (Live JSON + HTML `edit_obsnotes.php`)**: `0` TOIs, `0` CTOIs, `0` Observing Notes, `0` Time Series, `0` Spectroscopy, `0` Imaging, `0` Files, `0` Tags

@@ -265,7 +265,8 @@ I would greatly appreciate your thoughts on whether this candidate merits CTOI l
 
 ## 8. `TIC 146517598` (`Gaia DR3 2960718426847891200`) — World-First Five-Sector Clockwork Warm Mini-Saturn (`P = 37.9221 d`)
 
-### Planet Hunters TESS `Planets!` (`/talk/2110`) Draft — Ready for User Approval
+### Planet Hunters TESS `Planets!` (`/talk/2110`) — Published `2026-12-30 17:06 UTC`
+- **Live Thread**: https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4215962
 **Title** (`120` chars, `≤ 135`):
 `Unreported 5-Sector Warm Mini-Saturn Candidate on Isolated Solar Twin TIC 146517598 (P = 37.922 d, ~5.9 R_e, 2020-2026)`
 
