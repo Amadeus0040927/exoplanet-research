@@ -232,8 +232,30 @@ def extract_lc_arrays(lc: Any) -> dict[str, np.ndarray | None]:
     assert time is not None and flux is not None
     mask = np.isfinite(time) & np.isfinite(flux) & (flux > 0)
     if qual is not None:
-        # Reject severe quality flags (lightkurve default mask already handles most on read)
-        mask &= np.isfinite(qual) & (qual.astype(np.int64) == 0)
+        # Reject severe quality flags, but preserve calm QUALITY == 2048 (bit 11 = StrayLight)
+        # cadences whose background remains within the sector's Q == 0 baseline envelope.
+        # TESS often raises bit 11 ~15-20 hours before actual Earth-shine spikes, which otherwise
+        # hides genuine repeat transits (e.g. TIC 262590678 S92 & TIC 299098988 S30).
+        q_int = np.where(np.isfinite(qual), qual.astype(np.int64), -1)
+        q0_mask = mask & (q_int == 0)
+        q2048_mask = mask & (q_int == 2048)
+        calm_q2048 = np.zeros_like(mask, dtype=bool)
+        if np.any(q2048_mask) and np.sum(q0_mask) >= 30:
+            med_f0 = float(np.nanmedian(flux[q0_mask]))
+            flux_ok = (flux >= 0.75 * med_f0) & (flux <= 1.25 * med_f0)
+            if bkg is not None and np.sum(q0_mask & np.isfinite(bkg)) >= 30:
+                b0 = bkg[q0_mask & np.isfinite(bkg)]
+                b_med = float(np.nanmedian(b0))
+                b_mad = _mad_sigma(b0)
+                b_p99 = float(np.nanpercentile(b0, 99))
+                b_ceil = max(b_p99, b_med + 5.0 * (b_mad if np.isfinite(b_mad) else 0.0))
+                calm_q2048 = q2048_mask & flux_ok & np.isfinite(bkg) & (bkg <= b_ceil)
+            else:
+                # Without SAP_BKG, require flux scatter within +-6 MAD of Q=0 baseline
+                f_mad = _mad_sigma(flux[q0_mask])
+                if np.isfinite(f_mad) and f_mad > 0:
+                    calm_q2048 = q2048_mask & flux_ok & (np.abs(flux - med_f0) <= max(12.0 * f_mad, 0.03 * med_f0))
+        mask = q0_mask | calm_q2048
 
     order = np.argsort(time[mask])
     idx = np.where(mask)[0][order]

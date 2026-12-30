@@ -653,3 +653,107 @@ def scan_all_sectors_for_repeats(
             except Exception as e:
                 findings.append({"sector": sec, "status": f"ERR: {e}", "n_candidates": 0, "candidates": []})
     return findings
+
+
+def scan_tesscut_archival_sectors(
+    ra: float,
+    dec: float,
+    exclude_sectors: set[int] | None = None,
+    max_sky_e_per_px: float = 280.0,
+    min_depth_ppm: float = 2500.0,
+    min_snr: float = 6.5,
+) -> list[dict[str, Any]]:
+    """Scan FFI-only archival TESS sectors via TESScut 2D-plane photometry including calm Q=2048 cadences.
+
+    Preserves mild QUALITY==2048 (StrayLight) cadences whenever outer-ring sky < max_sky_e_per_px,
+    recovering repeat transits missed by strict Q==0 filtering (e.g. TIC 299098988 S30, TIC 262590678 S92).
+    """
+    from astropy.coordinates import SkyCoord
+    from astropy.wcs import WCS
+    import astropy.units as u
+    from astroquery.mast import Tesscut
+
+    coord = SkyCoord(ra=ra * u.deg, dec=dec * u.deg)
+    results: list[dict[str, Any]] = []
+    try:
+        sec_tbl = Tesscut.get_sectors(coordinates=coord)
+    except Exception as e:
+        return [{"status": f"ERR: {e}"}]
+
+    for row in sec_tbl:
+        sec = int(row["sector"])
+        if exclude_sectors and sec in exclude_sectors:
+            continue
+        try:
+            hl = Tesscut.get_cutouts(coordinates=coord, size=7, sector=sec)
+            if not hl:
+                continue
+            d = hl[0][1].data
+            t = np.asarray(d["TIME"], dtype=np.float64)
+            q = np.asarray(d["QUALITY"], dtype=np.int64)
+            f = np.asarray(d["FLUX"], dtype=np.float64)
+            w = WCS(hl[0][2].header)
+            tx, ty = [float(v) for v in w.world_to_pixel(coord)]
+            yy, xx = np.mgrid[0:7, 0:7]
+            sk = np.hypot(xx - tx, yy - ty) >= 2.5
+            c3 = (np.abs(xx - round(tx)) <= 1) & (np.abs(yy - round(ty)) <= 1)
+            sky = np.nanmedian(f[:, sk], axis=1)
+            g = np.isfinite(t) & np.all(np.isfinite(f), axis=(1, 2)) & ((q == 0) | (q == 2048)) & (sky < max_sky_e_per_px)
+            tg, fg, qg, sg = t[g], f[g], q[g], sky[g]
+            if len(tg) < 40:
+                results.append({"sector": sec, "status": "TOO_SHORT", "n_clean": int(len(tg)), "hits": []})
+                continue
+
+            # 2D linear sky plane subtraction per cadence
+            A = np.column_stack([np.ones(int(np.sum(sk))), xx[sk], yy[sk]])
+            ap3 = np.empty(len(tg), dtype=np.float64)
+            for i in range(len(tg)):
+                coef, *_ = np.linalg.lstsq(A, fg[i][sk], rcond=None)
+                plane = coef[0] + coef[1] * xx + coef[2] * yy
+                ap3[i] = float(np.sum((fg[i] - plane)[c3]))
+
+            dt_med = float(np.median(np.diff(tg)))
+            min_in = max(4, int(round(0.18 / max(dt_med, 1e-4))))
+            hits = []
+            for tc in np.arange(tg.min() + 0.2, tg.max() - 0.2, 0.12):
+                mi = np.abs(tg - tc) <= 0.16
+                mo = (np.abs(tg - tc) > 0.35) & (np.abs(tg - tc) < 1.3)
+                if np.sum(mi) >= min_in and np.sum(mo) >= min_in * 2:
+                    has_l = np.sum((tg - tc < -0.35) & mo) >= min_in
+                    has_r = np.sum((tg - tc > 0.35) & mo) >= min_in
+                    if has_l and has_r:
+                        c1, c0 = np.polyfit(tg[mo] - tc, ap3[mo], 1)
+                        lc = ap3 / (c0 + c1 * (tg - tc))
+                    else:
+                        lc = ap3 / np.median(ap3[mo])
+                    dp = float((1.0 - np.median(lc[mi])) * 1e6)
+                    mad = float(1.4826 * np.median(np.abs(lc[mo] - 1.0)) * 1e6)
+                    snr = dp / (mad / np.sqrt(np.sum(mi)) + 1e-9)
+                    if dp >= min_depth_ppm and snr >= min_snr:
+                        hits.append(
+                            {
+                                "t0_btjd": round(float(tc), 4),
+                                "depth_ppm": round(dp, 0),
+                                "snr": round(float(snr), 1),
+                                "n_in": int(np.sum(mi)),
+                                "n_q2048_in": int(np.sum(qg[mi] == 2048)),
+                                "sky_med": round(float(np.median(sg[mi])), 1),
+                            }
+                        )
+            clustered = []
+            for h in sorted(hits, key=lambda z: -z["snr"]):
+                if all(abs(h["t0_btjd"] - c["t0_btjd"]) > 0.6 for c in clustered):
+                    clustered.append(h)
+            results.append(
+                {
+                    "sector": sec,
+                    "status": "OK",
+                    "n_clean": int(len(tg)),
+                    "n_q2048_kept": int(np.sum(qg == 2048)),
+                    "span": [round(float(tg.min()), 2), round(float(tg.max()), 2)],
+                    "hits": sorted(clustered, key=lambda z: z["t0_btjd"]),
+                }
+            )
+        except Exception as e:
+            results.append({"sector": sec, "status": f"ERR: {e}", "hits": []})
+    return results
