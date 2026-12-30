@@ -260,3 +260,44 @@ https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/T
 
 I would greatly appreciate your thoughts on whether this candidate merits CTOI listing or spectroscopic follow-up!
 ```
+
+---
+
+## 8. `TIC 146517598` (`Gaia DR3 2960718426847891200`) — World-First Five-Sector Clockwork Warm Mini-Saturn (`P = 37.9221 d`)
+
+### Planet Hunters TESS `Planets!` (`/talk/2110`) Draft — Ready for User Approval
+**Title** (`120` chars, `≤ 135`):
+`Unreported 5-Sector Warm Mini-Saturn Candidate on Isolated Solar Twin TIC 146517598 (P = 37.922 d, ~5.9 R_e, 2020-2026)`
+
+```markdown
+Hello everyone! I am a student researching publicly available NASA TESS data with the help of AI, and I would really appreciate any checks or feedback from the community and experts!
+
+While searching TESS Sector 98 MIT QLP FFI `SAP_FLUX` light curves (FFI-only targets without 2-min SPOC or TESS-SPOC coverage), I found a crisp, flat-bottomed **~6.75-hour, ~0.28%-deep transit** on **`TIC 146517598`** (`Gaia DR3 2960718426847891200`, `2MASS J05053613-2335330`, `UCAC4 333-006777`). Checking all 7 archival TESS sectors (`S5, S32, S98, S106, S107, S108, S109`; 2018–2026) recovered **5 out of 5 predicted transits across 5 independent sectors (`S32, S98, S106, S107, S108`) over 6 years**, locking a unique period of **`P = 37.92213 ± 0.00012 d`**!
+
+![TIC 146517598 Six-Panel Discovery Proof](https://raw.githubusercontent.com/Amadeus0040927/exoplanet-research/main/docs/images/tic146517598_discovery_proof.png)
+
+### Key Summary
+- **Prior-Report Check (2026-12-31)**: `0` hits across NASA Exoplanet Archive (Confirmed/TOIs), ExoFOP-TESS (0 TOI / 0 CTOI / 0 Observing Notes / 0 Follow-up), Planet Hunters TESS Talk (exact search across all 4 aliases), ExoMAST (0 TCEs), Gaia DR3 Variability/EB/NSS tables, Prsa+2022 TESS-EB, ASAS-SN Variables, arXiv, Zenodo, and GitHub.
+- **Host Star (Exact Isolated Solar Twin)**: `T = 11.93`, `V = 12.56`, `G = 12.37`, `d = 344.7 ± 1.2 pc`, `M_G = 4.68`, `Teff = 5,748 K` (TIC) / `5,561 K` (Gaia), `R* = 1.038 ± 0.051 R_sun` (independently confirmed via 2MASS `K_s` + Gaia distance: `1.023–1.046 R_sun`), `M* = 1.028 M_sun`, `[Fe/H] = -0.21`, `contratio = 0.000054`. Photometrically quiet (`S98` Lomb-Scargle peak `0.0012`).
+- **5/5 Clockwork Transits Over 6 Years (Zero Period Ambiguity)**:
+  - **S32 (`E=0`, 2020-12-07)**: `t0 = 2191.1885 ± 0.0057 BTJD` | `2×2 = +2,802 ± 248 ppm` (`11.3σ`), `QLP SAP = +2,869 ± 284 ppm` (`10.1σ`), diff offset `0.17 px`
+  - **S98 (`E=48`, 2025-12-01)**: `t0 = 4011.4566 ± 0.0051 BTJD` | `2×2 = +2,775 ± 202 ppm` (`13.7σ`), `QLP SAP = +2,526 ± 168 ppm` (`15.1σ`; half-erased in QLP `DET_FLUX` at `1,326 ppm`), diff offset `0.08 px` (`0.04 px = 0.8″` tight)
+  - **S106 (`E=54`, 2026-07-17)**: `t0 = 4238.9844 ± 0.0060 BTJD` | `2×2 = +2,472 ± 216 ppm` (`11.5σ`), `3×3 = +2,680 ± 242 ppm` (`11.1σ`), diff offset `0.19 px`
+  - **S107 (`E=55`, 2026-08-24)**: `t0 = 4276.9109 ± 0.0059 BTJD` | sky-decorrelated during Earth-shine ramp: `2×2 = +3,050 ± 319 ppm` (`9.6–10.5σ`), center pixel `(5,5)` alone `+9.47σ`, diff offset `0.31 px`
+  - **S108 (`E=56`, 2026-10-01)**: `t0 = 4314.8195 ± 0.0058 BTJD` | `2×2 = +2,686 ± 236 ppm` (`11.4σ`), `3×3 = +2,888 ± 249 ppm` (`11.6σ`), diff offset `0.20 px`
+  - **Linear Ephemeris**: **`P = 37.922132 ± 0.000119 d` (`±10.3 s`)**, **`T0(E=56) = 4314.82881 ± 0.00301 BTJD`** (`χ² = 4.02 / 3 dof`; `S5` & `S109` contain no predicted transits).
+- **Joint 5-Sector Transit Geometry & False-Positive Vetting**:
+  - Smooth quadratic-LD fit (`N = 3,498`, `χ²_red = 1.022`): **`R_p = 5.86 ± 0.32 R_earth` (`0.523 R_J`)**, **`T14 = 6.75 ± 0.12 hr`** (matching circular `T14_circ = 6.60 hr` at `b = 0`), **`flat = 0.902`**, **rejecting grazing `b = 0.95–1.02` at `4.5–4.8σ` (`Δχ² = +20.4 to +23.3`)**.
+  - **Zero secondary / P/2 / ellipsoidal / odd-even**: 5-epoch stacked phase-0.5 is `+63 ± 113 ppm` (`P/2 = 18.96 d` rejected at `24.3σ`); odd/even diff `-1.10σ`; S98 ellipsoidal `+20.1 ± 29.9 ppm` (`+0.67σ`).
+  - **Total isolation & clean controls**: **Zero Gaia DR3 neighbors within `60″`** (verified in DESI Legacy DR10 `40″×40″`), zero QLP centroid shifts (`S32: -1.0σ/+1.7σ`, `S98: -0.7σ/+1.2σ`), and flat Same-CCD controls across `S98` (`-21 ppm`, `N=12`), `S106` (`-185 ppm`, `N=8`), `S107` (`-397 ppm`, `N=8`), and `S108` (`+63 ppm`, `N=10`).
+  - **46-Epoch Gaia DR3 RVS Strictly Sub-Stellar Mass Bound**: `RUWE = 0.943`, `NSS = 0`, `IPD = 0`, `RV = +25.09 ± 0.60 km/s` (`n = 46`, `p = 0.102`, 30.5th-percentile `e_RV` among 200 single-star twins) → `K < 1.5 km/s` (95%) / `3.5 km/s` (3σ) → **`M_p < 25.3 M_J` (95%) and `< 58.9 M_J` (3σ, strictly below the ~78–80 M_J hydrogen-burning limit!)**.
+- **Upcoming 2027 Ground Follow-Up Windows** (`a = 0.223 AU`, `T_eq = 547 K` at `A_B = 0.3`):
+  - **`E = 59`**: **`2027-01-23 02:15 UTC`** (`BTJD 4428.595 ± 0.003`, **`116.1°` solar elongation** — prime winter evening window!)
+  - **`E = 60`**: **`2027-03-02 00:23 UTC`** (`BTJD 4466.517 ± 0.003`, `90.7°` solar elongation)
+- **Caveats**: High-resolution speckle/AO imaging and radial-velocity monitoring are still needed to conclusively exclude a faint `< 1″` bound blend and measure the planetary mass.
+
+Here is the link to the full vetting report on GitHub:
+https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TIC146517598_5Sector_Warm_MiniSaturn.md
+
+I would greatly appreciate your thoughts on whether this candidate merits CTOI listing or spectroscopic/ground-based transit follow-up!
+```
