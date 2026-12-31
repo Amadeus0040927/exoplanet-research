@@ -4,7 +4,7 @@
 **Pipeline Batch:** `hunt_s0103_qlp_s103_cam4_midfgk` (Batch #57, Sector 103 Camera 4, 200-s MIT QLP FFI)  
 **Primary Aliases:** `TIC 234510711` | `Gaia DR3 4902633807503433472` | `2MASS 00523127-6115043` | `ALLWISE J005231.29-611504.3` | `UCAC4 144-000819` | `APASS 29739881`  
 **Coordinates (J2000):** $\alpha = 00^{\text{h}}52^{\text{m}}31.30^{\text{s}}$ ($13.13043^\circ$), $\delta = -61^\circ15'04.2''$ ($-61.25118^\circ$)  
-**Disposition:** **Unreported 5-Sector Flat-Bottomed Warm Jupiter Candidate (`R_p = 0.96–1.00 R_J`, `P ≈ 28.818 d`) with a Massive `−9.14 hr` (`−108.8σ`) Dynamical TTV Signal** — Ready for Planet Hunters TESS / CTOI Review, Ground-Based Photometric TTV Monitoring, and Radial-Velocity Follow-Up
+**Disposition:** **Unreported 5-Sector Flat-Bottomed Warm Jupiter Candidate (`R_p = 0.96–1.00 R_J`, `P ≈ 28.818 d`) with a Massive `−9.14 hr` (`−108.8σ`) Dynamical TTV Signal** — Published on **[Planet Hunters TESS `Planets!`](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4216564)** (`2026-12-31 13:08 UTC`), Ready for CTOI Review, Ground-Based Photometric TTV Monitoring, and Radial-Velocity Follow-Up
 
 ![TIC 234510711 Six-Panel Discovery Proof](../images/tic234510711_discovery_proof.png)
 

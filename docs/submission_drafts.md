@@ -307,7 +307,8 @@ I would greatly appreciate your thoughts on whether this candidate merits CTOI l
 
 ## 9. `TIC 234510711` (`Gaia DR3 4902633807503433472`) — World-First Five-Sector TTV Warm Jupiter Candidate (`P ≈ 28.818 d`, `−9.14 hr` TTV)
 
-### Planet Hunters TESS `Planets!` (`/talk/2110`) — Ready for User Approval
+### Planet Hunters TESS `Planets!` (`/talk/2110`) — Published `2026-12-31 13:08 UTC`
+- **Live Thread**: https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4216564
 **Title** (`127` chars, `≤ 135`):
 `Unreported 5-Sector Warm Jupiter Candidate with -9.1 hr TTV on Isolated F-Star TIC 234510711 (P ~ 28.82 d, ~1.0 R_J, 2020-2026)`
 
