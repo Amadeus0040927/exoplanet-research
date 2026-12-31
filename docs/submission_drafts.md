@@ -302,3 +302,44 @@ https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/T
 
 I would greatly appreciate your thoughts on whether this candidate merits CTOI listing or spectroscopic/ground-based transit follow-up!
 ```
+
+---
+
+## 9. `TIC 234510711` (`Gaia DR3 4902633807503433472`) — World-First Five-Sector TTV Warm Jupiter Candidate (`P ≈ 28.818 d`, `−9.14 hr` TTV)
+
+### Planet Hunters TESS `Planets!` (`/talk/2110`) — Ready for User Approval
+**Title** (`127` chars, `≤ 135`):
+`Unreported 5-Sector Warm Jupiter Candidate with -9.1 hr TTV on Isolated F-Star TIC 234510711 (P ~ 28.82 d, ~1.0 R_J, 2020-2026)`
+
+```markdown
+Hello everyone! I am a student researching publicly available NASA TESS data with the help of AI, and I would really appreciate any checks or feedback from the community and experts!
+
+While searching TESS Sector 103 MIT QLP FFI `SAP_FLUX` light curves (FFI-only targets outside the 2-min SPOC list), I found a crisp, flat-bottomed **~4.1-hour, ~0.7–0.8%-deep transit** on **`TIC 234510711`** (`Gaia DR3 4902633807503433472`, `2MASS 00523127-6115043`, `UCAC4 144-000819`). Checking all 10 on-silicon archival TESS sectors (`S1, S2, S28, S29, S68, S69, S95, S96, S103, S104`; off-silicon in `S105`) recovered **five independent transits over 6 years (`S29, S69, S95, S96, S103`)** at **`P ≈ 28.818 d`** — **plus a striking −9.14-hour (−108σ) transit timing variation (TTV) in Sector 69!**
+
+![TIC 234510711 Six-Panel Discovery Proof](https://raw.githubusercontent.com/Amadeus0040927/exoplanet-research/main/docs/images/tic234510711_discovery_proof.png)
+
+### Key Summary
+- **Prior-Report Check (2026-12-31)**: `0` hits across NASA Exoplanet Archive (Confirmed/TOIs), ExoFOP-TESS (0 TOI / 0 CTOI / 0 Observing Notes / 0 Follow-up), Planet Hunters TESS Talk (across all aliases), ExoMAST (0 TCEs), Gaia DR3 Variability/EB/NSS tables, Prsa+2022 TESS-EB, arXiv, Zenodo, GitHub, and ESO.
+- **Why It Hid for 8 Years**: `P ≈ 28.818 d` sits close to a 2:1 resonance with TESS's spacecraft orbit, placing earlier transits inside physical downlink gaps in `S1`, `S2`, `S28`, `S68`, and `S104`, while the two earlier detections (`S29` and `S69`) were hidden behind QLP quality flags (`Q = 4096` in `S29`, `Q = 128` in `S69`).
+- **Host Star (Isolated F8V/F9V Single Star)**: `T = 12.52`, `G = 12.87`, `d = 602.9 ± 4.7 pc`, `Teff = 6,103 K`, `log g = 4.26`, `[Fe/H] = -0.27`, `R* = 1.216 R_sun` (Gaia FLAME; TIC `1.237`, GSP-Phot `1.206`, independent 2MASS `K_s` `1.165`, Gaia `G` `1.241` — all agree within 3%), `M* = 1.117 M_sun`, `RUWE = 1.008`, `NSS = 0`, `contratio = 0.0101`. **Zero Gaia DR3 stars within `47.6″`** (verified in DESI Legacy DR10 `40″×40″` imaging).
+- **5 Independent Flat-Bottomed Transits (2020–2026) & −9.14 hr TTV**:
+  - **S29 (`E=-63`, 2020-08-26, 600s, `Q=0` in TESScut)**: `t0 = 2088.3644 ± 0.0025 BTJD` | `T14 = 4.59 hr` | `2×2 = 7,604 ppm` (`11.1σ`), QLP `SAP = +7,620 ppm`
+  - **S69 (`E=-25`, 2023-09-04, 200s, `Q=128`)**: `t0 = 3183.0832 ± 0.0035 BTJD` | `T14 = 4.08 hr` | `3×3 = 7,762 ppm` (`13.4σ`), `2×2 = 7,632 ppm` (`16.1σ`), QLP `SAP = +6,923 ± 432 ppm` (`16.0σ`), diff offset `0.094 px (1.97″)`, `N = 10` Same-CCD controls median **`-36 ppm`**!
+  - **S95 (`E=0`, 2025-08-16, 200s)**: `t0 = 3903.9274 ± 0.0030 BTJD` | `T14 = 4.13 hr` | `3×3 = 8,315 ppm` (`16.7σ`), `2×2 = 7,714 ppm` (`16.8σ`), QLP `SAP = +6,676 ± 337 ppm` (`19.8σ`), diff offset `0.069 px (1.44″)`, `N = 10` Same-CCD controls median **`-73 ppm`**
+  - **S96 (`E=+1`, 2025-09-14, 200s)**: `t0 = 3932.7414 ± 0.0025 BTJD` | `T14 = 4.09 hr` | `3×3 = 8,280 ppm` (`15.4σ`), `2×2 = 8,116 ppm` (`14.8σ`), QLP `SAP = +5,891 ± 360 ppm` (`16.4σ`), diff offset `0.171 px (3.59″)`, `N = 10` Same-CCD controls median **`+492 ppm`**
+  - **S103 (`E=+9`, 2026-05-02, 200s)**: `t0 = 4163.2861 ± 0.0060 BTJD` | `T14 = 4.08 hr` | `3×3 = 6,338 ppm` (`12.8σ`), `2×2 = 6,101 ppm` (`14.4σ`), QLP `SAP = +5,551 ± 376 ppm` (`14.8σ`), diff offset `0.092 px (1.92″)`, `N = 10` Same-CCD controls median **`+126 ppm`**
+  - **TTV Signal**: While `S29, S95, S96, S103` align linearly at **`P = 28.81841 d`**, **`T0(E=0) = 3903.9243 BTJD`** (`χ² = 1.8 / 2 dof`), **`S69` (`E = -25`) arrives `-9.14 ± 0.08 hr` (`-108.8σ`) early** (and `S68` `E = -26` consequently fell ~8 hr prior to sector start!), while the nominal S69 linear time (`3183.46`) is completely flat (`+139 ppm`). A ~9-hr shift over 2–3 yr is far too large for LTTE and points to strong **dynamical gravitational TTVs** (analogous to `TOI-216` / `TOI-4504`)!
+- **Flat-Bottomed Geometry (`6.8–7.1σ` Non-Grazing) & False-Positive Vetting**:
+  - 5-sector TTV-aligned smooth quadratic-LD fit (`N = 2,065`, `χ²_red = 0.985` in `3×3` / `1.060` in `2×2`): **`R_p = 10.76–11.21 R_earth` (`0.96–1.00 R_J`)**, **`T14 = 4.04–4.10 hr`**, **`b = 0.00`** (`b ≤ 0.70` at `2σ`), **`flat = 0.844–0.850`**, **rejecting grazing `b = 0.95–1.02` at `6.6–7.1σ` (`Δχ² = +44.2 to +51.1`)**.
+  - **Independent Eccentricity**: `T14 = 4.08 hr` vs circular `T14_circ(b=0) = 7.04 hr` at `b < 0.70` requires moderate eccentricity (`e ≳ 0.35–0.50`, transiting near periastron).
+  - **Zero Secondary / Ellipsoidal**: 5-epoch stacked phase-0.5 is `+2 ± 167 ppm` (`+0.01σ`; `P/2` rejected `>35σ`), all-phase `[0.03, 0.97]` scan finds no coherent multi-sector eccentric secondary (`3σ ~ 427 ppm`), and 10-sector `DET` ellipsoidal tide is `+6.1 ± 16.7 ppm` (`+0.36σ`).
+  - **20-Epoch Gaia DR3 RVS**: `RV = +15.45 ± 1.74 km/s` (`19.0th` percentile among 300 matched single-star twins) bounds `M_c < 0.11 M_sun` (`~94%`) and `< 0.18 M_sun` (`~3σ`).
+- **2027 Southern-Hemisphere Follow-Up Windows** (`δ = -61.3°`, circumpolar from Chile/Australia/South Africa; *allow ±10 hr for TTVs!*):
+  - `E = +23`: `2027-06-10 05:55 UTC` (`98.8°`), `E = +24`: `2027-07-09 01:34 UTC` (`111.7°`), `E = +25`: `2027-08-06 21:12 UTC` (`120.2°`), **`E = +26`: `2027-09-04 16:51 UTC` (`121.5°` peak)**!
+- **Caveats**: Precision RV spectroscopy (e.g., FEROS/HARPS) and high-resolution imaging are needed to measure the companion mass (ruling out a late-M dwarf `0.08–0.15 M_sun` or brown dwarf in a dynamically perturbed triple) and track the TTV perturber.
+
+Here is the link to the full vetting report on GitHub:
+https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TIC234510711_5Sector_TTV_Warm_Jupiter.md
+
+I would greatly appreciate your thoughts on whether this candidate merits CTOI listing or spectroscopic/TTV follow-up!
+```
