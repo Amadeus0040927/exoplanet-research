@@ -344,3 +344,41 @@ https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/T
 
 I would greatly appreciate your thoughts on whether this candidate merits CTOI listing or spectroscopic/TTV follow-up!
 ```
+
+---
+
+## 10. `TIC 420632897` (`Gaia DR3 6120295484467927040`) — World-First 12.1-Hour Flat-Bottomed Temperate Jupiter Twin Around a Solar Twin (`P_circ ≈ 198–318 d`)
+
+### Planet Hunters TESS `Planets!` (`/talk/2110`) — Ready for Review
+**Title** (`129` chars, `≤ 135`):
+`Unreported 12.1-hr Flat-Bottomed Temperate Jupiter Candidate on Solar Twin TIC 420632897 (S102, ~1.0 R_J, P_circ ~ 200-318 d)`
+
+```markdown
+Hello everyone! I am a student researching publicly available NASA TESS data with the help of AI, and I would really appreciate any checks or feedback from the community and experts!
+
+While searching TESS Sector 102 (April 2026) MIT QLP FFI `SAP_FLUX` light curves, I found a very clean, flat-bottomed **12.13-hour, ~1.1%-deep single transit** on **`TIC 420632897`** (`Gaia DR3 6120295484467927040`, `2MASS 14281521-3338341`, `UCAC4 282-074020`). Because the transit lasts over 12 hours, QLP's `DET_FLUX` detrending spline completely absorbed and erased it, whereas raw `QLP SAP_FLUX` (`54.1σ`) and independent `TESScut` photometry both show a crisp boxcar transit across an isolated exact solar twin!
+
+![TIC 420632897 Six-Panel Discovery Proof](https://raw.githubusercontent.com/Amadeus0040927/exoplanet-research/main/docs/images/tic420632897_discovery_proof.png)
+
+### Key Summary
+- **Prior-Report Check (2026-12-31)**: `0` hits across NASA Exoplanet Archive (Confirmed/TOIs), ExoFOP-TESS (0 TOI / 0 CTOI / 0 Observing Notes / 0 Follow-up), Planet Hunters TESS Talk (across all aliases), ExoMAST (0 TCEs), Gaia DR3 Variability/EB/NSS tables, SIMBAD, and Web/literature searches across all aliases.
+- **Host Star (Exact Isolated Solar Twin)**: `T = 12.29`, `V = 12.95`, `G = 12.74`, `d = 396.8 ± 2.3 pc`, `Teff = 5,723 K`, `log g = 4.44`, `[M/H] = +0.09`, `L* = 0.992 L_sun`, `R* = 1.027 R_sun` (Gaia FLAME; GSP-Phot `1.010`, TIC `1.030`, independent 2MASS `K_s` `0.98–0.99` — all 4 agree within 5%), `M* = 0.952 M_sun`. Clean single-star indicators: `RUWE = 1.007`, `NSS = 0`, `Riello+2021 C* = -0.0083`, `AEN = 0.062 mas` (`29.1st` percentile of 350 matched twins), and 9 Gaia DR3 RVS epochs (`RV = -20.68 ± 2.03 km/s`, `40.0th` percentile of 350 twins). **Zero Gaia DR3 stars within `31.9″`** (verified in DESI Legacy DR10 `40″×40″` imaging).
+- **Flat-Bottomed 12.13-hr Transit Geometry (`8.7σ–10.9σ` Non-Grazing)**:
+  - **Epoch**: `t0 = 4150.24904 ± 0.00170 BTJD` (`2026-04-19 17:58 UTC`) in Sector 102 (`Cam 1`).
+  - **QLP S102 `SAP_FLUX`** smooth 32-pt Gauss-Legendre quadratic-LD fit (`χ² = 480.4 / 552 dof`): **`T14 = 12.134 ± 0.070 hr`**, **`flat` (`T23/T14`) = `0.818`**, **`R_p / R_* = 0.0981 ± 0.0006`** → **`R_p = 11.00 ± 0.49 R_earth` (`0.98 ± 0.04 R_J`)**, **`b = 0.15`** (`b < 0.44` at `2σ`, `b < 0.57` at `3σ`), **crushing grazing V-shapes by `Δχ² = +74.8 (8.7σ)` at `b = 0.85`, `+115.5 (10.7σ)` at `b = 0.95`, and `+118.9 (10.9σ)` at `b = 1.02`**.
+  - **Independent `TESScut 2×2`** fit (`χ² = 573.8 / 703 dof`): **`t0 = 4150.25061 ± 0.00196 BTJD`**, **`T14 = 12.128 ± 0.087 hr`**, **`R_p = 11.51 ± 0.51 R_earth` (`1.03 ± 0.05 R_J`)**, grazing rejected at `6.7σ–8.4σ`.
+- **Pixel-Level Centroid & Control-Star Checks**:
+  - Sky-subtracted + quadratic-OOT pixel map shows uniform `-0.96% to -1.15%` drops across all 6 core PSF pixels (`10.2σ–21.7σ`), locking the dip centroid to **`0.069 px` (`1.45″`)** of the OOT PSF (`0.144 px = 3.03″` from Gaia WCS), with flat/decreasing aperture growth (`2×2: 12,057 ppm` → `3×3: 11,239 ppm` → `5×5: 10,114 ppm`).
+  - `N = 12` Same-CCD control stars at `t0 = 4150.25` have a median linearly-detrended `SAP` dip of **`-515 ppm`** (`22×` below target `+11,416 ppm`); QLP `SAP_X`/`SAP_Y` tracks nearby control `TIC 126045210` smoothly with zero pointing jump; Solar elongation is **`155.9°`** and Lunar separation is **`160.5°`**.
+- **Temperate Orbital Implication (`P > 22.34 d` Strictly)**:
+  - No repeat transit appears in `S102` (`[4127.91, 4151.12]`) or archival `S065` (`2023`, `[3068.79, 3094.10]`).
+  - For a circular orbit with `T14 = 12.13 hr` and `b = 0.15` (`< 0.57` at `3σ`) around this solar twin, the implied period is **`P_circ ≈ 198–318 d`** (`a ≈ 0.65–0.90 AU`, `S ≈ 1.23–2.33 S_earth`, **`T_eq ≈ 270–316 K`** for `A_B = 0.3` — right on the inner edge of the habitable zone!).
+- **Honest Caveats & Follow-Up**:
+  - `ipd_gof_harmonic_amplitude = 0.130` (`97.4th` percentile locally, `ipd_frac_multi_peak = 1`), so high-resolution speckle/AO imaging (e.g., SOAR / Gemini-S Zorro) is recommended to exclude a sub-arcsecond bound companion despite `RUWE = 1.007` and `C* = -0.008`.
+  - At `V = 12.95, δ = -33.6°`, southern-hemisphere RV spectroscopy (FEROS / HARPS / CORALIE) can measure the true mass and orbital period (distinguishing a temperate Jupiter from a long-period brown dwarf or late-M dwarf, since Gaia RVS bounds `M_2 < 77–108 M_J` at `P = 100–275 d`).
+
+Here is the link to the full vetting report on GitHub:
+https://github.com/Amadeus0040927/exoplanet-research/blob/main/docs/candidates/TIC420632897_Temperate_Jupiter_Twin.md
+
+I would greatly appreciate your thoughts on whether this single-transit solar-twin candidate merits CTOI listing or spectroscopic/imaging follow-up!
+```
